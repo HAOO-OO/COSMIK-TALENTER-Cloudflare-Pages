@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>光镜 · 演示版</title>
+<link rel="stylesheet" href="assets/css/app.css"/>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="titlebar">
+    <span class="brand">光镜 Kitao Studio</span>
+    <div class="menus">
+      <button type="button" data-menu="file">文件</button>
+      <button type="button" data-menu="project">项目</button>
+      <button type="button" data-menu="edit">编辑</button>
+      <button type="button" data-menu="view">视图</button>
+      <button type="button" data-menu="tools">工具</button>
+      <button type="button" data-menu="help">帮助</button>
+    </div>
+    <div class="spacer"></div>
+    <span class="badge-demo" title="样例项目数据，可随时重置">演示版 · 样例数据</span>
+    <button type="button" class="btn ghost" id="btn-reset" title="恢复全部样例操作">重置演示</button>
+  </div>
+  <div class="shell" id="shell">
+    <nav class="nav" id="nav"></nav>
+    <main class="main">
+      <div class="surface" id="surface"></div>
+    </main>
+  </div>
+  <div class="statusbar">
+    <span id="status-left">秋冬服装型录</span>
+    <span class="grow" id="status-mid"></span>
+    <span id="status-right">离线演示</span>
+  </div>
+</div>
+<div class="toast-host" id="toasts"></div>
+<div id="modal-root"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

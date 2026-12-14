@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Creator directory</title>
+<style>
+@font-face{font-family:"Barlow Condensed";src:url('../../../fonts/barlow-condensed-500-latin.woff2') format('woff2');font-weight:500;font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:#eeeee9;font:500 18px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;color-scheme:dark}h2{font-size:clamp(28px,4vw,48px);font-weight:500;text-transform:uppercase;line-height:1;margin:0 0 18px}table{width:100%;border-collapse:collapse;table-layout:fixed;background:#131517}th,td{text-align:left;padding:9px 16px;border-bottom:1px solid #343638;overflow-wrap:anywhere}th{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:#babebf;background:#1c1e20}th{position:sticky;top:0;z-index:1;white-space:nowrap;overflow-wrap:normal}th:first-child{width:90px}th:last-child{width:24%}.avatar{display:grid;place-items:center;overflow:hidden;width:40px;height:40px;border-radius:50%;border:1px solid #414346;background:#181818;font-size:17px;line-height:1}.avatar-initials{display:block;transform:translateY(-1px)}
+@supports (text-box:trim-both cap alphabetic){.avatar-initials{text-box:trim-both cap alphabetic;transform:none}}
+.avatar img{width:100%;height:100%;object-fit:cover}@media(max-width:480px){th,td{padding:9px}th:first-child{width:76px}}
+
+.table-frame { border: 1px solid #343638; border-radius: 14px; overflow: hidden; background: #131517; }
+.table-frame:focus-within { border-color: #74787b; }
+.table-scroll { max-height: 510px; overflow: auto; scrollbar-width: thin; scrollbar-color: #55595d #181a1c; }
+.table-scroll:focus-visible { outline: 2px solid #adb0b3; outline-offset: -2px; }
+@media (max-width: 480px) { .table-scroll { max-height: 370px; } }
+</style></head><body><h2 id="heading">Creator directory</h2><div class="table-frame"><div class="table-scroll" role="region" aria-labelledby="heading" tabindex="0"><table aria-labelledby="heading"><thead><tr><th scope="col">Avatar</th><th scope="col">Nickname</th><th scope="col">Level</th></tr></thead><tbody></tbody></table></div></div>
+<script type="module">
+const body = document.querySelector('tbody');
+function render(records) {
+  for (const creator of records) {
+    const row = body.insertRow();
+    const avatar = document.createElement('span');
+    avatar.className = 'avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    const nickname = String(creator.nickname || '');
+    const words = nickname.trim().split(/\s+/u);
+    const initials = document.createElement('span');
+    initials.className = 'avatar-initials';
+    initials.textContent = (words.length > 1 ? words[0].slice(0,1) + words.at(-1).slice(0,1) : [...nickname].slice(0,2).join('')).toUpperCase();
+    avatar.append(initials);
+    if (creator.avatar) {
+      const image = new Image();
+      image.alt = '';
+      image.onload = () => avatar.replaceChildren(image);
+      image.src = creator.avatar;
+    }
+    row.insertCell().append(avatar);
+    row.insertCell().textContent = nickname;
+    row.insertCell().textContent = creator.level ?? '—';
+  }
+}
+
+const scroller = document.querySelector('.table-scroll');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let frame = 0, target = 0, lastTime = 0;
+function scrollFrame(now) {
+  const distance = target - scroller.scrollTop;
+  const step = 1 - Math.exp(-Math.min(now - lastTime, 64) / 75);
+  lastTime = now;
+  if (Math.abs(distance) < 1 || reducedMotion.matches) {
+    scroller.scrollTop = target;
+    frame = 0;
+    return;
+  }
+  scroller.scrollTop += Math.sign(distance) * Math.max(1, Math.abs(distance) * step);
+  frame = requestAnimationFrame(scrollFrame);
+}
+function stopEasing() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+}
+scroller.addEventListener('pointerdown', stopEasing);
+scroller.addEventListener('keydown', stopEasing);
+scroller.addEventListener('wheel', event => {
+  if (event.ctrlKey || !event.deltaY || !event.cancelable || reducedMotion.matches) return;
+  const max = scroller.scrollHeight - scroller.clientHeight;
+  const pos = scroller.scrollTop;
+  if ((pos <= 0 && event.deltaY < 0) || (pos >= max - 1 && event.deltaY > 0)) { stopEasing(); return; }
+  event.preventDefault();
+  const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? scroller.clientHeight : 1;
+  target = Math.min(max, Math.max(0, (frame ? target : pos) + event.deltaY * unit));
+  if (!frame) {
+    lastTime = performance.now();
+    frame = requestAnimationFrame(scrollFrame);
+  }
+}, { passive: false });
+new ResizeObserver(() => { if (window.frameElement) window.frameElement.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 'px'; }).observe(document.body);
+try {
+  const response = await fetch('creators.json');
+  if (!response.ok) throw new Error();
+  render(await response.json());
+} catch (error) { console.error('Could not load creator records.', error); }
+</script></body></html>

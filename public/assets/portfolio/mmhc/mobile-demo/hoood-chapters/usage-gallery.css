@@ -1,0 +1,79 @@
+.usage-pages { position: relative; height: 100%; }
+.usage-process .usage-pages { overflow: clip; touch-action: pan-y; cursor: grab; }
+.usage-process .usage-pages:active { cursor: grabbing; }
+.usage-process .phone-stage { user-select: none; }
+.usage-pages > .phone-stage ~ .phone-stage { position: absolute; inset: 0; }
+.usage-process .phone-stage[inert] { pointer-events: none; }
+.usage-controls { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.usage-controls button {
+  position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center;
+  width: 44px; height: 48px; padding: 0; border: 0; background: transparent; color: white;
+  opacity: .6; cursor: pointer; pointer-events: auto;
+  transition: opacity 280ms ease, transform 280ms ease, visibility 280ms ease;
+}
+.usage-controls button::after {
+  content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.usage-controls .usage-prev { left: 0; }
+.usage-controls .usage-next { right: 0; }
+.usage-controls .usage-prev::after { transform: rotate(-135deg); }
+.usage-controls button:is(:hover, :focus-visible) { opacity: 1; }
+.usage-controls button:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.usage-controls .usage-prev:hover { transform: translate(-3px, -50%); }
+.usage-controls .usage-next:hover { transform: translate(3px, -50%); }
+.usage-controls button:disabled { visibility: hidden; opacity: 0; pointer-events: none; }
+.usage-controls output {
+  position: absolute; bottom: 12px; right: 16px; color: #a6adac;
+  font: 11px/1.2 Consolas, monospace; letter-spacing: .12em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .usage-controls button { transition: none; }
+}
+.usage-pages > .phone-stage ~ .phone-stage .device,
+.usage-pages > .phone-stage ~ .phone-stage .halo { transform: translate(-50%, -50%) scale(var(--usage-scale, 1)); }
+.usage-pages > .phone-stage ~ .phone-stage iframe { height: var(--usage-frame-height); transform: scale(var(--usage-frame-scale)); }
+
+.guide-phone { display: contents; }
+.creator-guide-copy { display: none; --guide-type-scale: 1.08; }
+.usage-process .phone-stage:has(.creator-guide-copy) {
+  display: grid;
+  grid-template-columns: min(28vw, 307px) min(34vw, 25rem);
+  place-content: center;
+  align-items: center;
+  gap: clamp(32px, 6.5vw, 96px);
+  padding-inline-start: clamp(4px, calc(6% - 12px), 68px);
+}
+.usage-process .phone-stage:has(.creator-guide-copy) .guide-phone {
+  display: block; position: relative; width: 100%; aspect-ratio: .484;
+  max-width: calc(var(--embed-stage-height, 78svh) * .44); justify-self: center;
+  pointer-events: none;
+}
+.usage-process .guide-phone:has(+ .creator-guide-copy) .device { width: 100%; max-width: none; }
+.usage-process .guide-phone:has(+ .creator-guide-copy) .halo { width: 190%; height: 110%; }
+.usage-process .creator-guide-copy { display: grid; gap: 1.15rem; pointer-events: none; }
+.creator-guide-copy h2 {
+  text-align: left; white-space: nowrap;
+  margin: 0; font-size: calc(clamp(2.4rem, 3.8vw, 3.75rem) * var(--guide-type-scale)); font-weight: 500;
+  line-height: .96; letter-spacing: 0; text-transform: uppercase;
+}
+.creator-guide-copy p {
+  margin: 0; font-size: calc(clamp(1.05rem, 1.45vw, 1.32rem) * var(--guide-type-scale)); font-weight: 400; line-height: 1.5;
+  letter-spacing: -.01em; color: #d3d5d4; text-wrap: pretty;
+}
+@media (max-width: 680px) {
+  .usage-process .phone-stage:has(.creator-guide-copy) {
+    grid-template-columns: minmax(0, 20rem); padding-inline: 25px; gap: 20px; text-align: center;
+  }
+  .usage-process .phone-stage:has(.creator-guide-copy) .guide-phone {
+    width: min(51vw, 220px, calc((var(--embed-stage-height, clamp(535px, 78svh, 720px)) - 176px) * .484)); max-width: none;
+  }
+  .usage-process .creator-guide-copy { gap: .55rem; }
+  .creator-guide-copy h2 { text-align: center; font-size: calc(clamp(1.7rem, 6.7vw, 2.45rem) * var(--guide-type-scale)); }
+  .creator-guide-copy p { font-size: calc(1.05rem * var(--guide-type-scale)); line-height: 1.35; }
+}
+
+.creator-guide-video { display: none; }
+.usage-process .phone-stage:has(.creator-guide-copy) .app-window iframe { display: none; }
+.usage-process .creator-guide-video { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+

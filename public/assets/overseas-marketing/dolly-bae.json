@@ -1,0 +1,92 @@
+{
+  "product": "Dolly Bae Pink Satin Fang Heel Lace-Up Heels",
+  "channels": [
+    {
+      "platform": "Instagram",
+      "role": "Organic social",
+      "posts": [
+        "https://www.instagram.com/p/DfzhW9zz1b0/",
+        "https://www.instagram.com/p/DexpTM1nD_J/?img_index=1",
+        "https://www.instagram.com/p/De1uPdwzgHT/"
+      ],
+      "captures": [
+        {
+          "image": "dolly-0.webp",
+          "description": "21K likes, 20 comments - psylos1_ on November 16, 2026: \"psylos1_ \ud83d\udda5\ufe0fPSYLOS1 BLACK FRIDAY \ud83d\udda5\ufe0f\n\u26a1 Up to 55% OFF\n\ud83d\udce6 Free shipping on all orders\n\ud83c\udf81 Free gift on orders $109+ \u2014 while supplies last\n\n\u23f0 Ends Nov 30 at 11:59 PM ET\nvia psylos1.com\n\n#psylos1 #blackfriday #highheels #streetwear \n#cybery2k\". ",
+          "title": "Psylos1 on Instagram: \"psylos1_ \ud83d\udda5\ufe0fPSYLOS1 BLACK FRIDAY \ud83d\udda5\ufe0f\n\u26a1 Up to 55% OFF\n\ud83d\udce6 Free shipping on all orders\n\ud83c\udf81 Free gift on orders $109+ \u2014 while supplies last\n\n\u23f0 Ends Nov 30 at 11:59 PM ET\nvia psylos1.com\n\n#psylos1 #blackfriday #highheels #streetwear \n#cybery2k\"",
+          "displayLikes": "20,632 likes",
+          "displayComments": "44 comments",
+          "embedSource": "https://www.instagram.com/p/DfzhW9zz1b0/embed/captioned/"
+        },
+        {
+          "image": "dolly-1.webp",
+          "description": "11K likes, 23 comments - psylos1_ on October 21, 2026: \"NEW DROP just landed.\nHundreds of styles.\n\nEnter via psylos1.com \n\n#psylos1 #newdrop #streetwear #y2k #gothicfashion\". ",
+          "title": "Psylos1 on Instagram: \"NEW DROP just landed.\nHundreds of styles.\n\nEnter via psylos1.com \n\n#psylos1 #newdrop #streetwear #y2k #gothicfashion\"",
+          "displayLikes": "10,598 likes",
+          "displayComments": "26 comments",
+          "embedSource": "https://www.instagram.com/p/DexpTM1nD_J/embed/captioned/"
+        },
+        {
+          "image": "dolly-2.webp",
+          "description": "76K likes, 54 comments - psylos1_ on October 23, 2026: \"Pretty in pink. Built to bite.\nWould you wear these after midnight? \ud83c\udf80\ud83e\uddb7\n\n#fashionshoes #highheels #gothic #y2kfashion #psylos1\". ",
+          "title": "Psylos1 on Instagram: \"Pretty in pink. Built to bite.\nWould you wear these after midnight? \ud83c\udf80\ud83e\uddb7\n\n#fashionshoes #highheels #gothic #y2kfashion #psylos1\"",
+          "displayLikes": "75,644 likes",
+          "displayComments": "55 comments",
+          "embedSource": "https://www.instagram.com/p/De1uPdwzgHT/embed/captioned/"
+        }
+      ],
+      "panelCover": {
+        "image": "dolly-side.webp",
+        "source": "https://esa.psylos1.com/common/2026/10/12/3ec6b7bc3b324a7fa4aa6e6abac15034.jpg",
+        "description": "Side profile from the official product gallery"
+      }
+    },
+    {
+      "platform": "Pinterest",
+      "role": "Paid promotion",
+      "classificationSource": "Project owner",
+      "pin": "https://ca.pinterest.com/pin/1114922451540059141/",
+      "capture": {
+        "image": "dolly-3.webp",
+        "description": "26.10.2026 \u2014 These pink satin high heels feature square toes, ruffled opening edges, and pink ribbon laces tied into bows. The silver sculptural heels have fang and spike detailing. The heel height is 10 cm, and\u2026 Produkt",
+        "title": "Dolly Bae | Pink Satin Fang-Heel Lace-Up Heels [Video] | Schuhe, Outfit ideen, Stille",
+        "repinCount": 176,
+        "commentCount": 0,
+        "creator": "Psylos1|Designer Brands Platform",
+        "aggregateId": "3978816062937910912",
+        "aggregatedSaves": 178,
+        "videoViews": 247951,
+        "videoViewsField": "videos.seo_view_count",
+        "videoId": "5526068065118327468"
+      },
+      "videoSource": "https://v1.pinimg.com/videos/iht/expMp4/21/e9/67/21e9675c744d346ccd4c2dcfe0ec0af7_720w.mp4"
+    },
+    {
+      "platform": "PSYLOS1",
+      "role": "Storefront",
+      "skuId": "37381525465915392",
+      "url": "https://psylos1.com/en/products/dolly-bae-pink-satin-fang-heel-lace-up-heels?skuId=37381525465915392",
+      "capture": {
+        "image": "dolly-4.webp",
+        "description": "These pink satin high heels feature square toes, ruffled opening edges, and pink ribbon laces tied into bows. The silver sculptural heels have fang and spike detailing. The heel height is 10 cm, and\u2026",
+        "title": "Dolly Bae | Satin Fang-Heel Lace-Up Heels | PSYLOS1",
+        "priceUSD": 139,
+        "originalUSD": 189,
+        "displayColor": "Pink",
+        "sizes": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ]
+      }
+    }
+  ],
+  "presentation": "Keep the visible native channel framing and source links. Use original visible metrics with capture dates when available.",
+  "captureDate": "2026-12-13"
+}

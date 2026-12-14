@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="hoood-chapters/mode-switch.css"><link rel="stylesheet" href="hoood-chapters/usage-gallery.css"><title>HOOOD · Mobile Demo 05</title><style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 400; font-display: swap; src: url("../../../fonts/barlow-condensed-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("../../../fonts/barlow-condensed-500-latin.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("../../../fonts/barlow-condensed-700-latin.woff2") format("woff2"); }
+*{box-sizing:border-box}body{margin:0;background:transparent;color:#eeeee9;font:400 16px "Barlow Condensed",sans-serif}main{max-width:1460px;margin:auto;padding:30px clamp(14px,4vw,60px)}header,footer{display:flex;align-items:center;justify-content:space-between}header{margin-bottom:20px}h1{font-size:clamp(2.6rem,1.6rem + 5vw,3.75rem);font-weight:500;line-height:.92;letter-spacing:.005em;text-transform:uppercase;margin:0}header span{font:11px Consolas,monospace;letter-spacing:1.6px;color:#99a29f}.scene{position:relative;isolation:isolate;overflow:hidden;height:clamp(535px,78svh,790px);border:1px solid #303439;background:radial-gradient(ellipse at 45% 78%,#323c401c,transparent 55%),linear-gradient(90deg,#cdd9dc0b 1px,transparent 1px),radial-gradient(#98a5ac50 .65px,transparent .85px),#090c0f;background-size:auto,25% 100%,69px 61px,auto}.device{position:absolute;left:50%;top:50%;width:min(30.24vw,36.5svh,307px);aspect-ratio:0.484;z-index:2;transform-origin:50% 50%;will-change:transform;touch-action:manipulation}.device{transform-style:preserve-3d;--radius:clamp(26px,3.8vw,36px);--bezel:6px}
+.case,.rim,.rim-layer{position:absolute;inset:0;border-radius:var(--radius)}
+.rim{transform-style:preserve-3d;pointer-events:none}
+.rim-layer{background:var(--metal);transform:translateZ(var(--depth));backface-visibility:hidden}
+.case{transform:translateZ(0);padding:var(--bezel);background:linear-gradient(140deg,#363a3c,#151719 35%,#191b1d 76%,#373a3c);box-shadow:inset 0 0 0 1px #606366,inset 0 0 0 2px #242628;backface-visibility:hidden}.screen{position:relative;width:100%;height:100%;border-radius:calc(var(--radius) - var(--bezel));overflow:hidden;background:#f8f7f2;border:1px solid #0a0c0d;display:flex;flex-direction:column;user-select:none}.status{height:5.7%;flex:none;display:flex;align-items:center;justify-content:space-between;padding:1px 7% 0;color:#141616;font:bold 9px Arial}.screen img{width:100%;min-height:0;flex:1;object-fit:fill;pointer-events:none}footer{min-height:46px;color:#a6adac;font-size:13px}.hint{display:flex;gap:8px;align-items:center}.hint:before{content:'';width:8px;height:8px;background:#a0a0a065;border:1px solid #cfcfcf;border-radius:50%}@media(max-width:680px){main{padding:18px 12px}.scene{height:clamp(580px,78svh,720px)}.device{width:min(60vw,32svh,245px)}.detail{left:10%;width:80%;height:23%;top:auto;bottom:4%;transform:none}.close{top:0;right:0}header span{font-size:9px}}@media(prefers-reduced-motion:reduce){.hot:after{animation:none}.detail,.guide path,.guide circle{transition:none!important}}.halo{position:absolute;left:50%;top:50%;width:min(82%,650px);height:94%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(168,195,205,.27) 0%,rgba(137,168,181,.15) 31%,rgba(104,143,158,.056) 53%,transparent 71%);will-change:transform}.screen{touch-action:manipulation;-webkit-touch-callout:none}
+.chapter-layout{display:grid;grid-template-columns:clamp(170px,19vw,250px) minmax(0,1fr);align-items:stretch;position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}.device{position:absolute;}
+.chapter-layout::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 4px;z-index:4}
+.chapter-layout .scene{grid-area:1 / 1 / 2 / -1;background:transparent;border:0}
+.chapter-layout .chapter-nav{grid-area:1 / 1;align-self:center}
+@media(max-width:680px){.chapter-layout .chapter-nav{width:max(76px,23vw)}.chapter-layout .device{max-width:52vw}}.chapter-nav{min-width:0;align-content:center;position:relative;z-index:4}.chapter-nav .option-wheel{height:330px}.option-wheel:focus-visible{outline:1px dotted #a7afad;outline-offset:-3px}
+.chapter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:680px){.chapter-layout{grid-template-columns:clamp(89px,26vw,130px) minmax(0,1fr)}.chapter-layout .device{width:min(56.2vw,34.6svh,265px)}.chapter-nav .option-wheel{--ow-inset:12px!important;--ow-font-size:clamp(13px,3.55vw,18px)!important}}
+
+.app-window{position:relative;min-height:0;flex:1;overflow:hidden;background:#f3f3f3}
+.app-window iframe{display:block;border:0;width:390px;transform-origin:top left}
+.chapter-nav .option-wheel__item{font-weight:400;white-space:normal;max-width:calc(100% - var(--ow-inset) - 5px);line-height:1.05}
+@media(max-width:680px){
+  .chapter-layout{grid-template-columns:minmax(0,1fr)}
+  .chapter-layout .chapter-nav{grid-area:2/1;width:100%}
+}
+ .phone-stage{position:relative;height:100%}
+.annotation-lines,.annotation-list{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.annotation-lines path{fill:none;stroke:#bdc5c5;stroke-width:1;stroke-linejoin:miter;stroke-dasharray:1;animation:trace .48s ease-out var(--delay) backwards}
+.annotation-list p{position:absolute;margin:0;color:#e4e6e5;font-size:clamp(.98rem,.94rem + .2vw,1.06rem);line-height:1.56;letter-spacing:-.01em;animation:caption .38s ease-out var(--delay) backwards}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes caption{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.annotation-pin{position:absolute;width:0;height:0;pointer-events:none}
+@media(max-width:850px){.chapter-layout .scene{height:auto;min-height:0}.phone-stage{height:clamp(535px,78svh,720px)}.annotation-list{position:relative;inset:auto;height:auto;display:grid;gap:14px;padding:0 18px 18px}.annotation-list:empty{display:none}.annotation-list p{position:static;margin-left:14%;font-size:14px;padding-bottom:5px}.chapter-layout .chapter-nav{grid-area:2/1/3/-1;width:100%}
+  .chapter-nav .option-wheel { height: 9rem; }
+  .chapter-nav .option-wheel__item { left: 0; width: 100%; max-width: none; text-align: center; font-size: clamp(13px, 3vw, 18px); }
+}
+@media(max-width:991px){h1{font-size:clamp(1.9rem,4.8vw,2.7rem)}}
+@media(prefers-reduced-motion:reduce){.annotation-lines path,.annotation-list p{animation:none}}
+#demo-back{display:flex;align-items:center;gap:18px;position:absolute;left:20px;top:20px;z-index:5}
+#demo-back button:focus-visible{outline:2px solid white;outline-offset:5px}
+.annotation-list p{width:max-content}
+@media(max-width:850px){.annotation-list p{max-width:86%}#demo-back{left:14px;top:14px}}
+.phone-stage{overflow:clip}
+.scene.phone-zoomed .device{z-index:4}
+.scene.phone-zoomed .phone-stage{min-height:var(--zoom-stage-height)}
+.chapter-layout .scene.phone-zoomed{height:auto}
+/* Keep the phone stage stable as chapter annotations change the embed height. */
+.chapter-layout .scene {height:var(--embed-stage-height,clamp(535px,78svh,790px))}
+@media(max-width:850px){.chapter-layout .scene{height:auto}.phone-stage{height:var(--embed-stage-height,clamp(535px,78svh,720px))}}
+header{gap:16px}#demo-mode-switch{flex:none;display:grid;place-items:center}
+main.usage-process :is(#demo-back,.chapter-nav,.annotation-list,.annotation-lines){display:none}
+</style><link rel="stylesheet" href="hoood-chapters/chapters.css">
+<template id="studio-guide-content">
+  <video class="creator-guide-video" src="hoood-chapters/ai-studio.mp4" poster="hoood-chapters/ai-studio-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="AI Content Studio walkthrough"></video>
+  <aside class="creator-guide-copy" lang="en"><h2>AI Content<br>Studio</h2><p>Create your avatar and style your outfits, then use trending photo and video templates to make your own content in minutes. You can also upload your own material and create with the AI assistant.</p></aside>
+</template>
+<template id="product-guide-content">
+  <video class="creator-guide-video" src="hoood-chapters/ai-product-selection.mp4" poster="hoood-chapters/ai-product-selection-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="AI Product Selection walkthrough"></video>
+  <aside class="creator-guide-copy" lang="en"><h2>AI Product<br>Selection</h2><p>Tell the AI assistant what you’re looking for to quickly find products that match your criteria. You can also browse the catalog and add products manually.</p></aside>
+</template>
+<template id="store-guide-content">
+  <video class="creator-guide-video" src="hoood-chapters/ai-store.mp4" poster="hoood-chapters/ai-store-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="AI Store Builder walkthrough"></video>
+  <aside class="creator-guide-copy" lang="en"><h2>AI Store<br>Builder</h2><p>Tap the annotation tool, select the area you want to change, and describe the look you want. Send your notes to build and style your store in one click.</p></aside>
+</template>
+<main class="usage-process"><header><h1>HOOOD USAGE PROCESS</h1><div id="demo-mode-switch"></div></header><div class="chapter-layout"><div class="chapter-nav" id="chapter-nav"></div><section class="scene"><div id="demo-back"></div><div class="usage-pages"><div class="phone-stage"><div class="guide-phone"><div class="halo" aria-hidden="true"></div><div class="device"><div class="rim" aria-hidden="true"></div><div class="case"><div class="screen"><div class="status"><b>9:41</b><span>▴ ▰</span></div><div class="app-window"><iframe title="HOOOD interactive demo"></iframe><video class="creator-guide-video" src="hoood-chapters/creator-guide.mp4" poster="hoood-chapters/creator-guide-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="Creator guide walkthrough"></video></div></div></div></div></div><aside class="creator-guide-copy" lang="en"><h2>All-in-One<br>Creator Guide</h2><p>Follow the prompts to choose your tags and products, create your avatar, and launch your shop.</p></aside></div></div><div class="usage-controls" hidden><button type="button" class="usage-prev" aria-label="Previous usage page"></button><button type="button" class="usage-next" aria-label="Next usage page"></button><output aria-live="polite" aria-atomic="true"></output></div><svg class="annotation-lines" aria-hidden="true"></svg><div class="annotation-list" id="detail"></div></section></div><span class="chapter-status" aria-live="polite"></span></main>
+<script src="hoood-chapters/usage-gallery.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const scene=$('.scene'), stage=$('.phone-stage'), phone=$('.device'), halo=$('.halo');
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'), compact=matchMedia('(max-width:850px)');
+const list=$('#detail'), lines=$('.annotation-lines');
+const viewport=$('.app-window'), appFrame=viewport.querySelector('iframe');
+let scale = 1, targetScale = 1;
+let baseScale = 1, phoneZoom = false;
+function togglePhoneZoom() {
+  phoneZoom = !phoneZoom;
+  scene.classList.toggle('phone-zoomed', phoneZoom);
+  layout();
+  window.dispatchEvent(new Event('phone-controls-change'));
+}
+function updateModuleView(detail) {
+  inModule = detail;
+  layout();
+}
+let usageProcess=false;
+let chapterId, inModule=false, raf=0, last=0;
+// Parallel silhouettes form a curved edge behind the front glass.
+const rim=$('.rim');
+const finishes=['#45494b','#5b6062','#45494b','#393d40','#34383a','#303436','#2c3032','#292d30','#262a2c','#25292b','#292d30','#303437','#414549','#55595b','#414548','#272a2c'];
+finishes.forEach((color,i)=>{const layer=document.createElement('i');layer.className='rim-layer';layer.style.setProperty('--depth',`${-(i+1)*2}px`);layer.style.setProperty('--metal',color);rim.append(layer)});
+function layout(){
+  const widthFit=(stage.clientWidth-36)/phone.offsetWidth;
+  const fit=Math.min((parseFloat(getComputedStyle(scene).getPropertyValue("--embed-stage-height")) || Math.max(535, Math.min(innerHeight * .78, compact.matches ? 720 : 790))) / phone.offsetHeight, widthFit);
+  baseScale=Math.min(fit,1);
+  targetScale=phoneZoom ? Math.min(widthFit,baseScale*1.5) : Math.min(fit,inModule ? 1.27 : 1);
+  if (phoneZoom) stage.style.setProperty("--zoom-stage-height", `${Math.ceil(phone.offsetHeight * targetScale + 34)}px`);
+  wake();
+}
+function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(animate)}}
+function animate(now){
+  const mix=reduced.matches?1:1-Math.exp(-Math.min(64,now-last)/110);
+  last=now;
+  scale+=(targetScale-scale)*mix;
+  if(Math.abs(targetScale-scale)<.001) scale=targetScale;
+  stage.parentElement.style.setProperty('--usage-scale', scale);
+  phone.style.transform=`translate(-50%,-50%) scale(${scale})`;
+  halo.style.transform=`translate(-50%,-50%) scale(${Math.min(baseScale,scale)})`;
+  placeNotes(); raf=scale===targetScale ? 0 : requestAnimationFrame(animate);
+}
+new ResizeObserver(()=>{
+  const scale=viewport.clientWidth/390;
+  if(scale){stage.parentElement.style.setProperty('--usage-frame-scale', scale);stage.parentElement.style.setProperty('--usage-frame-height', viewport.clientHeight/scale+'px');appFrame.style.height=`${viewport.clientHeight/scale}px`;appFrame.style.transform=`scale(${scale})`}
+  layout();
+}).observe(viewport);
+const annotationCopy = {
+  avatar: ['My Avatar', 'Create a digital avatar to use in your photos and videos.', 'left'],
+  looks: ['My Looks', 'Mix and match your favorite pieces to create an outfit.', 'right'],
+  library: ['Media library', "Open your library to see everything you've uploaded or generated.", 'right'],
+  tasks: ['Tasks', 'Check the queue to see which creations are still in progress.', 'right'],
+  preview: ['Creation preview', 'Preview your newly generated work here.', 'left'],
+  shopConfirm: ['Confirm your note', '3. Tap the checkmark to confirm your note.', 'right'],
+  shopNotes: ['Open saved notes', '5. Tap here to edit your notes or go straight to generation.', 'left'],
+  shopReview: ['Review notes', '6. Tap Send All to confirm and generate your storefront.', 'right'],
+  shopMore: ['Add more notes', '4. Tap another area to add more notes before sending them together.', 'right'],
+  shopCanvas: ['Edit the storefront', '2. Tap an area inside the frame, then describe how you want it to look.', 'left'],
+  shopEdit: ['Storefront edits', '1. Tap to mark the changes you want on your storefront.', 'right'],
+  filters: ['Filters', 'Filter products by tag.', 'left'],
+  choose: ['Select products', '1. Select the products you want to add.', 'left'],
+  confirm: ['Confirm', '2. Tap Confirm to add them to your store.', 'right']
+};
+const notes=new Map();
+let points=[];
+const usageGallery = createUsageGallery(stage);
+function setUsageProcess(enabled){
+  usageProcess=enabled;
+  if(enabled && phoneZoom) togglePhoneZoom();
+  $('main').classList.toggle('usage-process', enabled);
+  usageGallery.reset(enabled);
+  appFrame.inert = enabled;
+  if (enabled) appFrame.tabIndex = -1;
+  else appFrame.removeAttribute('tabindex');
+  $('h1').textContent=enabled ? 'HOOOD USAGE PROCESS' : 'HOOOD / Mobile Demo';
+  appFrame.src=enabled ? 'about:blank' : 'hoood-chapters/live-demo.html?screen='+encodeURIComponent(chapterId || 'ai');
+  appFrame.title=guidedFrameTitle;
+  points=[];
+  updateModuleView(false);
+  renderNotes();
+}
+let guidedFrameTitle=appFrame.title;
+function beginAnnotations(id){guidedFrameTitle=appFrame.title;chapterId=id;
+  if(usageProcess){appFrame.src='about:blank';return}
+  points=[];updateModuleView(false);renderNotes();scale=targetScale}
+function renderNotes(){
+  const visible=inModule ? points.filter(point=>['shopCanvas','shopConfirm','shopMore','shopNotes','shopReview'].includes(point.id)) : points;
+  const ids=new Set(visible.map(p=>p.id));
+  for(const [id,item] of notes) if(!ids.has(id)){item.pin.remove();item.text.remove();item.path.remove();notes.delete(id)}
+  for(const [index,p] of visible.entries()){
+    let item=notes.get(p.id);
+    if(!item){
+      const text=document.createElement('p'),pin=document.createElement('span'),path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      pin.className='annotation-pin';pin.ariaHidden='true';text.textContent=annotationCopy[p.id][1];path.setAttribute('pathLength','1');
+      text.style.setProperty('--delay',`${index*130}ms`);path.style.setProperty('--delay',`${index*130}ms`);
+      viewport.append(pin);list.append(text);lines.append(path);item={text,pin,path};notes.set(p.id,item);
+    }
+    item.pin.style.left=`${p.x*100}%`;item.pin.style.top=`${p.y*100}%`;
+    item.index=index;
+  }
+  placeNotes();
+}
+function placeNotes(){
+  if(!notes.size)return;
+  const r=scene.getBoundingClientRect(), device=phone.getBoundingClientRect(), w=r.width;
+  for(const [id,{pin,text,path,index}] of notes){
+    const left=annotationCopy[id][2]==='left';
+    if(!compact.matches){
+      const gap=(w-device.width)/2, inset=Math.min(32,w*.032);
+      text.style.maxWidth=`${gap-2*inset}px`;
+      const edge=gap-inset;
+      text.style.left=left?'auto':`${w-edge}px`;
+      text.style.right=left?`${w-edge}px`:'auto';
+      const fixedRows = {filters:.17,choose:.30,confirm:.80,shopEdit:.82,shopCanvas:.35,shopConfirm:.86,shopMore:.54,shopNotes:.84,shopReview:.75};
+      const row = fixedRows[id] ?? (notes.size===1 ? .42 : [.21,.32,.45,.57,.79][index]);
+      text.style.top=`${stage.clientHeight*row}px`;
+    }else{text.style.maxWidth='';text.style.left='';text.style.right='';text.style.top=''}
+    const t=text.getBoundingClientRect(), p=pin.getBoundingClientRect();
+    const x=p.left-r.left,y=p.top-r.top, baseline=text.offsetTop + (compact.matches?list.offsetTop:0)+text.offsetHeight+3;
+    const near=(left&&!compact.matches?t.right:t.left)-r.left, far=(left&&!compact.matches?t.left:t.right)-r.left;
+    if(compact.matches){const gutter=12+index*5;path.setAttribute('d',`M${x} ${y} H${gutter} V${baseline} H${far}`)}
+    else path.setAttribute('d',`M${x} ${y} H${x+(near-x)*.28} L${near} ${baseline} H${far}`);
+  }
+}
+window.addEventListener('message',({source,data})=>{
+  if(usageProcess||source!==appFrame.contentWindow||data?.chapter!==chapterId)return;
+  if(data.type==='hoood-anchors'){
+    if(inModule!==data.detail) updateModuleView(data.detail);
+    points=data.points.filter(p=>Object.hasOwn(annotationCopy,p.id)).sort((a,b)=>Math.round(a.y*100)-Math.round(b.y*100)||a.x-b.x);
+    renderNotes();
+
+  }
+});
+const embedFrame = window.frameElement;
+if (embedFrame) {
+  function sizeStage() {
+    const height = Math.max(535, Math.min(parent.innerHeight * .78, compact.matches ? 720 : 790));
+    document.documentElement.style.setProperty('--embed-stage-height', `${height}px`);
+  }
+  sizeStage();
+  parent.addEventListener('resize', sizeStage);
+  window.addEventListener('pagehide', () => parent.removeEventListener('resize', sizeStage), {once:true});
+  new ResizeObserver(() => {
+    embedFrame.style.height = `${Math.ceil(document.querySelector('main').getBoundingClientRect().height)}px`;
+  }).observe(document.querySelector('main'));
+}
+document.fonts.ready.then(placeNotes);
+new ResizeObserver(layout).observe(stage);setUsageProcess(true);
+</script><script src="hoood-chapters/chapters.js"></script><script defer src="hoood-chapters/mode-switch.js"></script></html>

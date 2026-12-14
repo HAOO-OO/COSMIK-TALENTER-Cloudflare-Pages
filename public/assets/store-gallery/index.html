@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PSYLOS1 editorial gallery</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#191a1c;color:white;font:16px Arial,sans-serif}
+#viewport{height:100%;overflow:hidden;touch-action:none;cursor:grab}
+#viewport::-webkit-scrollbar{display:none}#viewport.dragging{cursor:grabbing}
+#wall{position:relative;isolation:isolate;height:100%;will-change:transform}
+.strip{position:absolute;top:0}
+.tile{position:absolute;display:block;padding:0;border:0;background:transparent;color:inherit;aspect-ratio:4/5;border-radius:4%;cursor:inherit;user-select:none;-webkit-user-select:none;transform:perspective(800px) var(--vertical-pose, rotateX(0deg)) rotateY(var(--tilt,0deg)) scale(var(--card-scale,1))}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;box-shadow:0 3px 8px #0006;filter:grayscale(1) brightness(.53);transition:transform .82s cubic-bezier(.22,.62,.22,1),filter .78s ease-in-out,box-shadow .82s ease}
+.tile:focus-visible{outline:2px solid white;outline-offset:3px}
+#viewport:not(.dragging) .tile:focus-visible img,.tile:active img{filter:none}
+@media(hover:hover){
+  #viewport:not(.dragging) .strip:has(.tile:hover){z-index:3}
+  #viewport:not(.dragging) .tile:hover{z-index:2}
+  #viewport:not(.dragging) .tile:hover img{transform:translateY(-5%) scale(1.16);filter:grayscale(0) brightness(1.04);box-shadow:0 18px 30px #000b,0 0 0 1px #ffffff90}
+}
+@media(prefers-reduced-motion:reduce){.tile img{transition:none}#viewport:not(.dragging) .tile:hover img{transform:none}}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#05060870 100%)}
+dialog{background:transparent;padding:0;border:0;max-width:none;max-height:none;overflow:visible}
+dialog::backdrop{background:#070809dc;backdrop-filter:blur(7px);opacity:1;transition:opacity .42s ease}
+dialog[data-closing]::backdrop{opacity:0}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+dialog button{opacity:1;transition:opacity .18s ease .32s}
+@starting-style{dialog[open] button{opacity:0}}
+dialog[data-closing] button{opacity:0;transition-delay:0s}
+.tile img.preview-source{visibility:hidden}
+@media(prefers-reduced-motion:reduce){dialog::backdrop,dialog button{transition:none}}
+dialog img{height:min(86dvh,110vw);width:auto;aspect-ratio:4/5;border-radius:3%;display:block}
+dialog button{position:absolute;right:6px;top:6px;width:34px;height:34px;border:1px solid #ffffff50;border-radius:50%;background:#151618cc;color:white;font-size:23px;cursor:pointer}
+</style></head>
+<body><main id="viewport" aria-label="Drag or use the arrow keys to explore PSYLOS1 editorial covers" tabindex="0"><div id="wall"></div></main>
+<dialog aria-label="Enlarged image"><img alt=""><button aria-label="Close preview" autofocus>×</button></dialog>
+<script type="module" src="gallery.js"></script></body></html>

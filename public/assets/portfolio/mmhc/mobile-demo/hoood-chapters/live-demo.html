@@ -1,0 +1,362 @@
+<!doctype html><html lang="en"><head><base href="https://1207-demo.vercel.app/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hoood Demo 01 · Discover interests</title><link rel="stylesheet" href="styles/main.css?v=202612091808"><script>
+// Demo edits last for one visit to a chapter. The embedded Studio shares this store.
+const chapterStorage = new Map();
+const phoneStorage = {
+  get length(){return chapterStorage.size},
+  key(i){return [...chapterStorage.keys()][i] ?? null},
+  getItem(k){return chapterStorage.get(String(k)) ?? null},
+  setItem(k,v){chapterStorage.set(String(k),String(v))},
+  removeItem(k){chapterStorage.delete(String(k))},
+  clear(){chapterStorage.clear()}
+};
+Object.defineProperty(window,'localStorage',{value:phoneStorage,configurable:true});
+</script><script src="scripts/asset-runtime.js?v=202612091808"></script><script src="scripts/app-1.js?v=202612091808"></script><script src="scripts/ai-studio-data.js?v=202612091808"></script><script src="scripts/ai-studio-inline.js?v=1796885701"></script><style>html { overscroll-behavior: contain } * { scrollbar-width: none } ::-webkit-scrollbar { display: none }
+#aiVideoPanel.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+</style></head><body style="visibility:hidden"><div id="app"><main id="home" class="screen"><div class="black"><div class="topline"><img crossorigin class="home-brand-logo" src="assets/extracted/eb4f9c68b604acc1.svg" alt="hoood"><span class="header-bell" aria-label="Notifications"><!-- @license lucide-static v0.487.0 - ISC -->
+<svg
+  class="lucide lucide-bell"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg>
+</span><button type="button" class="demo-reset" onclick="resetDemo()">↺ Reset demo</button></div><div class="account"><span class="avatar"><img crossorigin src="assets/extracted/035ea79174fb61b8.jpg" alt="Creator profile"></span><span><b>Hoood Creator</b><br><span class="muted">Promoter</span></span><span class="withdraw"><span class="muted tiny">Withdrawable</span><br><b>$0</b> ›</span></div><div class="level"><b><span class="level-icon"><!-- @license lucide-static v0.487.0 - ISC -->
+<svg
+  class="lucide lucide-award"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+  <circle cx="12" cy="8" r="6" />
+</svg>
+</span> Promoter → Bronze</b><span style="float:right">0%</span><div class="bar"></div><span class="muted tiny">$1 more in GMV to unlock Bronze</span></div></div><div id="newTasks" class="tasks"></div><div class="pad"><div class="periods"><button>7D</button><button>30D</button><button>90D</button><button class="on">ALL</button><button>CUSTOM</button></div><div class="stats"><div class="stat"><span class="tiny muted">GMV</span><strong>$0</strong><span class="muted">0 orders ›</span></div><div class="stat"><span class="tiny muted">COMMISSION</span><strong>$0</strong><span class="muted">avg. rate 0% ›</span></div><div class="stat"><span class="tiny muted">PAID AMOUNT</span><strong>$0</strong><span class="muted">All Time ›</span></div><div class="stat"><span class="tiny muted">ORDER COUNT</span><strong>0</strong><span class="muted">All Time ›</span></div></div><button class="full dark" onclick="alert('本地原型：提现页面尚未复刻')">Withdraw funds</button><div class="panel"><header>PRODUCT GMV <span style="float:right" onclick="show('catalog')">View all ›</span><br><span class="muted">GMV by product</span></header><div class="empty">No product GMV yet</div></div><div class="panel"><header>RECENT WITHDRAWALS <span style="float:right">View all ›</span></header><div class="empty">No recent withdrawals.</div></div></div></main>
+<main id="catalog" class="screen hidden"><div class="black"><div class="topline"><span class="tiny muted">MY PRODUCTS</span><span>PRICES FOR 🇺🇸 US ⌄</span></div><div class="topline"><div><h1>CATALOG</h1><span class="tiny muted" id="catalogCount">0 OF 0 ACTIVE</span></div><button class="dark" style="border:1px solid #333;padding:12px" onclick="show('samples')">Request sample</button></div></div><div class="toolbar"><input class="search" placeholder="⌕ Search products..." oninput="renderCatalog(this.value)"><div class="tools"><button class="filter" onclick="openFilter()">▽ FILTERS</button><select class="sort" id="catalogSort" onchange="renderCatalog()"><option>Default order</option><option>Newly listed</option><option>Price: low to high</option><option>Price: high to low</option></select></div></div><div class="tabs"><button class="active" onclick="setTab(this,'All')">All (<span class="count">0</span>)</button><button onclick="setTab(this,'Active')">Active (<span class="count">0</span>)</button><button onclick="setTab(this,'Inactive')">Inactive (<span id="inactiveCount">0</span>)</button></div><div id="catalogGrid" class="catalog-list"></div><div id="catalogEmpty" class="empty">No products yet</div></main>
+<main id="add" class="screen hidden"><div class="black"><div class="topline"><span onclick="show('catalog')" class="muted">‹ Back</span><span>PRICES FOR 🇺🇸 US ⌄</span></div><h1>Add products</h1><span class="muted">Choose multiple products in your shop</span></div><div class="toolbar"><input class="search" placeholder="⌕ Search products..." oninput="renderProducts()" id="search"><div class="tools"><button class="filter" onclick="openFilter()">▽ FILTERS</button><select class="sort" id="sort" onchange="renderProducts()"><option>Newly listed</option><option>Price: low to high</option><option>Price: high to low</option></select></div></div><div id="productGrid" class="grid"></div><div id="emptySearch" class="empty hidden">No products found</div></main><main id="ai" class="screen hidden"><div id="aiStudioHome" class="ai-studio-home"><div class="black ai-studio-hero"><div class="topline"><span class="tiny muted">CREATOR STUDIO</span></div><h1>AI STUDIO</h1><div class="ai-hero-cards"><button type="button" id="aiHeroAvatarCard" class="ai-hero-card" onclick="openAiStudioLegacy('avatar')"><span class="ai-hero-thumb" id="aiHeroAvatarThumb"><img crossorigin src="assets/extracted/035ea79174fb61b8.jpg" alt=""></span><span class="ai-hero-copy"><b>My Avatar</b><small id="aiHeroAvatarStatus">Ready to use</small></span></button><button type="button" id="aiHeroLooksCard" class="ai-hero-card" onclick="openAiStudioLegacy('looks')"><span class="ai-hero-thumb" id="aiHeroLooksThumb"><img crossorigin src="studio-media/look-demo-01.jpg" alt=""></span><span class="ai-hero-copy"><b>My Looks</b><small id="aiHeroLooksStatus">3 looks saved</small></span></button></div></div><div class="ai-studio-body"><button type="button" class="ai-row-card" onclick="openAiStudioLegacy('media')"><span class="ai-row-left"><span class="ai-media-thumbs" aria-hidden="true"><img crossorigin src="studio-media/style-pick-1.jpg" alt=""><img crossorigin src="studio-media/style-pick-2.jpg" alt=""></span><span><strong>Media library</strong><small>7 items · Generated &amp; uploads</small></span></span><span class="ai-row-arrow">&gt;</span></button><button type="button" class="ai-row-card ai-row-compact" onclick="openAiStudioLegacy('tasks')"><span><strong>Tasks</strong><small>1 ready · 0 running</small></span><span class="ai-row-arrow">&gt;</span></button><div class="ai-tabs" role="tablist"><button type="button" class="active" role="tab" aria-selected="true" onclick="setAiCreationTab(this,'image')">Image Creation</button><button type="button" role="tab" aria-selected="false" onclick="setAiCreationTab(this,'video')">Video</button></div><div id="aiImagePanel" class="ai-creation-grid"><button type="button" class="ai-style-tile" onclick="openSameStyleModal('studio-media/style-pick-1.jpg','Urban Sky Look')"><img crossorigin src="studio-media/style-pick-1.jpg" alt="Style look 1"></button><button type="button" class="ai-style-tile" onclick="openSameStyleModal('studio-media/style-pick-2.jpg','Punk Field Look')"><img crossorigin src="studio-media/style-pick-2.jpg" alt="Style look 2"></button><button type="button" class="ai-style-tile" onclick="openSameStyleModal('studio-media/style-pick-3.jpg','Grunge Close-up')"><img crossorigin src="studio-media/style-pick-3.jpg" alt="Style look 3"></button><button type="button" class="ai-style-tile" onclick="openSameStyleModal('studio-media/style-pick-4.jpg','Night Flash Y2K')"><img crossorigin src="studio-media/style-pick-4.jpg" alt="Style look 4"></button><button type="button" class="ai-style-tile" onclick="openSameStyleModal('studio-media/style-pick-5.jpg','Surreal Editorial')"><img crossorigin src="studio-media/style-pick-5.jpg" alt="Style look 5"></button><button type="button" class="ai-style-tile ai-style-add" onclick="openCustomImageCreation()"><span class="ai-style-plus">+</span><span>Custom</span></button></div><div id="aiVideoPanel" class="ai-video-list hidden"><div class="ai-video-card" onclick="openAiStudioLegacy('video:sofa')"><video muted loop playsinline autoplay poster="studio-media/sofa-four-looks.jpg" src="studio-media/sofa-four-looks.mp4"></video><div class="ai-video-meta"><span class="tiny">4-LOOK OUTFIT CHANGE</span><b>Sofa 4-Look</b><small>Use My Avatar or a saved look</small></div><span class="ai-video-cta">CREATE &gt;</span></div><div class="ai-video-card" onclick="openAiStudioLegacy('video:street')"><video muted loop playsinline autoplay poster="studio-media/street-four-looks.jpg" src="studio-media/street-four-looks.mp4"></video><div class="ai-video-meta"><span class="tiny">4-LOOK OUTFIT CHANGE</span><b>Street 4-Look</b><small>Use My Avatar or a saved look</small></div><span class="ai-video-cta">CREATE &gt;</span></div><div class="ai-video-card" onclick="openAiStudioLegacy('video:subway')"><video muted loop playsinline autoplay poster="studio-media/subway-personal-look.jpg" src="studio-media/subway-personal-look.mp4"></video><div class="ai-video-meta"><span class="tiny">PERSONAL LOOK</span><b>Subway Look</b><small>Use My Avatar or a saved look</small></div><span class="ai-video-cta">CREATE &gt;</span></div></div></div></div><div id="aiLegacyWrap" class="ai-legacy-wrap hidden"><div id="aiStudioHost" class="ai-studio-host"><div id="aiStudioApp"></div><div id="aiStudioModalRoot"></div><div id="aiStudioToastRoot" aria-live="polite"></div></div></div><div id="sameStyleModal" class="same-style-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sameStyleTitle" onclick="if(event.target===this)closeSameStyleModal()"><div class="same-style-sheet"><div class="same-style-head"><b id="sameStyleTitle">USE MY AVATAR</b><button type="button" onclick="closeSameStyleModal()" aria-label="Close">×</button></div><div class="same-style-body"><div class="same-style-preview"><img crossorigin id="sameStyleRefImg" alt="Selected style reference"></div><div class="same-style-info"><p class="muted">Choose your avatar to recreate this style.</p><div class="same-style-avatars"><button type="button" class="same-style-avatar on" onclick="pickSameStyleAvatar(this,'My Avatar · Default')"><img crossorigin id="sameStyleAvatarImg" src="studio-media/identity-result-face.jpg" alt=""><span>My Avatar</span></button><button type="button" class="same-style-avatar" onclick="pickSameStyleAvatar(this,'Upload new photo')"><span class="same-style-avatar-plus">+</span><span>Other photo</span></button></div><button type="button" id="sameStyleGoBtn" class="same-style-go" onclick="runSameStyleGenerate()">GENERATE SAME STYLE &gt;</button></div></div></div></div></main><main id="profile" class="screen hidden"><div class="black profile-hero"><span class="tiny muted">CREATOR PORTAL</span><div class="account"><span class="avatar"><img crossorigin src="assets/extracted/035ea79174fb61b8.jpg" alt="Creator profile"></span><span><b>Hoood Creator</b><br><span style="border:1px solid #999;padding:2px;font-size:9px">L1 Promoter</span> <span class="muted">Commission 30%</span></span><button class="edit" onclick="unavailable()">✎ Edit</button></div></div><div class="profile-level"><b>♙ L1 Promoter → Bronze</b><span style="float:right" class="muted">0% ›</span><div class="bar"></div><small class="muted">$1 more in GMV to unlock Bronze</small></div><div class="profile-section"><div class="section-title">SHOP LINK</div><div class="profile-row"><span class="profile-copy">https://aris.hoood.com</span><button onclick="unavailable()">▢ Copy</button></div></div><div class="profile-section"><div class="section-title">TOOLS</div><button class="profile-row" onclick="unavailable()"><span class="profile-icon">↪</span><span class="profile-copy"><strong>Promo Links</strong><small>Manage your promo links</small></span><span class="chevron">›</span></button><button class="profile-row" onclick="show('samples')"><span class="profile-icon">♧</span><span class="profile-copy"><strong>Samples</strong><small>Request &amp; track samples</small></span><span class="chevron">›</span></button><button class="profile-row" onclick="unavailable()"><span class="profile-icon">▤</span><span class="profile-copy"><strong>Orders</strong><small>Recent orders &amp; commission</small></span><span class="chevron">›</span></button><button class="profile-row" onclick="unavailable()"><span class="profile-icon">▥</span><span class="profile-copy"><strong>Commission</strong><small>Commission breakdown</small></span><span class="chevron">›</span></button><button class="profile-row" onclick="openTagViewer()"><span class="profile-icon">✳</span><span class="profile-copy"><strong>Interests &amp; style</strong><small>View and edit your interests</small></span><span class="chevron">›</span></button></div><div class="profile-actions"><button onclick="unavailable()"><strong>Withdraw funds</strong><small>Available balance</small></button><button onclick="unavailable()"><strong>Withdrawal history</strong><small>Records</small></button></div><div class="profile-section"><div class="section-title">ACCOUNT SETTINGS</div><button class="profile-row" onclick="unavailable()"><span class="profile-copy"><strong>Personal info</strong><small>Avatar, nickname, region</small></span><span class="chevron">›</span></button><button class="profile-row" onclick="unavailable()"><span class="profile-copy"><strong>Linked social</strong><small>Instagram · YouTube</small></span><span class="chevron">›</span></button><button class="profile-row" onclick="unavailable()"><span class="profile-copy"><strong>Security</strong><small>Change password</small></span><span class="chevron">›</span></button><button class="profile-row" onclick="unavailable()"><span class="profile-copy"><strong>Shipping address</strong><small>Default sample address</small></span><span class="chevron">›</span></button><button class="profile-row" onclick="unavailable()"><span class="profile-copy"><strong>Payout account</strong><small>PayPal</small></span><span class="chevron">›</span></button><button class="profile-row" onclick="unavailable()"><span class="profile-copy"><strong>Notifications</strong><small>Manage alerts</small></span><span class="chevron">›</span></button></div><div class="profile-section"><button class="profile-row" onclick="unavailable()">Contact us <span class="chevron" style="margin-left:auto">›</span></button><button class="profile-row" onclick="unavailable()">Log out <span class="chevron" style="margin-left:auto">›</span></button></div></main>
+<main id="shop" class="screen hidden"><div class="shop-top"><div class="shop-titlebar"><strong>Customize Shop</strong><button onclick="shopNotice('Draft saved locally for this demonstration.')">▣</button><button onclick="shopNotice('Store preview is simulated.')">◎</button><button class="publish" onclick="shopNotice('Publishing is simulated; nothing has been published.')">Publish</button></div><div class="shop-toolbar"><button onclick="setShopMode(this)">DIY</button><button class="active" onclick="setShopMode(this)">TEMPLATE</button><span class="divider"></span><button class="active" onclick="setShopTab(this)">Home</button><button onclick="setShopTab(this)">Shop all</button><button onclick="setShopTab(this)">Gallery</button><span>🇺🇸 US⌄</span></div></div><div class="shop-canvas"><div class="canvas-nav"><span>ARIS</span><span>⊙　☰</span></div><div class="canvas-hero"><span class="tiny">NEW ALBUM · OUT NOW</span><h1>ARIS</h1><p>Bloom in the Dark — 11 tracks, signed vinyl and tour merch.</p><button style="background:none;color:white;border:1px solid white;padding:10px 15px;border-radius:20px" onclick="shopNotice('Store preview is simulated.')">SHOP THE DROP →</button></div><div class="shop-modules"><h2>THE SOUND THAT DEFINES NOW</h2><p>Discover the latest picks.</p><div class="shop-product-grid"><img crossorigin src="assets/extracted/2aa6fee51924662f.jpg" alt=""><img crossorigin src="assets/extracted/aa49ca9f703540ac.jpg" alt=""></div><h2>OFFICIAL MERCH</h2><p>Made in small runs with the people who made the record.</p></div></div></main><div id="shopBottom" class="shop-bottom hidden"><button onclick="shopNotice('Modules are represented for this demonstration.')">☷ Modules</button><button onclick="shopNotice('Template: Beauvoir')">◈ Beauvoir</button></div>
+<section id="congrats" class="celebrate hidden"><div class="celebrate-logo">hoood</div><div class="confetti" aria-hidden="true"><i style="--x:7%;--delay:0.0s;--duration:2.2s"></i><i style="--x:44%;--delay:1.3s;--duration:2.45s"></i><i style="--x:81%;--delay:0.2s;--duration:2.7s"></i><i style="--x:22%;--delay:1.5s;--duration:2.95s"></i><i style="--x:59%;--delay:0.4s;--duration:3.2s"></i><i style="--x:0%;--delay:1.7s;--duration:2.2s"></i><i style="--x:37%;--delay:0.6s;--duration:2.45s"></i><i style="--x:74%;--delay:1.9s;--duration:2.7s"></i><i style="--x:15%;--delay:0.8s;--duration:2.95s"></i><i style="--x:52%;--delay:2.1s;--duration:3.2s"></i><i style="--x:89%;--delay:1.0s;--duration:2.2s"></i><i style="--x:30%;--delay:2.3s;--duration:2.45s"></i><i style="--x:67%;--delay:1.2s;--duration:2.7s"></i><i style="--x:8%;--delay:0.1s;--duration:2.95s"></i><i style="--x:45%;--delay:1.4s;--duration:3.2s"></i><i style="--x:82%;--delay:0.3s;--duration:2.2s"></i><i style="--x:23%;--delay:1.6s;--duration:2.45s"></i><i style="--x:60%;--delay:0.5s;--duration:2.7s"></i><i style="--x:1%;--delay:1.8s;--duration:2.95s"></i><i style="--x:38%;--delay:0.7s;--duration:3.2s"></i><i style="--x:75%;--delay:2.0s;--duration:2.2s"></i><i style="--x:16%;--delay:0.9s;--duration:2.45s"></i><i style="--x:53%;--delay:2.2s;--duration:2.7s"></i><i style="--x:90%;--delay:1.1s;--duration:2.95s"></i><i style="--x:31%;--delay:0.0s;--duration:3.2s"></i><i style="--x:68%;--delay:1.3s;--duration:2.2s"></i></div><div class="celebrate-main"><img crossorigin src="assets/extracted/30fa4eec94303b79.png" alt="Happy Hoood cat"><h1>Step 1 complete!</h1><p>Your interests are saved.<br>Next, explore products recommended for your style.</p></div><div><button onclick="afterCongrats(true)">NEXT STEP: ADD 5 PRODUCTS →</button><button class="secondary" onclick="afterCongrats(false)">DO IT LATER</button></div></section><section id="startingKit" class="crop-page hidden"><div class="crop-head"><button onclick="closeStartingKit()">‹ Home</button><h2>Make your shop yours</h2><span class="muted">GETTING STARTED · 03 / 03</span></div><div class="crop-body"><p>Let’s create a shop around the products you selected. Upload one photo to create a shop preview.</p><div class="hero-upload"><b>SHOP COVER IMAGE</b><p class="muted">Upload one photo and crop it for your shop.</p><img crossorigin id="heroPreview" class="hidden" alt="Your cropped shop image"><input id="heroFile" type="file" accept="image/jpeg,image/png" class="hidden" onchange="chooseHero(event)"><button id="kitUpload" onclick="document.getElementById('heroFile').click()">UPLOAD IMAGE</button><p class="muted">16:9 · Recommended 2400 × 1350 · JPG or PNG</p></div></div><div class="crop-footer"><button id="kitDone" onclick="generateShopPreview()" disabled>PREVIEW MY SHOP</button><button onclick="closeStartingKit()" style="background:white;color:#111">DO IT LATER</button></div></section><section id="cropPage" class="crop-page hidden"><div class="crop-head"><button onclick="closeCrop()">‹ Back to starting kit</button><h2>Crop your image</h2><span class="muted">Hero image · 16:9</span></div><div class="crop-body"><p>Drag to move your photo. Pinch to zoom.</p><canvas id="cropCanvas" width="2400" height="1350" aria-label="Image crop preview. Drag to reposition, pinch to zoom."></canvas><label>Zoom <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1" oninput="zoomCropWithSlider(this.value)"></label><small class="muted">Recommended 2400 × 1350 · JPG or PNG</small></div><div class="crop-footer"><button onclick="saveCrop()">USE THIS IMAGE</button></div></section><main id="samples" class="screen hidden"><div class="black"><span class="muted" onclick="show('home')">‹ Back</span><h1>Request samples</h1><span class="muted">Choose products to request as samples</span></div><div class="pad"><div class="panel"><header>SAMPLE CREDIT</header><div style="padding:16px"><b id="sampleCredit">$0.00</b><br><span class="muted">Demo credit · illustrative amount</span></div></div><p class="muted">This sample request is a simulation. No order will be submitted.</p></div><div id="sampleProducts"></div><div class="pad"><button class="full dark" onclick="sampleContinue()">CONTINUE →</button></div></main><section id="tagViewer" class="tag-editor hidden"><div class="editor-header"><button onclick="closeTagViewer()">‹ Profile</button><h2>Interests &amp; style</h2><span class="muted">Your creator preferences</span></div><div class="editor-scroll" id="viewerGroups"></div><div class="editor-footer"><button onclick="openTagEditor()">EDIT PREFERENCES →</button></div></section><section id="tagEditor" class="tag-editor hidden"><div class="editor-header"><button onclick="closeTagEditor()">‹ Back</button><h2>Edit interests</h2><span class="muted">Update your creator preferences</span></div><div class="editor-scroll" id="editorGroups"></div><div class="editor-footer"><p id="editorError" class="editor-error hidden"></p><button onclick="saveTagEditor()">Save changes</button></div></section><div id="actions" class="bottom-action hidden"></div><nav class="nav"><button id="nav-home" onclick="show('home')"><span class="icon"><!-- @license lucide-static v0.487.0 - ISC -->
+<svg
+  class="lucide lucide-layout-dashboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+</span>Home</button><button id="nav-shop" onclick="openShopMenu()"><span class="icon"><!-- @license lucide-static v0.487.0 - ISC -->
+<svg
+  class="lucide lucide-store"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+  <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+  <path d="M2 7h20" />
+  <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" />
+</svg>
+</span>Shop</button><button id="nav-assistant" class="nav-assistant" onclick="openChat()" aria-label="Open Hoood Assistant"><span class="nav-cat-head"><img crossorigin src="assets/extracted/1e4e38a6b11c1041.png" alt="Hoood Assistant"></span></button><button id="nav-ai" onclick="show('ai')"><span class="icon"><!-- @license lucide-static v0.487.0 - ISC -->
+<svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg>
+</span>AI Studio</button><button id="nav-profile" onclick="show('profile')"><span class="icon"><!-- @license lucide-static v0.487.0 - ISC -->
+<svg
+  class="lucide lucide-user"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" />
+</svg>
+</span>Profile</button></nav><div id="shopMenuModal" class="shop-menu-modal hidden" role="dialog" aria-modal="true" aria-labelledby="shopMenuTitle" onclick="if(event.target===this)closeShopMenu()"><div class="shop-menu-sheet"><div class="shop-menu-head"><b id="shopMenuTitle">SHOP</b><button type="button" onclick="closeShopMenu()" aria-label="Close shop menu">×</button></div><div class="shop-menu-list"><button type="button" class="shop-menu-item" onclick="selectShopMenu('samples')"><span><strong>Apply product sample</strong><small>Request free samples with your creator credit</small></span><span class="shop-menu-arrow">&gt;</span></button><button type="button" class="shop-menu-item" onclick="selectShopMenu('catalog')"><span><strong>My product list</strong><small>Manage and add products in your catalog</small></span><span class="shop-menu-arrow">&gt;</span></button><button type="button" class="shop-menu-item" onclick="selectShopMenu('shop')"><span><strong>Customize my shop</strong><small>Design and customize your storefront</small></span><span class="shop-menu-arrow">&gt;</span></button></div></div></div><div class="cat-launcher" id="catLauncher"><span class="cat-speech" onclick="openChat()"><span class="cat-speech-text">What can I do for you?</span><button type="button" class="cat-speech-close" onclick="dismissCatSpeech(event)" aria-label="Dismiss tip">×</button></span><button class="cat-button" onclick="openChat()" aria-label="Open assistant"><img crossorigin class="cat-standing" src="assets/extracted/1e4e38a6b11c1041.png" alt="" draggable="false"><img crossorigin class="cat-lifted" src="assets/cat-lifted.png" alt="" draggable="false"></button></div><div id="chatBackdrop" class="chat-backdrop hidden" onclick="closeChat()"></div><section id="chat" class="chat hidden" role="dialog" aria-modal="true" aria-label="Hoood Assistant"><button class="chat-handle" id="chatHandle" type="button" aria-label="Expand chat" aria-expanded="false"></button><div class="chat-head"><button class="assistant-menu" type="button" onclick="openConversationDrawer()" aria-label="Open assistant menu" aria-controls="conversationDrawer" aria-expanded="false">☰</button><span class="chat-avatar"><img crossorigin src="assets/extracted/1e4e38a6b11c1041.png" alt=""><svg class="cat-glasses" aria-hidden="true" viewBox="0 0 30 10"><path d="M1 1h10v7H1zM19 1h10v7H19zM11 4h8" fill="none" stroke="white" stroke-width="2" shape-rendering="crispEdges"/></svg><svg class="cat-gift" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18v13H3zM2 7h20v4H2z" fill="white" stroke="black" stroke-width="2"/><path d="M12 7v15M3 11h18M12 7C5 7 5 1 8 2c3 0 4 5 4 5Zm0 0c7 0 7-6 4-5-3 0-4 5-4 5Z" fill="none" stroke="black" stroke-width="2" shape-rendering="crispEdges"/></svg><span class="chat-task-badge" aria-hidden="true"></span></span><span><b id="assistantTitle">Kuro</b><br><small id="assistantSubtitle">Here to help you get started</small></span><button onclick="closeChat()" aria-label="Close assistant">×</button></div><div class="chat-messages" id="chatMessages"></div><div id="conversationBackdrop" class="conversation-backdrop hidden" onclick="closeConversationDrawer()"></div><aside id="conversationDrawer" class="conversation-drawer hidden" aria-label="Assistant menu"><div class="conversation-drawer-head"><b>ASSISTANT</b><button type="button" onclick="closeConversationDrawer()" aria-label="Close assistant menu">×</button></div><div id="conversationList"></div><small>Available during this page session</small></aside><div id="assistantHomeDock" class="assistant-home-dock hidden" aria-label="Quick actions"></div><form class="chat-form" onsubmit="sendChat(event)"><div class="attach-wrap"><button type="button" class="attach-toggle" aria-label="Add attachment" aria-expanded="false" onclick="toggleAttachments()">+</button><div id="attachMenu" class="attach-menu hidden"><button type="button" onclick="document.getElementById('chatImageUpload').click();toggleAttachments(false)">Upload an image</button><button type="button" onclick="openProductAttachments()">Choose from my products</button></div><input id="chatImageUpload" type="file" accept="image/*" hidden onchange="attachChatImage(this)"></div><input id="chatInput" placeholder="Ask me anything..." aria-label="Message"><button>Send</button></form></section><dialog id="demoResetDialog" class="skip-dialog demo-reset-dialog" aria-labelledby="demoResetTitle" aria-describedby="demoResetDescription">
+  <h2 id="demoResetTitle">Reset this demo?</h2>
+  <p id="demoResetDescription">Your changes in this demo, including AI Studio, will be cleared. The starting state will be restored.</p>
+  <p id="demoResetError" class="hidden" role="alert">The demo couldn’t be reset. Please try again.</p>
+  <form method="dialog">
+    <button class="skip-continue demo-reset-confirm" type="button" onclick="confirmDemoReset()">Reset demo</button>
+    <button class="skip-later" autofocus>Cancel</button>
+  </form>
+</dialog>
+<div id="skipModal" class="skip-backdrop hidden" onclick="if(event.target===this)closeSkipModal()"><div class="skip-dialog" role="dialog" aria-modal="true" aria-labelledby="skipTitle" aria-describedby="skipDesc"><h2 id="skipTitle">Skip for now?</h2><p id="skipDesc">Add your interests to help AI recommend products for you. You can finish this later.</p><button class="skip-continue" onclick="closeSkipModal()">Continue choosing</button><button class="skip-later" onclick="finishSkip()">Skip for now</button></div></div><section id="quiz" class="quiz hidden"><div class="quiz-top"><div class="topline"><span class="logo">hoood</span><button onclick="skipQuiz()">Skip for now</button></div><div style="margin-top:22px" class="tiny muted">YOUR CREATOR PROFILE <span id="quizStep" style="float:right"></span></div><div class="bar"><div id="quizProgress" style="background:white;height:100%"></div></div></div><div id="quizBody" class="quiz-body"></div><div id="quizControls" class="quiz-controls"></div></section><div id="overlay" class="overlay"><div class="sheet"><header>FILTER <button onclick="closeFilter()">×</button></header><div class="filter-body"><div class="side"><button>BRANDS</button><button onclick="document.getElementById('men').scrollIntoView()">MEN</button><button onclick="document.getElementById('women').scrollIntoView()">WOMEN</button><button onclick="document.getElementById('pricefilter').scrollIntoView()">PRICE RANGE</button><button>NEWEST LISTED</button></div><div class="filter-content"><h4>BRANDS</h4><div class="chips"><button>404</button><button>6CRAYON</button><button>8lome</button><button>ADC</button><button>BIGGOLD</button><button>All ›</button></div><h4 id="men">MEN</h4><div class="chips"><button>All</button><button>Tops</button><button>Bottoms</button><button>Footwear</button><button>Accessories</button></div><h4 id="women">WOMEN</h4><div class="chips"><button>All</button><button>Tops</button><button>Bottoms</button><button>Footwear</button><button>Dresses</button><button>Accessories</button></div><h4 id="pricefilter">PRICE RANGE</h4><div class="chips"><button>$0 – $25</button><button>$25 – $50</button><button>$50 – $100</button><button>$100+</button></div><h4>NEWEST LISTED</h4><div class="chips"><button>Last 7 days</button><button>Last 30 days</button></div></div></div><footer><button onclick="document.querySelectorAll('.chips .on').forEach(x=>x.classList.remove('on'))">CLEAR</button><button onclick="closeFilter()">APPLY</button></footer></div></div></div><script src="scripts/demo-shared.js?v=202612091808"></script><script src="scripts/demo-02.js?v=202612091808"></script><script src="scripts/demo-03.js?v=202612091808"></script><script src="scripts/demo-04.js?v=202612091808"></script><script src="scripts/demo-05.js?v=202612091808"></script><script src="scripts/app-2.js?v=202612091808"></script><script src="scripts/cat-launcher.js?v=202612091808"></script><script src="scripts/shop-annotate.js?v=202612091808"></script><script src="scripts/vendor/html-to-image.js?v=202612091808"></script><script src="scripts/export-4x.js?v=202612091808"></script><script>
+// Open the selected screen after the demo has registered its navigation.
+const freeNavigation = new URLSearchParams(location.search).get('mode') === 'usage';
+function openPhoneChapter() {
+  const requested = new URLSearchParams(location.search).get('screen') || location.hash.slice(1);
+  const assistantChapter = requested === 'assistant';
+  const screenId = freeNavigation || assistantChapter ? 'home' : ['ai', 'shop', 'add'].includes(requested) ? requested : 'ai';
+  if (typeof show !== 'function') {
+    document.body.replaceChildren(Object.assign(document.createElement('p'), {textContent:'The demo could not load. Check your connection and reload.'}));
+  } else {
+    if ((freeNavigation || screenId === 'ai') && typeof saveDemoAvatar === 'function' && !getDemoAvatar()) {
+      saveDemoAvatar({ ...demoAvatarSample });
+      document.querySelector('#aiHeroAvatarThumb img').src = demoAvatarSample.face;
+    }
+    window.__aiAvatarPrompted = true;
+    show(screenId);
+    if (assistantChapter) {
+      openChat();
+      setChatExpanded(true);
+      // Closing the assistant in its own chapter returns to the opening conversation.
+      document.querySelector('#chat [aria-label="Close assistant"]').onclick = () => location.reload();
+      document.getElementById('chatBackdrop').onclick = () => location.reload();
+    }
+    document.querySelectorAll('nav.nav button').forEach(button => {
+      button.disabled = !freeNavigation && button.id !== 'nav-assistant';
+    });
+  }
+  document.body.style.visibility = 'visible';
+}
+
+// The chapter keeps its navigation locally. Read the default portraits from the live demo.
+async function syncCloudPortraits() {
+  const selectors = ['#home .avatar img', '#profile .avatar img',
+    '#aiHeroLooksThumb img', '#sameStyleAvatarImg'];
+  const slots = selectors.map(selector => {
+    const image = document.querySelector(selector);
+    return { selector, image, initialSrc: image?.src };
+  });
+  const response = await fetch(document.baseURI, { cache: 'no-cache', credentials: 'omit' });
+  if (!response.ok) return;
+  const template = document.createElement('template');
+  template.innerHTML = await response.text();
+  for (const { selector, image, initialSrc } of slots) {
+    const src = template.content.querySelector(selector)?.getAttribute('src');
+    // Studio may already have applied the visitor's own photo or selected look.
+    if (!src || !image?.isConnected || image.src !== initialSrc) continue;
+    const url = new URL(src, response.url);
+    if (url.protocol === 'https:' && url.href !== initialSrc) image.src = url.href;
+  }
+}
+
+openPhoneChapter();
+// Keep the initial portraits when the cloud document is unavailable.
+syncCloudPortraits().catch(() => {});
+const chapter = new URLSearchParams(location.search).get('screen') || 'ai';
+// Touch uses native scrolling. A primary mouse drag mirrors a finger swipe.
+let swipe = null, suppressClick = false;
+const editable = 'input,textarea,select,[contenteditable="true"]';
+document.addEventListener('selectstart', event => {
+  if (!event.target.closest?.(editable)) event.preventDefault();
+});
+document.addEventListener('pointerdown', event => {
+  if (!event.isPrimary) return;
+  suppressClick = false;
+  if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest(editable)) return;
+  const candidates = [];
+  for (let node = event.target; node; node = node.parentElement) {
+    const css = getComputedStyle(node);
+    if (css.touchAction === 'none' || node.matches('canvas,[draggable="true"],[role="slider"]')) return;
+    const root = node === document.scrollingElement;
+    const canX = node.scrollWidth > node.clientWidth + 1 && (root || /auto|scroll/.test(css.overflowX));
+    const canY = node.scrollHeight > node.clientHeight + 1 && (root || /auto|scroll/.test(css.overflowY));
+    if (canX || canY) candidates.push({node, canX, canY});
+  }
+  swipe = {id:event.pointerId, x:event.clientX, y:event.clientY, candidates, scroller:null};
+}, true);
+document.addEventListener('pointermove', event => {
+  if (!swipe || event.pointerId !== swipe.id) return;
+  if (!(event.buttons & 1)) { endPhoneSwipe(); return; }
+  const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
+  if (!swipe.scroller) {
+    if (Math.hypot(dx, dy) < 6) return;
+    swipe.horizontal = Math.abs(dx) > Math.abs(dy);
+    const match = swipe.candidates.find(item => swipe.horizontal ? item.canX : item.canY);
+    if (!match) return;
+    swipe.scroller = match.node;
+    swipe.origin = swipe.horizontal ? match.node.scrollLeft : match.node.scrollTop;
+    if (swipe.horizontal && match.node.id === 'aiVideoPanel') match.node.classList.add('is-dragging');
+    match.node.setPointerCapture(event.pointerId);
+    suppressClick = true;
+  }
+  if (swipe.horizontal) swipe.scroller.scrollLeft = swipe.origin - dx;
+  else swipe.scroller.scrollTop = swipe.origin - dy;
+  event.preventDefault();
+}, true);
+function endPhoneSwipe() {
+  const panel = swipe?.scroller;
+  if (panel?.classList.contains('is-dragging')) {
+    const left = panel.scrollLeft;
+    const first = panel.firstElementChild.getBoundingClientRect().left;
+    const max = panel.scrollWidth - panel.clientWidth;
+    const stops = Array.from(panel.children, card => Math.min(max, card.getBoundingClientRect().left - first));
+    const nearest = stops.reduce((best, stop) => Math.abs(stop - left) < Math.abs(best - left) ? stop : best);
+    panel.classList.remove('is-dragging');
+    panel.scrollLeft = nearest;
+  }
+  swipe = null;
+}
+for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+  document.addEventListener(type, event => { if (swipe?.id === event.pointerId) endPhoneSwipe(); }, true);
+}
+document.addEventListener('dragstart', event => { if (swipe) event.preventDefault(); });
+document.addEventListener('click', event => {
+  if (!suppressClick || !event.detail) return;
+  suppressClick = false;
+  event.preventDefault(); event.stopImmediatePropagation();
+}, true);
+const phoneTrail=[chapter === 'assistant' ? 'home' : chapter];
+function recordPhoneScreen(){
+  const id=document.querySelector('main.screen:not(.hidden)')?.id;
+  if(!id || id===phoneTrail.at(-1))return;
+  if(phoneTrail.at(-2)===id)phoneTrail.pop();else phoneTrail.push(id);
+}
+function onScreen(el){
+  if(!el || !el.getClientRects().length)return false;
+  const r=el.getBoundingClientRect();
+  const x=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2));
+  const y=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));
+  return el.contains(document.elementFromPoint(x,y));
+}
+function activeStoreEditor(){
+  return (freeNavigation || chapter === 'shop') && document.querySelector('#shopAnnotateToggle.active:not(.hidden)');
+}
+function backWithinPhone(){
+  const dialog=document.querySelector('dialog[open]');
+  if(dialog){dialog.close();return}
+  if (chapter === 'assistant') {
+    if (!document.getElementById('conversationDrawer').classList.contains('hidden')) closeConversationDrawer();
+    else location.reload();
+    return;
+  }
+  // Use each sheet's own dismiss action so form state and scroll survive.
+  const sheets=[['#conversationBackdrop',closeConversationDrawer],['#chat',closeChat],
+    ['#sameStyleModal',closeSameStyleModal],['#skipModal',closeSkipModal],['#shopMenuModal',closeShopMenu],
+    ['#overlay',closeFilter],['#tagEditor',closeTagEditor],['#tagViewer',closeTagViewer],
+    ['#cropPage',closeCrop],['#startingKit',closeStartingKit]];
+  for(const [selector,close] of sheets){if(onScreen(document.querySelector(selector))){close();return}}
+  const editor=activeStoreEditor();
+  if(editor){editor.click();return}
+  if(onScreen(document.getElementById('aiLegacyWrap'))){
+    const modal=document.getElementById('aiStudioModalRoot');
+    const scope=modal?.querySelector('.modal') || document.getElementById('aiStudioHost');
+    const back=[...scope.querySelectorAll('[data-ai-action],button')].find(el=>onScreen(el) && (el.matches('button.back') || el.textContent.trim()==='Back'));
+    if(back)back.click();else closeAiStudioLegacy();
+    return;
+  }
+  recordPhoneScreen();
+  if(phoneTrail.length>1){phoneTrail.pop();show(phoneTrail.at(-1))}
+}
+window.addEventListener('message',event=>{
+  if(event.source===parent && event.data?.type==='hoood-phone-back')backWithinPhone();
+});
+const anchors = chapter === 'ai' ? [
+  ['avatar', '#aiHeroAvatarCard', .17, .5],
+  ['looks', '#aiHeroLooksCard', .90, .5],
+  ['library', '#aiStudioHome .ai-row-card', .82, .56],
+  ['tasks', '#aiStudioHome .ai-row-compact', .82, .60],
+  ['preview', '#aiStudioHome .ai-tabs button', .12, .76]
+
+] : chapter === 'add' ? [
+  ['filters', '#add .filter', .25, .5],
+  ['choose', '#productGrid .check', .5, .5],
+  ['confirm', '#actions .selectedbar button', .84, .5]
+] : chapter === 'shop' ? [['shopEdit', '#shopAnnotateToggle:not(.active)', .78, .5],
+     ['shopConfirm', '#shopAnnotateBar:not(.hidden) #shopAnnotateAction', .8, .5]] : [];
+function currentAnchors(){
+  if (chapter === 'shop' && document.querySelector('#shopAnnotatePanel:not(.hidden)')) {
+    return [['shopReview', '#shopAnnotateSendAll', .86, .5]];
+  }
+  if (!activeStoreEditor()) return anchors;
+  if (document.querySelector('#shopAnnotateBar:not(.hidden)')) return anchors;
+  const saved = document.querySelector('#shopAnnotateDock:not(.hidden)');
+  if (saved) return [
+    ['shopMore', '#shopAnnotateOverlay:not(.hidden)', .90, .44],
+    ['shopNotes', '#shopAnnotateDock:not(.hidden)', .15, .5]
+  ];
+  return [['shopCanvas', '#shopAnnotateOverlay:not(.hidden)', .08, .44]];
+}
+let scheduled = false, lastPositions = '';
+function reportAnchors() {
+  scheduled = false;
+  recordPhoneScreen();
+  if (freeNavigation) return;
+  const points = [];
+  for (const [id, selector, fx, fy] of currentAnchors()) {
+    for (const el of document.querySelectorAll(selector)) {
+      const box = el.getBoundingClientRect();
+      const x = box.left + fx * box.width;
+      const canvas = id === 'shopCanvas' || id === 'shopMore';
+      const top = canvas ? Math.max(0,box.top) : box.top;
+      const bottom = canvas ? Math.min(innerHeight,box.bottom) : box.bottom;
+      const y = top + fy * (bottom - top);
+      if (!box.width || !box.height || !el.contains(document.elementFromPoint(x, y))) continue;
+      points.push({id, x:x / innerWidth, y:y / innerHeight});
+      break;
+    }
+  }
+  const detail = chapter === 'assistant' ? document.getElementById('chat').classList.contains('hidden') : !!activeStoreEditor() || !document.getElementById(chapter)?.getClientRects().length ||
+    Array.from(document.querySelectorAll('#aiLegacyWrap, [role="dialog"], dialog[open], #chat, #overlay, #generatedPreview')).some(el => {
+      if (!el.getClientRects().length) return false;
+      const box=el.getBoundingClientRect(), x=Math.min(innerWidth-1,Math.max(0,box.left+box.width/2)), y=Math.min(innerHeight-1,Math.max(0,box.top+box.height/2));
+      return el.contains(document.elementFromPoint(x,y));
+    });
+  const key = JSON.stringify([points,detail]);
+  if (key === lastPositions) return;
+  lastPositions = key;
+  parent.postMessage({type:'hoood-anchors', chapter, points, detail}, '*');
+}
+function scheduleReport() {
+  if (!scheduled) { scheduled = true; requestAnimationFrame(reportAnchors); }
+}
+new MutationObserver(scheduleReport).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['class','style','hidden','open']});
+window.addEventListener('scroll', scheduleReport, true);
+window.addEventListener('resize', scheduleReport);
+document.addEventListener('transitionend', scheduleReport, true);
+document.addEventListener('load', scheduleReport, true);
+scheduleReport();
+if (freeNavigation && new URLSearchParams(location.search).get('guide') === 'creator') {
+  import(new URL('creator-guide.js', location.href).href);
+}
+</script></body></html>
