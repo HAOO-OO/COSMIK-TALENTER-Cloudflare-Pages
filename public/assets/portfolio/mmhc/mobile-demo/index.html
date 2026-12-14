@@ -47,7 +47,36 @@
 .chapter-layout .scene {height:var(--embed-stage-height,clamp(535px,78svh,790px))}
 @media(max-width:850px){.chapter-layout .scene{height:auto}.phone-stage{height:var(--embed-stage-height,clamp(535px,78svh,720px))}}
 header{gap:16px}#demo-mode-switch{flex:none;display:grid;place-items:center}
-main.usage-process :is(#demo-back,.chapter-nav,.annotation-list,.annotation-lines){display:none}
+.demo-model-label {
+  position:absolute; top:20px; right:22px; z-index:4;
+  color:#a0a4a8; font:400 14px/1.2 "Barlow Condensed",sans-serif; letter-spacing:.045em;
+  pointer-events:none;
+}
+.mobile-demo .demo-model-label { top:18px; right:16px; }
+main.usage-process :is(#demo-back,.demo-model-label,.chapter-nav,.annotation-list,.annotation-lines){display:none}
+/* Use the parent page breakpoint, since the demo iframe is inset. */
+.mobile-demo .chapter-layout { grid-template-columns: minmax(0,1fr); }
+.mobile-demo .chapter-layout .scene { container-type:inline-size; height:auto; }
+.mobile-demo #demo-back { left:14px; top:14px; }
+.mobile-demo #demo-back .sling-button + .sling-button { display:none; }
+.mobile-demo .phone-stage {
+  --demo-width: min(100cqw - 32px, clamp(266px, var(--embed-stage-height, 660px) * .46, 334px));
+  height:calc(var(--demo-width) / .484 + 40px);
+}
+.mobile-demo .chapter-layout .device { width:var(--demo-width); max-width:none; }
+@container (max-width: 500px) {
+  .mobile-demo .usage-pages { padding-top:50px; }
+}
+.mobile-demo .chapter-layout .chapter-nav { grid-area:2/1; width:100%; }
+.mobile-demo .chapter-nav .option-wheel { height:144px; border-top:1px solid #ffffff20; }
+.mobile-demo .chapter-nav .option-wheel__item {
+  left:0; width:100%; max-width:none; text-align:center; font-size:clamp(20px,3.5vw,23px);
+  line-height:44px; transform-origin:center;
+}
+.mobile-demo .chapter-nav .option-wheel__item--selected { font-size:clamp(25px,4.4vw,30px); font-weight:500; }
+@media (prefers-reduced-motion:no-preference) {
+  .mobile-demo .option-wheel__item { transition:font-size 220ms ease; }
+}
 </style><link rel="stylesheet" href="hoood-chapters/chapters.css">
 <template id="studio-guide-content">
   <video class="creator-guide-video" src="hoood-chapters/ai-studio.mp4" poster="hoood-chapters/ai-studio-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="AI Content Studio walkthrough"></video>
@@ -61,7 +90,7 @@ main.usage-process :is(#demo-back,.chapter-nav,.annotation-list,.annotation-line
   <video class="creator-guide-video" src="hoood-chapters/ai-store.mp4" poster="hoood-chapters/ai-store-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="AI Store Builder walkthrough"></video>
   <aside class="creator-guide-copy" lang="en"><h2>AI Store<br>Builder</h2><p>Tap the annotation tool, select the area you want to change, and describe the look you want. Send your notes to build and style your store in one click.</p></aside>
 </template>
-<main class="usage-process"><header><h1>HOOOD USAGE PROCESS</h1><div id="demo-mode-switch"></div></header><div class="chapter-layout"><div class="chapter-nav" id="chapter-nav"></div><section class="scene"><div id="demo-back"></div><div class="usage-pages"><div class="phone-stage"><div class="guide-phone"><div class="halo" aria-hidden="true"></div><div class="device"><div class="rim" aria-hidden="true"></div><div class="case"><div class="screen"><div class="status"><b>9:41</b><span>▴ ▰</span></div><div class="app-window"><iframe title="HOOOD interactive demo"></iframe><video class="creator-guide-video" src="hoood-chapters/creator-guide.mp4" poster="hoood-chapters/creator-guide-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="Creator guide walkthrough"></video></div></div></div></div></div><aside class="creator-guide-copy" lang="en"><h2>All-in-One<br>Creator Guide</h2><p>Follow the prompts to choose your tags and products, create your avatar, and launch your shop.</p></aside></div></div><div class="usage-controls" hidden><button type="button" class="usage-prev" aria-label="Previous usage page"></button><button type="button" class="usage-next" aria-label="Next usage page"></button><output aria-live="polite" aria-atomic="true"></output></div><svg class="annotation-lines" aria-hidden="true"></svg><div class="annotation-list" id="detail"></div></section></div><span class="chapter-status" aria-live="polite"></span></main>
+<main class="usage-process"><header><h1>HOOOD USAGE PROCESS</h1><div id="demo-mode-switch"></div></header><div class="chapter-layout"><div class="chapter-nav" id="chapter-nav"></div><section class="scene"><div id="demo-back"></div><small class="demo-model-label" lang="en">Demo Model</small><div class="usage-pages"><div class="phone-stage"><div class="guide-phone"><div class="halo" aria-hidden="true"></div><div class="device"><div class="rim" aria-hidden="true"></div><div class="case"><div class="screen"><div class="status"><b>9:41</b><span>▴ ▰</span></div><div class="app-window"><iframe sandbox="allow-scripts allow-forms allow-modals allow-downloads" title="HOOOD interactive demo"></iframe><video class="creator-guide-video" src="hoood-chapters/creator-guide.mp4" poster="hoood-chapters/creator-guide-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="Creator guide walkthrough"></video></div></div></div></div></div><aside class="creator-guide-copy" lang="en"><h2>All-in-One<br>Creator Guide</h2><p>Follow the prompts to choose your tags and products, create your avatar, and launch your shop.</p></aside></div></div><div class="usage-controls" hidden><button type="button" class="usage-prev" aria-label="Previous usage page"></button><button type="button" class="usage-next" aria-label="Next usage page"></button><output aria-live="polite" aria-atomic="true"></output></div><svg class="annotation-lines" aria-hidden="true"></svg><div class="annotation-list" id="detail"></div></section></div><span class="chapter-status" aria-live="polite"></span></main>
 <script src="hoood-chapters/usage-gallery.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -82,12 +111,18 @@ function updateModuleView(detail) {
   layout();
 }
 let usageProcess=false;
+const liveDemoUrl = screen => 'hoood-chapters/live-demo' + (location.protocol==='https:' ? '' : '.html') + '?screen=' + encodeURIComponent(screen);
 let chapterId, inModule=false, raf=0, last=0;
 // Parallel silhouettes form a curved edge behind the front glass.
 const rim=$('.rim');
 const finishes=['#45494b','#5b6062','#45494b','#393d40','#34383a','#303436','#2c3032','#292d30','#262a2c','#25292b','#292d30','#303437','#414549','#55595b','#414548','#272a2c'];
 finishes.forEach((color,i)=>{const layer=document.createElement('i');layer.className='rim-layer';layer.style.setProperty('--depth',`${-(i+1)*2}px`);layer.style.setProperty('--metal',color);rim.append(layer)});
 function layout(){
+  if (!usageProcess && mobileLayout.matches) {
+    baseScale=targetScale=scale=1;
+    wake();
+    return;
+  }
   const widthFit=(stage.clientWidth-36)/phone.offsetWidth;
   const fit=Math.min((parseFloat(getComputedStyle(scene).getPropertyValue("--embed-stage-height")) || Math.max(535, Math.min(innerHeight * .78, compact.matches ? 720 : 790))) / phone.offsetHeight, widthFit);
   baseScale=Math.min(fit,1);
@@ -127,19 +162,27 @@ const annotationCopy = {
   choose: ['Select products', '1. Select the products you want to add.', 'left'],
   confirm: ['Confirm', '2. Tap Confirm to add them to your store.', 'right']
 };
+const mobileLayout=(window.frameElement ? parent : window).matchMedia('(max-width:991px)');
 const notes=new Map();
+function syncDemoLayout() {
+  $('main').classList.toggle('mobile-demo', mobileLayout.matches && !usageProcess);
+  $('main').classList.toggle('mobile-usage', mobileLayout.matches && usageProcess);
+  if (phoneZoom && (mobileLayout.matches || usageProcess)) togglePhoneZoom();
+  layout();
+}
+mobileLayout.addEventListener('change', () => { syncDemoLayout(); renderNotes(); });
 let points=[];
 const usageGallery = createUsageGallery(stage);
 function setUsageProcess(enabled){
   usageProcess=enabled;
-  if(enabled && phoneZoom) togglePhoneZoom();
   $('main').classList.toggle('usage-process', enabled);
   usageGallery.reset(enabled);
+  syncDemoLayout();
   appFrame.inert = enabled;
   if (enabled) appFrame.tabIndex = -1;
   else appFrame.removeAttribute('tabindex');
   $('h1').textContent=enabled ? 'HOOOD USAGE PROCESS' : 'HOOOD / Mobile Demo';
-  appFrame.src=enabled ? 'about:blank' : 'hoood-chapters/live-demo.html?screen='+encodeURIComponent(chapterId || 'ai');
+  appFrame.src=enabled ? 'about:blank' : liveDemoUrl(chapterId || 'ai');
   appFrame.title=guidedFrameTitle;
   points=[];
   updateModuleView(false);
@@ -147,10 +190,10 @@ function setUsageProcess(enabled){
 }
 let guidedFrameTitle=appFrame.title;
 function beginAnnotations(id){guidedFrameTitle=appFrame.title;chapterId=id;
-  if(usageProcess){appFrame.src='about:blank';return}
+  if(usageProcess)return;
   points=[];updateModuleView(false);renderNotes();scale=targetScale}
 function renderNotes(){
-  const visible=inModule ? points.filter(point=>['shopCanvas','shopConfirm','shopMore','shopNotes','shopReview'].includes(point.id)) : points;
+  const visible=mobileLayout.matches ? [] : inModule ? points.filter(point=>['shopCanvas','shopConfirm','shopMore','shopNotes','shopReview'].includes(point.id)) : points;
   const ids=new Set(visible.map(p=>p.id));
   for(const [id,item] of notes) if(!ids.has(id)){item.pin.remove();item.text.remove();item.path.remove();notes.delete(id)}
   for(const [index,p] of visible.entries()){

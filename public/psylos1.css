@@ -1,4 +1,4 @@
-@import url("./project.css");
+@import url("./project.css?v=20261214-b1");
 .psy { color:#eee; gap:clamp(64px,9vw,150px); padding-top:clamp(130px,17vh,220px); font-family:Arial,sans-serif; }
 .psy h1,.psy h2,.psy-card strong,.psy-next {font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;line-height:.96;font-weight:600;letter-spacing:-.025em;margin:0}
 .psy-hero,.psy-heading,.psy-lead {max-width:760px;margin-left:clamp(0px,12vw,220px)}
@@ -36,7 +36,21 @@ psy-scenes{display:flex;gap:8px;touch-action:pan-y;user-select:none;min-height:c
 @media(prefers-reduced-motion:reduce){.psy-card{transition:none}}
 
 
-/* Project typography follows the original project shell at every breakpoint. */
+/* The text grid uses the scroll shell. Center the media on the full viewport. */
+.psy-project .project-scroll-shell { container-type: inline-size; }
+.psy-reference { --media-shift: calc(50vw - 50cqw); }
+.psy-reference .psy-interactive-space {
+  width: 100cqw;
+  margin-left: calc(50% - 50cqw);
+}
+.psy-reference :where(.project-hero-media-band,psy-store-preview,.store-feature,dolly-case,supply-demo,#psylos-outlook) {
+  position: relative;
+  left: var(--media-shift);
+}
+.psy-reference :where(dolly-case,supply-demo,#psylos-outlook) {
+  width: min(100%, calc(100cqw - 2 * var(--media-shift)));
+  margin-inline: auto;
+}
 .psy-reference .project-section-head { margin-bottom: var(--space-block, 32px); }
 .psy-reference :is(.psy-card, .psy-next, .psy-frame span, .psy-card strong, .psy-card em, .psy-card small, .psy-card-label, .psy-slot figcaption, .psy-note, .psy-metrics dt) { font-family: var(--font); }
 .psy-module .project-section-title{margin-block:14px 20px}
@@ -57,16 +71,17 @@ psy-scenes{display:flex;gap:8px;touch-action:pan-y;user-select:none;min-height:c
 .psy-closing .psy-device{justify-content:center}
 @media(max-width:700px){.psy-diagram{width:100%}.psy-diagram li{padding:10px 0}.psy-closing{grid-template-columns:1fr;gap:32px}.psy-diagram ul{gap:12px}}
 .psy-reference .psy-interactive-space .project-hero-media{background:#0d0e10;border:1px solid #303235;box-sizing:border-box}
+@media(max-width:991px){#store-gallery{aspect-ratio:1}}
 .psy-reference :is(.psy-store-heading,.psy-supply-heading) .project-content-shell-rail{display:block}
 .psy-reference .psy-store-heading .project-content-shell{max-width:none;padding-inline:0}
 .psy-reference .psy-module .project-section-title{max-width:none}
 .psy-reference .psy-module .project-contact-kicker + h2{margin-block-start:clamp(24px,3vw,48px)}
 @media(max-width:991px){.psy-reference .psy-store-heading .project-content-shell{padding-inline:var(--text-edge,20px)}}
 psy-store-preview{position:relative;display:block;container-type:inline-size;isolation:isolate;overflow:hidden;height:clamp(345px,54vw,800px);background:radial-gradient(ellipse at 50% 80%,#343638,#141517 70%);border-block:1px solid #444}
-.retail-zone{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 0 42px;pointer-events:none}
+.retail-zone{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0;pointer-events:none}
 .retail-screen{position:relative;overflow:hidden;box-sizing:border-box;border:4px solid #292a2b;background:#141517;box-shadow:0 15px 32px #0007,0 0 0 1px #999;transition:transform .48s ease,filter .48s ease;transform-origin:center}
 .retail-desktop .retail-screen{width:min(82cqw,calc((clamp(345px,54vw,800px) - 66px)*1.6));aspect-ratio:1.6;border-radius:8px}
-.retail-mobile .retail-screen{height:min(calc(100% - 24px),145cqw);aspect-ratio:9/17;border-radius:18px}
+.retail-mobile .retail-screen{height:min(calc(100% - 66px),145cqw);aspect-ratio:9/17;border-radius:18px}
 .retail-screen iframe{position:absolute;top:0;left:0;border:0;max-width:none;transform-origin:top left;background:#fff}
 .retail-zone figcaption{position:absolute;bottom:10px;font:500 14px/1.2 var(--font);letter-spacing:.13em;text-transform:uppercase;color:#ddd}
 psy-store-preview{--desktop-wing:42cqw;--phone-wing:44cqw;--hit:12%}
@@ -76,25 +91,52 @@ psy-store-preview:not([data-featured=mobile]) .retail-desktop,psy-store-preview[
 psy-store-preview:not([data-featured=mobile]) .retail-desktop .retail-screen,psy-store-preview[data-featured=mobile] .retail-mobile .retail-screen{pointer-events:auto}
 psy-store-preview:not([data-featured=mobile]) .retail-mobile .retail-screen{transform:translateX(var(--phone-wing)) perspective(1200px) rotateY(-39deg) rotateZ(5deg) scale(.8);filter:brightness(.68)}
 psy-store-preview[data-featured=mobile] .retail-desktop .retail-screen{transform:translate(calc(-1 * var(--desktop-wing)),-2%) perspective(1400px) rotateY(36deg) rotateZ(-5deg) scale(.76);filter:brightness(.68)}
-psy-store-preview[data-featured=mobile] .retail-mobile .retail-screen{transform:translateX(-3cqw)}
 psy-store-preview:not([data-featured=mobile]) .edge-left,psy-store-preview[data-featured=mobile] .edge-right{visibility:hidden}
 .retail-edge{position:absolute;inset-block:0;width:var(--hit);border:0;background:transparent;z-index:1;cursor:pointer;padding:0}
 .edge-left{left:0}.edge-right{right:0}
 .retail-edge:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media(max-width:991px){
+  psy-store-preview{touch-action:pan-y pinch-zoom}
+  psy-store-preview iframe{pointer-events:none}
+}
 @media(prefers-reduced-motion:reduce){.retail-zone .retail-screen{transition:none}}.psy-reference .psy-chapter .swag-mobile-head .project-section-title{grid-column:1/-1;margin:0}
 .psy-reference .psy-chapter .project-content-shell{margin-bottom:clamp(28px,4vw,60px)}
-.psy-reference .psy-store-heading{box-sizing:border-box;width:min(100%,1460px);margin-inline:auto;padding:30px clamp(14px,4vw,60px)}
+.psy-reference .psy-store-heading {
+  --media-inset: clamp(14px,4vw,60px);
+  --copy-end: min(12.5cqw, var(--project-content-max) / 8);
+  --copy-inset: calc(var(--copy-end) + 220px + var(--space-rail-gap));
+  padding-top: 30px;
+}
+.psy-store-heading > :is(.psy-retail-heading,.retail-external,.project-overview-lead) {
+  margin-inline: var(--copy-inset) var(--copy-end);
+}
+.psy-store-heading :is(psy-store-preview,.store-feature) {
+  width: calc(100% - 2 * var(--media-inset));
+  margin-inline: auto;
+}
+/* This heading sits inside the inset phone preview but follows the text grid. */
+.psy-store-heading .sf-mobile-heading {
+  margin-inline: calc(var(--copy-inset) - var(--media-inset) - var(--media-shift))
+                 calc(var(--copy-end) - var(--media-inset) + var(--media-shift));
+}
 .psy-retail-heading{margin:0 0 20px}
 .psy-reference .psy-retail-heading .project-section-title{margin:0;font:500 clamp(2.6rem,1.6rem + 5vw,3.75rem)/.92 var(--font);letter-spacing:.005em}
-.psy-store-heading > .project-overview-lead{margin:20px 0 0;max-width:65ch}
-@media(max-width:991px){.psy-reference .psy-retail-heading .project-section-title{font-size:clamp(1.9rem,4.8vw,2.7rem)}}
-@media(max-width:680px){.psy-reference .psy-store-heading{padding:18px 12px}}
+.psy-store-heading > .project-overview-lead{margin-block:20px 0}
+@media(max-width:991px){
+  .psy-reference .psy-store-heading{--copy-inset:var(--text-edge);--copy-end:var(--text-edge)}
+  .psy-reference .psy-retail-heading .project-section-title{font-size:clamp(1.9rem,4.8vw,2.7rem)}
+}
+@media(max-width:680px){.psy-reference .psy-store-heading{padding-top:18px;--media-inset:12px}}
 .store-feature{display:block;color:#eeeee9;font-family:var(--font)}
 .sf-bar{display:flex;align-items:center;gap:clamp(5px,1vw,18px);flex-wrap:wrap;padding:12px 0}
 .sf-bar button{background:none;color:#a6a7a5;border:0;padding:7px 4px;font:500 clamp(15px,1.3vw,20px)/1.2 var(--font);cursor:pointer}
 .sf-bar button[aria-pressed=true]{color:white;box-shadow:inset 0 -1px white}
 .sf-bar .sf-play{margin-left:auto;color:white;min-width:36px}
-.sf-device-film{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#151619;border:1px solid #353638;box-sizing:border-box}
+.sf-device-film{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#151619;border:1px solid #353638;box-sizing:border-box}
+/* Preserve the full frame for close-ups and transitions. */
+store-laptop .sf-device-film{object-view-box:inset(0% 0% 0%);transition:object-view-box .25s ease}
+store-laptop .sf-device-film.is-wide-shot{object-view-box:inset(5.5% 2.75% 0%)}
+@media(prefers-reduced-motion:reduce){store-laptop .sf-device-film{transition:none}}
 .sf-mobile-heading{margin:clamp(42px,6vw,84px) 0 20px;font:500 clamp(30px,5vw,60px)/.95 var(--font);text-transform:uppercase}
 .psy-store-heading > store-laptop{margin-top:clamp(36px,5vw,72px)}
 
@@ -223,13 +265,21 @@ supply-demo nav{justify-content:center;border-top:1px solid #ffffff20} supply-de
 .outlook-mark.tracing .mark-fill{animation:mark-solid 2.4s ease both}.outlook-mark.tracing .mark-dash{animation:mark-trace 2.4s ease both}
 @keyframes mark-solid{0%,18%{opacity:.15}70%,100%{opacity:1}}
 @keyframes mark-trace{0%{opacity:0;stroke-dashoffset:160}16%,70%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
-#psylos-outlook{grid-template-columns:minmax(0,640px) minmax(0,370px);justify-content:center;column-gap:clamp(20px,3vw,48px)}
+#psylos-outlook{
+  --phone-width:min(28vw,304px);
+  /* The closed cards occupy about 70% of the space reserved for the fan. */
+  grid-template-columns:minmax(0,58ch) calc(.7 * var(--phone-width));
+  justify-content:center;
+  column-gap:min(10vw,130px);
+  font-size:clamp(18px,1.5vw,24px);
+}
+@media(min-width:701px){#psylos-outlook{padding-inline:calc(.38 * var(--phone-width))}}
 .psy-outlook-copy .outlook-mark{margin-bottom:4px}
 .psy-outlook-copy h2{margin-top:8px}
 .mark-art svg{width:clamp(56px,5vw,76px);height:auto}.mark-art strong{font-size:clamp(32px,3.3vw,50px)}
-outlook-phone{display:block;position:relative;width:min(88%,304px);translate:clamp(-46px,-3vw,-20px) -16px;aspect-ratio:1/1.12;color:white}
+outlook-phone{display:block;position:relative;width:var(--phone-width);aspect-ratio:1/1.12;color:white}
 .outlook-screen{position:absolute;inset:0;isolation:isolate}
-.outlook-card,.outlook-lid{position:absolute;top:7%;left:21%;width:58%;height:86%;box-sizing:border-box;overflow:hidden;--metal:linear-gradient(132deg,#575b60 0%,#d1d2d3 16%,#72767a 29%,#373a3d 56%,#989a9d 82%,#494c50 100%);border:4px solid transparent;outline:1px solid #626569;border-radius:22px;box-shadow:1px 1px 0 #b5b7b9,2px 2px 0 #55585c,3px 3px 0 #35373a,4px 4px 0 #222427,5px 7px 9px #0009;transform-origin:50% 85%;transform:var(--rest)}
+.outlook-card,.outlook-lid{position:absolute;top:7%;left:21%;width:58%;height:86%;box-sizing:border-box;overflow:hidden;--metal:linear-gradient(132deg,#575b60 0%,#d1d2d3 16%,#72767a 29%,#373a3d 56%,#989a9d 82%,#494c50 100%);border:4px solid transparent;outline:1px solid #626569;border-radius:22px;box-shadow:1px 1px 0 #b5b7b9,2px 2px 0 #55585c,3px 3px 0 #35373a,4px 4px 0 #222427,5px 7px 9px #0009;transform-origin:center;transform:var(--rest)}
 .outlook-card{display:flex;flex-direction:column;background:linear-gradient(white,white) padding-box,var(--metal) border-box;color:#121212}
 .oc-store{z-index:3;--rest:translate(1%,0) rotate(-6deg);--spread:translate(-45%,4%) rotate(-12deg)}
 .oc-ins{z-index:2;--rest:translate(2.4%,-.6%) rotate(-5.4deg);--spread:translate(6%,-5%) rotate(1deg)}
@@ -244,7 +294,7 @@ outlook-phone.running .outlook-lid{animation:outlook-uncover 5s ease-in-out both
 @keyframes outlook-fan{0%,16%,100%{transform:var(--rest)}40%,70%{transform:var(--spread)}}
 @keyframes outlook-uncover{0%,100%{transform:var(--rest);opacity:1}16%,83%{transform:translate(-9%,-7%) rotate(-10deg);opacity:0}40%,70%{transform:translate(-13%,-10%) rotate(-12deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){outlook-phone.running .outlook-card{animation:none;transform:var(--spread)}outlook-phone.running .outlook-lid{animation:none;opacity:0}}
-@media(max-width:700px){#psylos-outlook{grid-template-columns:minmax(0,1fr);gap:22px}outlook-phone{width:min(72%,234px);translate:0 -8px}}
+@media(max-width:700px){#psylos-outlook{grid-template-columns:minmax(0,1fr);gap:22px;padding-inline:var(--text-edge)}outlook-phone{width:min(72%,234px)}}
 @media(prefers-reduced-motion:reduce){.mark-art{transition:none}.outlook-mark.tracing :is(.mark-fill,.mark-dash){animation:none}}
 
 /* Until selected, wheel input over an embedded site reaches the page scroll shell. */
@@ -259,7 +309,6 @@ dolly-case .case-pane:not([data-wheel-active]) iframe{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.outlook-mark .mark-art{transform:none;transition:none}}
 /* Use the page's section gap from the last visible control or cover. */
 .psy-reference .psy-store-heading{padding-bottom:0}
-.psy-store-heading store-phones{position:relative}
 .psy-store-heading store-phones .sf-bar{position:absolute;inset:100% 0 auto;padding:6px 0 0}
 .psy-reference>.psy-chapter{margin-block-start:calc(max(96px,var(--space-section)) - var(--space-section))}
 .psy-store-heading > .retail-external { margin-top: 4px; }

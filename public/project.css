@@ -2,6 +2,13 @@
 @import url("./assets/card-swap/stack.css");
 @import url("./assets/accordion-gallery/gallery.css");
 
+/* Reserve each gallery's footprint until its module is mounted. */
+creator-photo-gallery:empty { display: block; height: clamp(300px, 42vw, 460px); }
+@media (max-width: 520px) {
+  creator-photo-gallery:empty { height: clamp(480px, 145vw, 650px); }
+}
+ai-card-stack:empty { height: calc(min(63vw, 990px) * .678 + 322px); }
+
 ai-card-stack {
   display: block;
   width: 100%;
@@ -2207,9 +2214,25 @@ creator-store-viewport iframe {
 
 .creator-store-phones figcaption a:any-link { color: #fff; }
 
-@media (max-width: 700px) {
-  .swag-mobile-proof-grid.creator-store-phones { grid-template-columns: 1fr; gap: 32px; }
-  .creator-store-phones figure { max-width: 420px; }
+.creator-store-phones[data-chapter-gallery] { position: relative; overflow: visible; }
+.creator-store-phones[data-chapter-gallery] > button { display: none; }
+@media (max-width: 991px) {
+  .swag-mobile-proof-grid.creator-store-phones[data-chapter-gallery] {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: grab;
+  }
+  .creator-store-phones[data-chapter-gallery] > figure {
+    grid-area: 1/1;
+    width: min(420px, 100% - clamp(64px, 15vw, 88px));
+  }
+  .creator-store-phones > figure:not(.store-current, .store-outgoing) { display:none; }
+  .creator-store-phones > .store-outgoing { pointer-events:none; }
+  .creator-store-phones[data-chapter-gallery] > button { display:grid; top:calc(50% - 18px); width:clamp(32px,7.5vw,44px); }
+  .creator-store-phones creator-store-viewport:not(.store-interactive) iframe { pointer-events:none; }
 }
 
 .swag-mobile-proof-grid {
@@ -3214,55 +3237,8 @@ creator-store-viewport iframe {
   gap: 12px;
 }
 
-.project-explore-link {
-  position: relative;
-  display: inline-grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  column-gap: 10px;
-  width: fit-content;
-  color: rgba(255, 255, 255, 0.92);
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: var(--text-label);
-  font-weight: 500;
-  line-height: 1;
-  isolation: isolate;
-}
-
-.project-explore-link::before {
-  content: "";
-  width: 30px;
-  height: 1px;
-  background: currentColor;
-  align-self: center;
-  opacity: 1;
-}
-
-.project-explore-link::after {
-  content: "";
-  position: absolute;
-  top: calc(50% - 0.5px);
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: currentColor;
-  opacity: 1;
-  transition: width 260ms ease;
-  z-index: 0;
-}
-
 .project-explore {
   padding-bottom: 44px;
-}
-
-.project-explore-nav {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 72px);
-  align-items: center;
-  width: 100%;
 }
 
 .project-credits .project-detail-table {
@@ -3277,39 +3253,6 @@ creator-store-viewport iframe {
   opacity: 1;
   transform: none;
   filter: none;
-}
-
-.project-explore-link-next {
-  justify-self: end;
-  text-align: right;
-}
-
-.project-explore-link-next::before {
-  order: 2;
-}
-
-.project-explore-link-next .project-explore-link-label {
-  order: 1;
-}
-
-.project-explore-link-next::after {
-  right: 0;
-  left: auto;
-}
-
-.project-explore-link:hover::after,
-.project-explore-link:focus-visible::after {
-  width: 100%;
-}
-
-.project-explore-link-label {
-  position: relative;
-  z-index: 1;
-}
-
-body.using-keyboard .project-explore-link:focus-visible {
-  outline: 1px solid currentColor;
-  outline-offset: 6px;
 }
 
 .project-contact-intro > *,
@@ -6208,61 +6151,14 @@ body.project-page-mmhc .project-screen-narrative .project-gallery-media-stack {
 
 @media (max-width: 991px) {
 
-  body.project-page .project-explore-nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 12px;
+  body.project-page-mmhc .swag-mobile-experience .project-copy-column {
+    min-width: 0;
   }
 
-  body.project-page .project-explore-link {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
+  body.project-page-mmhc .swag-mobile-proof-grid {
     width: 100%;
-    height: 100%;
-    min-height: 54px;
-    padding: 15px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.34);
-    color: rgba(255, 255, 255, 0.94);
-    text-align: center;
-    font-size: var(--text-label);
-    line-height: 1.2;
-    letter-spacing: 0.12em;
-  }
-
-  body.project-page .project-explore-link::before,
-  body.project-page .project-explore-link::after {
-    display: none;
-  }
-
-  body.project-page .project-explore-link-next {
-    justify-self: stretch;
-    text-align: center;
-  }
-
-  body.project-page .project-explore-link[href*="project-shg-calgary"],
-  body.project-page:where(:not(.psy-project)) .project-explore-link[href*="project-mmhc"],
-  body.project-page .project-explore-link[href*="project-the-natural-nipple"] {
-    font-size: 0;
-  }
-
-  body.project-page .project-explore-link[href*="project-shg-calgary"]::after { content: "SHG"; }
-  body.project-page:where(:not(.psy-project)) .project-explore-link[href*="project-mmhc"]::after { content: "MMHC"; }
-  body.project-page .project-explore-link[href*="project-the-natural-nipple"]::after { content: "TNN"; }
-
-  body.project-page .project-explore-link[href*="project-shg-calgary"]::after,
-  body.project-page:where(:not(.psy-project)) .project-explore-link[href*="project-mmhc"]::after,
-  body.project-page .project-explore-link[href*="project-the-natural-nipple"]::after {
-    display: inline-block;
-    position: static;
-    inset: auto;
-    width: auto;
-    height: auto;
-    background: none;
-    opacity: 1;
-    transition: none;
-    font-size: var(--text-label);
-    letter-spacing: 0.12em;
+    max-width: 100%;
+    margin-inline: 0;
   }
 
   body.project-page-the-natural-nipple .project-overview:not(.project-credits) .project-detail-table {
@@ -6605,11 +6501,33 @@ body.project-page-swag .swag-mobile-chapter-screenshot .swag-mobile-chapter-shel
   }
 }
 
-.hoood-creator-directory { display: block; width: 100%; height: 150px; margin-top: clamp(36px, 5vw, 72px); border: 0; }
+creator-directory { display: block; margin-top: clamp(36px, 5vw, 72px); }
+.hoood-creator-directory { display: block; width: 100%; height: 150px; border: 0; }
+body.project-page-mmhc .grid-lines {
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    var(--table-left) var(--table-top), var(--table-right) var(--table-top),
+    var(--table-right) var(--table-bottom), var(--table-left) var(--table-bottom),
+    var(--table-left) var(--table-top), 0 0);
+}
 
 @media (min-width: 992px) {
   /* Let the first chapter occupy the transparent space below the overview. */
   .swag-pitch-deck + .swag-mobile-experience:has(> .swag-mobile-chapter-01.swag-mobile-chapter-screenshot:first-child) {
     margin-top: clamp(-252px, -20.5vw, -200px);
+  }
+}
+
+/* Let the operations intro use the same width as the card stack below it. */
+.swag-mobile-experience > .project-content-shell-rail:has(+ ai-card-stack) > .project-copy-column {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+@media (min-width: 992px) {
+  .project-content-shell-rail:has(+ ai-card-stack) .swag-mobile-head {
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+    gap: clamp(36px,5vw,84px);
+  }
+  .project-content-shell-rail:has(+ ai-card-stack) .project-section-title {
+    font-size:clamp(2.6rem,5vw,3.75rem);
   }
 }

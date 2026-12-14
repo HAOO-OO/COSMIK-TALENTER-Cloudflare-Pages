@@ -12,8 +12,10 @@
   let primed = false;
   let resumePromise = null;
 
+  let ambientMuted = readSessionValue(AMBIENT_SESSION_ENABLED_KEY) === "false";
   let ambientEnabled = false;
   let ambientAllowed = false;
+  let interacted = false;
   let ambientStarted = false;
   let activeAmbient = null;
   let ambientSourceNode = null;
@@ -144,7 +146,7 @@
   }
 
   function startAmbientTrack() {
-    if (ambientStarted) return;
+    if (!interacted || ambientMuted || ambientStarted) return;
     ambientStarted = true;
     ambientEnabled = true;
     disposeAmbientElement();
@@ -152,28 +154,7 @@
     activeAmbient = createAmbientElement();
     ensureAmbientAnalysis();
 
-    activeAmbient.addEventListener("loadedmetadata", () => {
-      activeAmbient.play().then(() => {}).catch(() => {
-        ambientStarted = false;
-      });
-    }, { once: true });
-
-    activeAmbient.addEventListener("canplaythrough", () => {
-      if (!activeAmbient.paused) return;
-      activeAmbient.play().then(() => {}).catch(() => {
-        ambientStarted = false;
-      });
-    }, { once: true });
-
-    activeAmbient.play().then(() => {
-      persistAmbientEnabled(true);
-      if (context && context.state === "suspended") {
-        context.resume().catch(() => {});
-      }
-    }).catch(() => {
-      // Browser blocked autoplay until a user gesture; we'll retry on startAmbient().
-      ambientStarted = false;
-    });
+    playAmbientElement();
   }
 
   function prime() {
@@ -242,13 +223,11 @@
   }
 
   function stopAmbientTrack() {
-    persistAmbientEnabled(false);
     ambientEnabled = false;
     ambientStarted = false;
 
     if (!activeAmbient) return;
     activeAmbient.pause();
-    activeAmbient.currentTime = 0;
   }
 
   function resumeAmbientTrack() {
@@ -261,13 +240,17 @@
     ambientStarted = true;
     ensureAmbientAnalysis();
 
-    activeAmbient.play().then(() => {
+    playAmbientElement();
+  }
+
+  function playAmbientElement() {
+    const audio = activeAmbient;
+    audio.play().then(() => {
+      if (audio !== activeAmbient || ambientMuted) return;
       persistAmbientEnabled(true);
-      if (context && context.state === "suspended") {
-        context.resume().catch(() => {});
-      }
+      if (context?.state === "suspended") context.resume().catch(() => {});
     }).catch(() => {
-      ambientStarted = false;
+      if (audio === activeAmbient && audio.paused) ambientStarted = false;
     });
   }
 
@@ -287,9 +270,13 @@
   }
 
   function toggleAmbient() {
+    interacted = true;
     ambientAllowed = true;
 
-    if (isAmbientPlaying()) {
+    ambientMuted = !ambientMuted;
+    persistAmbientEnabled(!ambientMuted);
+    syncMusicToggle();
+    if (ambientMuted) {
       stopAmbientTrack();
       return false;
     }
@@ -461,6 +448,7 @@
 
   function bindPrimeEvents() {
     const unlock = () => {
+      interacted = true;
       ambientAllowed = true;
       prime();
       if (ambientEnabled && !ambientStarted) {
@@ -509,6 +497,23 @@
     }, 120);
   });
 
+  const musicToggle = document.createElement("button");
+  musicToggle.className = "music-toggle";
+  musicToggle.type = "button";
+  musicToggle.setAttribute("aria-label", "Mute background music");
+  musicToggle.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 9h4l5-4v14l-5-4H3z"/>
+    <path class="music-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+    <path class="music-off" d="m16 9 6 6m0-6-6 6"/>
+  </svg>`;
+  function syncMusicToggle() {
+    musicToggle.setAttribute("aria-pressed", String(ambientMuted));
+    musicToggle.title = ambientMuted ? "Unmute background music" : "Mute background music";
+  }
+  syncMusicToggle();
+  musicToggle.addEventListener("click", () => { prime(); toggleAmbient(); });
+  document.querySelector(".language-switch")?.before(musicToggle);
+
   bindPrimeEvents();
 
   window.SiteAudio = {
@@ -522,6 +527,7 @@
     shouldRestoreAmbient: shouldRestoreAmbientFromSession,
     restoreAmbient: restoreAmbientFromSession,
     startAmbient() {
+      if (ambientMuted) return;
       ambientAllowed = true;
       ambientEnabled = true;
       startAmbientTrack();

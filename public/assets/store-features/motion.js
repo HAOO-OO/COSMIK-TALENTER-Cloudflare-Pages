@@ -64,7 +64,14 @@ class DeviceFilm extends HTMLElement {
     this.sync(); label();
   }
   sync() {
-    const current = this.locked ?? this.starts.findLastIndex(time => this.video.currentTime >= time);
+    const time = this.video.currentTime;
+    const current = this.locked ?? this.starts.findLastIndex(start => time >= start);
+    if (this.localName === "store-laptop") {
+      // The poster, feature clips and two wide shots have extra backdrop above the laptop.
+      const wide = (this.paused && !this.video.readyState) || this.locked !== null ||
+        (time >= 1.6 && time < 5.4) || (time >= 8.8 && time < 15.3);
+      this.video.classList.toggle("is-wide-shot", wide);
+    }
     this.keys.forEach((button, i) => button.setAttribute("aria-pressed", String(current === i)));
   }
   disconnectedCallback() {

@@ -43,16 +43,53 @@
     return html;
   }
 
+  let stopWatchingVideos;
+  function watchRouteVideos(root) {
+    stopWatchingVideos?.();
+    const videos = root.querySelectorAll("video[data-lazy-play]");
+    if (!videos.length) return;
+    const visible = new Set();
+    const suspended = new Set(videos);
+    const update = video => {
+      if (visible.has(video) && !document.hidden) {
+        if (suspended.delete(video)) video.play().catch(() => {});
+      } else if (!video.paused) {
+        suspended.add(video);
+        video.pause();
+      }
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+        update(target);
+      }
+    });
+    videos.forEach(video => observer.observe(video));
+    const sync = () => videos.forEach(update);
+    document.addEventListener("visibilitychange", sync);
+    stopWatchingVideos = () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      videos.forEach(video => video.pause());
+      stopWatchingVideos = null;
+    };
+  }
+
   function activateLazyGallery(pageRoot) {
     if (lazyGalleryObserver) {
       lazyGalleryObserver.disconnect();
       lazyGalleryObserver = null;
     }
     if (!pageRoot) return;
-    const lazyEls = pageRoot.querySelectorAll("img[data-lazy-src], [data-lazy-glitch], video[data-lazy-play]");
+    const lazyEls = pageRoot.querySelectorAll("[data-lazy-src], [data-lazy-glitch], [data-lazy-poster]");
     if (!lazyEls.length) return;
 
     const loadEl = (el) => {
+      if (el.dataset.lazyPoster) {
+        el.poster = el.dataset.lazyPoster;
+        delete el.dataset.lazyPoster;
+      }
       const src = el.getAttribute("data-lazy-src");
       if (src) {
         el.setAttribute("src", src);
@@ -69,13 +106,6 @@
           if (lazyGalleryObserver) lazyGalleryObserver.unobserve(innerImg);
         }
       }
-      // Preview videos: load + play just-in-time (autoplay was removed so they do not
-      // fetch up front; on desktop their cards are display:none so this never fires).
-      if (el.hasAttribute && el.hasAttribute("data-lazy-play")) {
-        el.removeAttribute("data-lazy-play");
-        const playPromise = el.play();
-        if (playPromise && typeof playPromise.catch === "function") playPromise.catch(() => {});
-      }
     };
 
     if (typeof IntersectionObserver !== "function") {
@@ -83,17 +113,13 @@
       return;
     }
 
-    const scrollRoot = pageRoot.querySelector(".project-scroll-shell")
-      || pageRoot.querySelector(".about-scroll-shell")
-      || null;
-
     lazyGalleryObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         loadEl(entry.target);
         observer.unobserve(entry.target);
       });
-    }, { root: scrollRoot, rootMargin: "1500px 0px", threshold: 0 });
+    }, { rootMargin: "360px 0px", threshold: 0 });
 
     lazyEls.forEach((el) => lazyGalleryObserver.observe(el));
   }
@@ -111,7 +137,6 @@
     routeClassNames,
     waitForWindowLoad,
     withTimeout,
-    configureExternalLinks,
     getProjectScrollRoot,
     bindContactForm,
     bindTitleGlitch,
@@ -145,19 +170,13 @@
     // same camera-pan as About ↔ Home ↔ Contact.
     const ROUTE_SPATIAL_POSITIONS = {
       privacy: -2,
-      about: -1,
       aiSystem: -1,
-      globalExpansion: -1,
+
       hoood: -1,
       home: 0,
       contact: 1,
-      projectShgCalgary: 2,
       progressAndCases: document.documentElement.lang === "en" ? -1 : 2,
       projectMmhc: 3,
-      projectSwag: 4,
-      projectTheNaturalNipple: 5,
-      projectPortfolioSystem: 6,
-      personalSkullDrawing: 7
     };
     // Exit: 1 s ease-in (builds momentum, departs cleanly).
     // Enter: 1.6 s strong ease-out-expo — translate settles while fade
@@ -184,65 +203,16 @@
       return null;
     }
 
-    // Project navigation is an entry-relative JOURNEY, not a fixed chain.
-    // PROJECT_JOURNEY_ORDER is the canonical project order; getProjectJourney
-    // moves whichever project you entered to the front and lists the rest in
-    // this order, so "next" walks through every other project before the end.
-    const PROJECT_JOURNEY_ORDER = [
-      { id: "projectShgCalgary", href: "project-shg-calgary.html", label: "Syndicate Hospitality Group" },
-      { id: "projectMmhc", href: "project-mmhc.html", label: "Manhattan Mental Health Counseling" },
-      { id: "projectSwag", href: "project-swag.html", label: "S.W.A.G." },
-      { id: "projectTheNaturalNipple", href: "project-the-natural-nipple.html", label: "The Natural Nipple" }
-    ];
-    // The Skull Drawing is a card in the MOBILE project list, so on mobile it
-    // joins the bottom-of-project journey like any other project. On desktop it
-    // stays a "Personal orbit" constellation piece with its own archive links
-    // (Back to orbit / Start a conversation), so it is NOT in the desktop journey.
-    const MOBILE_JOURNEY_EXTRA = { id: "personalSkullDrawing", href: "personal-skull-drawing.html", label: "Skull Drawing" };
-    // The shared sky travels a steady step per project advance (continuous feel).
+    // Keep the project transition anchored to the entry page.
     const PROJECT_ANCHOR_BASE = { x: -0.075, y: 0.01 };
     const PROJECT_ANCHOR_STEP = { x: -0.035, y: -0.006 };
     let journeyEntryRouteId = null;
-
-    function getJourneyOrder() {
-      return isMobileViewport()
-        ? [...PROJECT_JOURNEY_ORDER, MOBILE_JOURNEY_EXTRA]
-        : PROJECT_JOURNEY_ORDER;
-    }
-
-    function getProjectJourney(entryId) {
-      const order = getJourneyOrder();
-      if (entryId === "aiSystem") {
-        return [{ id: entryId, href: "ai-system.html", label: "AI SYSTEM" },
-          ...order.filter((project) => project.id !== "projectSwag")];
-      }
-      if (entryId === "progressAndCases") {
-        return [{ id: entryId, href: "progress-and-cases.html", label: "PROGRESS AND CASES" },
-          ...order.filter((project) => project.id !== "projectShgCalgary")];
-      }
-      const entry = order.find((project) => project.id === entryId);
-      if (!entry) return order.slice();
-      return [entry, ...order.filter((project) => project.id !== entryId)];
-    }
 
     function getProjectJourneyAnchor(index) {
       return {
         x: PROJECT_ANCHOR_BASE.x + PROJECT_ANCHOR_STEP.x * index,
         y: PROJECT_ANCHOR_BASE.y + PROJECT_ANCHOR_STEP.y * index
       };
-    }
-
-    // Within the project journey, next = right / previous = left, regardless of
-    // the fixed spatial axis (which can't represent an entry-relative order).
-    function getNavigationPanDirection(fromId, toId, journey) {
-      if (journey && fromId && isProjectRoute({ id: fromId }) && isProjectRoute({ id: toId })) {
-        const fromIndex = journey.findIndex((project) => project.id === fromId);
-        const toIndex = journey.findIndex((project) => project.id === toId);
-        if (fromIndex >= 0 && toIndex >= 0 && fromIndex !== toIndex) {
-          return toIndex > fromIndex ? "right" : "left";
-        }
-      }
-      return getPanDirection(fromId, toId);
     }
 
     function normalizePath(pathname) {
@@ -330,7 +300,7 @@
     }
 
     function forceMobileInitialScrollTop() {
-      if (!isMobileViewport()) {
+      if (!isMobileViewport() || shouldOpenHomePortfolioFromUrl()) {
         return;
       }
 
@@ -389,15 +359,6 @@
     }
 
     function openPortfolioRoute({ instant = false } = {}) {
-      if (isMobileHomeExperience() && supportedRoutes.portfolio) {
-        setMenuState(false, { instant: true });
-        if (uiState.route && uiState.route.id === "portfolio") {
-          return;
-        }
-        navigateToRoute(supportedRoutes.portfolio);
-        return;
-      }
-
       const focusPortfolio = () => {
         if (isMobileHomeExperience() && scrollToMobilePortfolio()) {
           setMenuState(false);
@@ -440,7 +401,7 @@
       }
 
       const route = normalizePath(url.pathname);
-      return route.id === "portfolio" || (url.hash === "#portfolio" && route.id === "home");
+      return url.origin === location.origin && url.hash === "#portfolio" && route.id === "home";
     }
 
     async function fetchTemplate(route) {
@@ -484,12 +445,11 @@
 
       if (routeId === "contact") {
         window.SiteAudio.bindInteractiveSounds([
-          ".contact-social-link[href]",
           ".contact-submit"
         ]);
       }
 
-      if (isProjectRoute({ id: routeId })) {
+      if (routeId === "progressAndCases" || isProjectRoute({ id: routeId })) {
         window.SiteAudio.bindInteractiveSounds([
           ".project-explore-link"
         ]);
@@ -500,7 +460,7 @@
       const { pushState = true, initial = false, intoPortfolioFocus = false, instant = false } = options;
       const requestId = ++renderRequestId;
 
-      const isHomeVisualRoute = route.id === "home" || route.id === "portfolio";
+      const isHomeVisualRoute = route.id === "home";
       // Mobile About/Contact no longer use the planet hero — hero removed by request.
       const isMobileGlobeRoute = false;
       const needsHomeVisuals = isHomeVisualRoute || routeUsesDarkBackdrop(route) || isMobileGlobeRoute;
@@ -519,7 +479,7 @@
 
       if (initial && isProjectRoute(route)) {
         const canonicalUrl = getRouteUrl(route);
-        if (window.location.protocol !== "file:" && window.location.pathname !== canonicalUrl && window.location.pathname !== canonicalUrl.replace(/\.html$/, "")) {
+        if (window.location.protocol !== "file:" && window.location.pathname !== canonicalUrl) {
           window.location.replace(canonicalUrl);
           return false;
         }
@@ -528,24 +488,10 @@
       const homeVisuals = getHomeVisualController();
       const previousRouteId = uiState.route ? uiState.route.id : null;
 
-      // Build the entry-relative project journey for this render. If you arrived
-      // from a NON-project route (Portfolio globe, direct load, etc.) the current
-      // project becomes the new entry/start; arriving from another project keeps
-      // the existing entry so the journey stays stable as you walk it.
-      let projectJourney = null;
       let projectJourneyIndex = -1;
       if (isProjectRoute(route)) {
-        const arrivedFromProject = !!(previousRouteId && isProjectRoute({ id: previousRouteId }));
-        if (!arrivedFromProject || !journeyEntryRouteId) {
-          journeyEntryRouteId = route.id;
-        }
-        projectJourney = getProjectJourney(journeyEntryRouteId);
-        projectJourneyIndex = projectJourney.findIndex((entry) => entry.id === route.id);
-        if (projectJourneyIndex < 0) {
-          journeyEntryRouteId = route.id;
-          projectJourney = getProjectJourney(journeyEntryRouteId);
-          projectJourneyIndex = projectJourney.findIndex((entry) => entry.id === route.id);
-        }
+        if (!isProjectRoute(uiState.route) || !journeyEntryRouteId) journeyEntryRouteId = route.id;
+        projectJourneyIndex = route.id === journeyEntryRouteId ? 0 : 1;
       }
 
       const shouldAnimateHomeFromFocus = !initial
@@ -571,7 +517,7 @@
       //   - home-focus → spatial route (About, Contact): allow pan exit to fire
       //   - home-focus → non-spatial route (Portfolio, Project): block outro as before
       const potentialPanDirection = (previousRouteId && previousRouteId !== route.id)
-        ? getNavigationPanDirection(previousRouteId, route.id, projectJourney)
+        ? getPanDirection(previousRouteId, route.id)
         : null;
       const shouldPlayRouteOutro = !initial
         && !instant
@@ -655,7 +601,7 @@
       // On a warm cache onload fires on the next tick (no perceptible delay); a
       // timeout guards against a stalled fetch so navigation can never hang.
       if (template.pageStyle) {
-        if (pageStyleLink.getAttribute("href") !== template.pageStyle) {
+        if (pageStyleLink.href !== new URL(template.pageStyle, document.baseURI).href) {
           pageStyleLink.disabled = false;
           await new Promise((resolve) => {
             let settled = false;
@@ -678,12 +624,16 @@
           pageStyleLink.disabled = false;
         }
       } else {
-        pageStyleLink.href = "";
+        pageStyleLink.removeAttribute("href");
         pageStyleLink.disabled = true;
       }
 
       routeShell.innerHTML = template.shell;
-      pageRoot.innerHTML = lazifyGalleryImages(template.localizedPages?.[uiState.lang] ?? template.page);
+      if (!initial || pageRoot.dataset.prerendered !== route.id || template.localizedPages?.[uiState.lang]) {
+        pageRoot.innerHTML = lazifyGalleryImages(template.localizedPages?.[uiState.lang] ?? template.page);
+        delete pageRoot.dataset.prerendered;
+      }
+      watchRouteVideos(pageRoot);
       activateLazyGallery(pageRoot);
       document.title = template.title;
       if (window.SiteSeo) window.SiteSeo.apply(template, uiState.lang);
@@ -808,35 +758,6 @@
           scheduleProjectScrollIndicatorSetup();
         }
         if (isProjectRoute(route)) {
-          // Set BOTH bottom links from the entry-relative journey:
-          //   left  = previous project in the journey, or "Explore my work" at
-          //           the start (you came from the Portfolio)
-          //   right = next project in the journey, or "Explore my work" at the
-          //           very end (after every other project has been shown)
-          const useFixedExploreLinks = uiState.lang === "en" && ["projectMmhc", "aiSystem", "hoood"].includes(route.id);
-          if (!useFixedExploreLinks && projectJourney && projectJourneyIndex >= 0) {
-            const exploreLabel = "Explore my work";
-            const applyExploreLink = (linkEl, target) => {
-              if (!linkEl) return;
-              if (target) {
-                linkEl.setAttribute("href", target.href);
-                linkEl.removeAttribute("data-i18n");
-                linkEl.textContent = target.label;
-              } else {
-                linkEl.setAttribute("href", "portfolio.html");
-                linkEl.setAttribute("data-i18n", "projectExploreLink");
-                linkEl.textContent = exploreLabel;
-              }
-            };
-            applyExploreLink(
-              document.querySelector(".project-explore-nav .project-explore-link-prev"),
-              projectJourneyIndex > 0 ? projectJourney[projectJourneyIndex - 1] : null
-            );
-            applyExploreLink(
-              document.querySelector(".project-explore-nav .project-explore-link-next"),
-              projectJourneyIndex < projectJourney.length - 1 ? projectJourney[projectJourneyIndex + 1] : null
-            );
-          }
           setupProjectFooterReveal();
           scheduleProjectScrollIndicatorSetup();
           if (typeof setupProjectPullRefreshFallback === "function") {
@@ -845,7 +766,6 @@
         }
         if (route.id === "contact") {
           bindContactForm();
-          configureExternalLinks(".contact-social-link[href]", "Profile link coming soon");
           scheduleProjectScrollIndicatorSetup();
           setupContactFooterReveal();
         }
@@ -906,7 +826,7 @@
     function handleLinkNavigation(event) {
       const link = event.target.closest("a[href]");
       if (!link) return;
-      if (link.target && link.target !== "_self") return;
+      if (link.hasAttribute("data-native-link") || (link.target && link.target !== "_self")) return;
       const href = link.getAttribute("href") || "";
       const url = new URL(link.href, window.location.href);
 
@@ -943,52 +863,13 @@
     function revealInitialPage(route) {
       const homeVisuals = getHomeVisualController();
 
-      if (route.id === "portfolio") {
-        if (typeof finalizeSiteLoader === "function") {
-          finalizeSiteLoader({ hideImmediately: true });
-        } else {
-          document.body.classList.remove("is-loading");
-          document.body.classList.remove("is-revealing");
-          document.body.classList.add("is-ready");
-        }
-
-        if (homeVisuals) {
-          homeVisuals.show(true);
-        }
-        return waitForWindowLoad();
-      }
-
       if (route.id !== "home") {
-        // Hold the loader until the web font is ready, so the route reveals with
-        // its text already set in Barlow Condensed instead of a ~50%-wider system
-        // fallback that then reflows the moment the font swaps in — the FOUT
-        // "jolt"/"flash" the user reported on first/cold load of About, Contact
-        // and project pages. Home/Portfolio are exempt because their loader
-        // already waits ~1.4s for the globe, by which time the font has loaded.
-        // Warm cache resolves instantly (no added delay); the timeout guarantees
-        // a slow or failed font can never block the reveal.
-        // Use document.fonts.load() (NOT document.fonts.ready) — ready resolves
-        // immediately here because the browser hasn't requested the Barlow woff2
-        // yet (fonts load lazily, only once a layout actually needs them, which
-        // is after this microtask). load() explicitly kicks off + awaits the
-        // specific faces, so the loader genuinely holds until the font is in.
+        // Bound the font wait to the two faces used by the initial layout.
         const loadFont = (spec) => (document.fonts && typeof document.fonts.load === "function")
           ? document.fonts.load(spec).catch(() => {})
           : Promise.resolve();
-        const fontSpecs = [
-          '400 1em "Barlow Condensed"',
-          '500 1em "Barlow Condensed"',
-          '600 1em "Barlow Condensed"',
-          '700 1em "Barlow Condensed"'
-        ];
-        // Project pages render the mockup UI in Poppins (~89 elements per page);
-        // load it up front too, so the loader only lifts once Poppins is in
-        // rather than letting it swap-reflow the whole page after the content has
-        // already entered (the project-page-only "enters then refreshes" jolt).
-        if (isProjectRoute(route)) {
-          fontSpecs.push('400 1em "Poppins"', '500 1em "Poppins"', '600 1em "Poppins"');
-        }
-        const fontsReady = withTimeout(Promise.all(fontSpecs.map(loadFont)), 1500, () => {});
+        const fontSpecs = ['500 1em "Barlow Condensed"', '600 1em "Barlow Condensed"'];
+        const fontsReady = withTimeout(Promise.all(fontSpecs.map(loadFont)), 450, () => {});
 
         return fontsReady.then(() => {
           if (typeof finalizeSiteLoader === "function") {
@@ -1002,7 +883,6 @@
           if (homeVisuals) {
             homeVisuals.show(false, { keepStars: routeUsesDarkBackdrop(route) });
           }
-          return waitForWindowLoad();
         }).then(() => {
           if (!window.SiteAudio) {
             return;
@@ -1028,20 +908,9 @@
         });
       }
 
-      const loaderMinimumTime = 1400;
-      const loaderMaxWait = 3200;
-      const loaderStartedAt = performance.now();
-      const visualsReady = withTimeout(homeVisuals ? homeVisuals.ready : Promise.resolve(), loaderMaxWait, () => {
-        console.warn("Home visuals reveal timed out; continuing with progressive asset loading.");
-      });
-
-      return Promise.all([
-        waitForWindowLoad(),
-        visualsReady
-      ]).then(() => {
-        const elapsed = performance.now() - loaderStartedAt;
-        const remaining = Math.max(loaderMinimumTime - elapsed, 0);
-
+      // The first globe frame is enough. HD textures and below-fold resources continue independently.
+      return (homeVisuals?.ready || Promise.resolve()).then(() => {
+        const remaining = Math.max(420 - performance.now(), 0);
         return new Promise((resolve) => {
           window.setTimeout(() => {
             if (typeof finalizeSiteLoader === "function") {
@@ -1074,7 +943,7 @@
                 }
               }
               resolve();
-            }, 640);
+            }, 340);
           }, remaining);
         });
       });
@@ -1087,25 +956,10 @@
     function bindHistoryNavigation() {
       window.addEventListener("popstate", () => {
         const normalizedRoute = normalizePath(window.location.pathname);
-        // Real portfolio projects are only ever reached from the Portfolio focus
-        // state, so Back from one to Home means returning to Portfolio focus (the
-        // big planet). The Skull Drawing is the exception: it shares the
-        // project-page body class for styling but is a personal-archive piece
-        // opened from the Home constellation on plain Home (URL "/"), NOT from
-        // Portfolio — so leaving it must NOT force the focus restore. Whether Back
-        // then lands on plain Home or Portfolio focus is decided purely by the
-        // Home entry's URL (#portfolio reliably survives via syncHomePortfolioUrl,
-        // which runs on every focus activation), which is correct for every entry
-        // path — including opening the skull while already in Portfolio focus.
-        const cameFromProject = !!(uiState.route && isProjectRoute(uiState.route)
-          && uiState.route.id !== "personalSkullDrawing");
-        const route = shouldOpenHomePortfolioFromUrl() && supportedRoutes.portfolio && isMobileHomeExperience()
-          ? supportedRoutes.portfolio
-          : normalizedRoute.id === "portfolio" && !isMobileHomeExperience()
-            ? supportedRoutes.home
-            : normalizedRoute;
+        const cameFromProject = isProjectRoute(uiState.route);
+        const route = normalizedRoute;
         const willFocus = route.id === "home"
-          && (shouldOpenHomePortfolioFromUrl() || cameFromProject || normalizedRoute.id === "portfolio");
+          && (shouldOpenHomePortfolioFromUrl() || cameFromProject);
         renderRoute(route, { pushState: false, intoPortfolioFocus: willFocus }).then((didRender) => {
           if (!didRender) {
             return;
@@ -1128,14 +982,7 @@
       });
     }
 
-    // Portfolio is the only surface that is a DIFFERENT route per tier
-    // (desktop = home #portfolio focus, mobile = portfolio.html), so unlike the
-    // other routes it cannot reflow via CSS when the window is resized across the
-    // 992 breakpoint — it would otherwise stay stuck in the wrong experience
-    // (a desktop globe under the mobile "Selected work" markup, or vice versa).
-    // On a tier crossing while a portfolio experience is active, re-route to the
-    // correct one; openPortfolioRoute() already resolves the right experience for
-    // the current viewport (the same way initialize() and popstate do).
+    // Restore the active project view when crossing the desktop breakpoint.
     function bindViewportTierNavigation() {
       if (!window.matchMedia) {
         return;
@@ -1152,8 +999,8 @@
         }
         wasDesktop = nowDesktop;
         const portfolioActive = uiState.route
-          && (uiState.route.id === "portfolio"
-            || (uiState.route.id === "home" && document.body.classList.contains("home-projects-focus")));
+          && uiState.route.id === "home"
+          && (shouldOpenHomePortfolioFromUrl() || document.body.classList.contains("home-projects-focus"));
         if (!portfolioActive) {
           return;
         }
@@ -1174,24 +1021,18 @@
 
     function initialize() {
       bindViewportTierNavigation();
-      const normalizedInitialRoute = normalizePath(window.location.pathname);
-      const shouldFocusDesktopPortfolio = normalizedInitialRoute.id === "portfolio" && !isMobileHomeExperience();
-      const initialRoute = shouldOpenHomePortfolioFromUrl() && supportedRoutes.portfolio && isMobileHomeExperience()
-        ? supportedRoutes.portfolio
-        : shouldFocusDesktopPortfolio
-          ? supportedRoutes.home
-        : normalizedInitialRoute;
+      const initialRoute = normalizePath(window.location.pathname);
       uiState.initialRoute = initialRoute;
       homePortfolioHashBootstrapPending = shouldOpenHomePortfolioFromUrl();
 
       return renderRoute(initialRoute, { pushState: false, initial: true })
         .then(() => revealInitialPage(initialRoute))
         .then(() => {
-          if (!shouldOpenHomePortfolioFromUrl() && !shouldFocusDesktopPortfolio) {
+          if (!shouldOpenHomePortfolioFromUrl()) {
             scheduleMobileInitialScrollTop();
           }
 
-          if (shouldOpenHomePortfolioFromUrl() || shouldFocusDesktopPortfolio) {
+          if (shouldOpenHomePortfolioFromUrl()) {
             if (isMobileHomeExperience() && scrollToMobilePortfolio({ behavior: "auto" })) {
               return;
             }

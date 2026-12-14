@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PSYLOS1 editorial gallery</title>
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0;background:#191a1c;color:white;font:16px Arial,sans-serif}
-#viewport{height:100%;overflow:hidden;touch-action:none;cursor:grab}
+#viewport{height:100%;overflow:clip;touch-action:none;cursor:grab}
 #viewport::-webkit-scrollbar{display:none}#viewport.dragging{cursor:grabbing}
 #wall{position:relative;isolation:isolate;height:100%;will-change:transform}
 .strip{position:absolute;top:0}
@@ -29,6 +29,6 @@ dialog[data-closing] button{opacity:0;transition-delay:0s}
 dialog img{height:min(86dvh,110vw);width:auto;aspect-ratio:4/5;border-radius:3%;display:block}
 dialog button{position:absolute;right:6px;top:6px;width:34px;height:34px;border:1px solid #ffffff50;border-radius:50%;background:#151618cc;color:white;font-size:23px;cursor:pointer}
 </style></head>
-<body><main id="viewport" aria-label="Drag or use the arrow keys to explore PSYLOS1 editorial covers" tabindex="0"><div id="wall"></div></main>
+<body><main id="viewport" aria-label="Drag to explore PSYLOS1 editorial covers"><div id="wall"></div></main>
 <dialog aria-label="Enlarged image"><img alt=""><button aria-label="Close preview" autofocus>×</button></dialog>
 <script type="module" src="gallery.js"></script></body></html>

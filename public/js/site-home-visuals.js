@@ -395,9 +395,6 @@
       // be adjusted once the first three pages feel right.
       const ROUTE_STARFIELD_ANCHORS = {
         home: { x: HOME_STARFIELD_PARALLAX_X, y: HOME_STARFIELD_PARALLAX_Y },
-        // About is LEFT of Home in the spatial layout — stars shift right.
-        about: { x: 0.065, y: 0.01 },
-        globalExpansion: { x: 0.065, y: 0.01 },
         progressAndCases: document.documentElement.lang === "en" ? { x: 0.065, y: 0.01 } : null,
         hoood: { x: 0.065, y: 0.01 },
         // Privacy sits one step further LEFT of About (a utility page reached from
@@ -410,12 +407,7 @@
         // anchors step LEFT by a consistent amount (≈ -0.035 x per step) — this
         // makes the shared sky travel a steady, continuous distance between
         // adjacent projects, matching the About↔Home↔Contact feel.
-        projectShgCalgary: { x: -0.075, y: 0.01 },
         projectMmhc: { x: -0.11, y: 0.004 },
-        projectSwag: { x: -0.145, y: -0.002 },
-        projectTheNaturalNipple: { x: -0.18, y: -0.008 },
-        projectPortfolioSystem: { x: -0.215, y: -0.014 },
-        personalSkullDrawing: { x: -0.25, y: -0.02 }
       };
       // Duration tuned to the pan transition total (1000ms exit + 1600ms enter
       // = 2600ms) so the starfield settles in sync with the content rather
@@ -1293,7 +1285,7 @@
         return new Promise((resolve) => {
           textureLoader.load(url, (texture) => {
             onLoad(texture);
-            resolve();
+            resolve(true);
           }, undefined, (error) => {
             console.warn(`Texture failed to load: ${url}`, error);
             resolve();
@@ -2717,60 +2709,102 @@
       });
     
       let globeReady = null;
+      const mobileGlobe = matchMedia("(max-width: 991px)");
+      const textures = new Map();
+      const originalMaps = {
+        "day-gray": "earth-day-gray-4k.jpg",
+        "height": "earth-height-4k.jpg",
+        "session-lights": "earth-session-lights-4k.jpg",
+        "clouds-gray": "earth-clouds-gray-4k.jpg",
+        "clouds-alpha": "earth-clouds-alpha-2k.png"
+      };
+
+      function loadGlobeLevel(level) {
+        function loadMap(name, apply) {
+          // The two original 4K JPEGs are smaller than their high-quality WebP versions.
+          const original = originalMaps[name];
+          const file = level === "full" && (name === "day-gray" || name === "clouds-gray")
+            ? original : `earth-${name}-${level}.webp`;
+          const install = texture => {
+            const previous = textures.get(name);
+            apply(texture);
+            textures.set(name, texture);
+            previous?.dispose();
+          };
+          return loadTexture(`./assets/optimized/${file}`, install).then(success => {
+            if (!success && level !== "preview" && original !== file) {
+              return loadTexture(`./assets/optimized/${original}`, install);
+            }
+          });
+        }
+        return Promise.all([
+          loadMap("day-gray", (texture) => {
+            configureTexture(texture);
+            texture.encoding = THREE.sRGBEncoding;
+            globeUniforms.uDayMap.value = texture;
+            globeMaterial.needsUpdate = true;
+          }),
+          loadMap("height", (texture) => {
+            configureTexture(texture);
+            texture.encoding = THREE.sRGBEncoding;
+            globeUniforms.uHeightMap.value = texture;
+            if (texture.image && texture.image.width && texture.image.height) {
+              globeUniforms.uHeightTexel.value.set(1 / texture.image.width, 1 / texture.image.height);
+            }
+            globeMaterial.needsUpdate = true;
+          }),
+          loadMap("session-lights", (texture) => {
+            configureTexture(texture);
+            texture.encoding = THREE.sRGBEncoding;
+            globeUniforms.uNightMap.value = texture;
+            nightLightsMaterial.map = texture;
+            nightLightsMaterial.alphaMap = texture;
+            nightLightsMaterial.needsUpdate = true;
+            globeMaterial.needsUpdate = true;
+          }),
+          loadMap("clouds-gray", (texture) => {
+            configureTexture(texture);
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.wrapT = THREE.ClampToEdgeWrapping;
+            texture.encoding = THREE.sRGBEncoding;
+            cloudMaterial.uniforms.uCloudMap.value = texture;
+            if (texture.image && texture.image.width && texture.image.height) {
+              cloudMaterial.uniforms.uCloudDetailTexel.value.set(1 / texture.image.width, -1 / texture.image.height);
+            }
+            cloudMaterial.needsUpdate = true;
+          }),
+          loadMap("clouds-alpha", (texture) => {
+            configureTexture(texture);
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.wrapT = THREE.ClampToEdgeWrapping;
+            texture.encoding = THREE.sRGBEncoding;
+            cloudMaterial.uniforms.uCloudAlphaMap.value = texture;
+            if (texture.image && texture.image.width && texture.image.height) {
+              cloudMaterial.uniforms.uCloudAlphaTexel.value.set(1 / texture.image.width, 1 / texture.image.height);
+            }
+            cloudMaterial.needsUpdate = true;
+          })
+        ]).then(() => resizeHome());
+      }
+
       function ensureGlobeReady() {
         if (globeReady) return globeReady;
         deferredGlobeResources.splice(0).forEach(build => build());
-        globeReady = Promise.all([
-        loadTexture("./assets/optimized/earth-day-gray-4k.jpg", (texture) => {
-          configureTexture(texture);
-          texture.encoding = THREE.sRGBEncoding;
-          globeUniforms.uDayMap.value = texture;
-          globeMaterial.needsUpdate = true;
-        }),
-        loadTexture("./assets/optimized/earth-height-4k.jpg", (texture) => {
-          configureTexture(texture);
-          texture.encoding = THREE.sRGBEncoding;
-          globeUniforms.uHeightMap.value = texture;
-          if (texture.image && texture.image.width && texture.image.height) {
-            globeUniforms.uHeightTexel.value.set(1 / texture.image.width, 1 / texture.image.height);
-          }
-          globeMaterial.needsUpdate = true;
-        }),
-        loadTexture("./assets/optimized/earth-session-lights-4k.jpg", (texture) => {
-          configureTexture(texture);
-          texture.encoding = THREE.sRGBEncoding;
-          globeUniforms.uNightMap.value = texture;
-          nightLightsMaterial.map = texture;
-          nightLightsMaterial.alphaMap = texture;
-          nightLightsMaterial.needsUpdate = true;
-          globeMaterial.needsUpdate = true;
-        }),
-        loadTexture("./assets/optimized/earth-clouds-gray-4k.jpg", (texture) => {
-          configureTexture(texture);
-          texture.wrapS = THREE.RepeatWrapping;
-          texture.wrapT = THREE.ClampToEdgeWrapping;
-          texture.encoding = THREE.sRGBEncoding;
-          cloudMaterial.uniforms.uCloudMap.value = texture;
-          if (texture.image && texture.image.width && texture.image.height) {
-            cloudMaterial.uniforms.uCloudDetailTexel.value.set(1 / texture.image.width, -1 / texture.image.height);
-          }
-          cloudMaterial.needsUpdate = true;
-        }),
-        loadTexture("./assets/optimized/earth-clouds-alpha-2k.png", (texture) => {
-          configureTexture(texture);
-          texture.wrapS = THREE.RepeatWrapping;
-          texture.wrapT = THREE.ClampToEdgeWrapping;
-          texture.encoding = THREE.sRGBEncoding;
-          cloudMaterial.uniforms.uCloudAlphaMap.value = texture;
-          if (texture.image && texture.image.width && texture.image.height) {
-            cloudMaterial.uniforms.uCloudAlphaTexel.value.set(1 / texture.image.width, 1 / texture.image.height);
-          }
-          cloudMaterial.needsUpdate = true;
-        })
-        ]).then(() => { resizeHome(); });
+        globeReady = loadGlobeLevel("preview");
+        globeReady.then(() => requestAnimationFrame(() => requestAnimationFrame(async () => {
+          // Finish a mobile load before upgrading so a late response cannot overwrite a 4K map.
+          if (mobileGlobe.matches) await loadGlobeLevel("mobile");
+          const upgrade = () => {
+            if (mobileGlobe.matches) return;
+            mobileGlobe.removeEventListener("change", upgrade);
+            loadGlobeLevel("full");
+          };
+          mobileGlobe.addEventListener("change", upgrade);
+          upgrade();
+        })));
         return globeReady;
       }
-    
+
       startAnimationLoop();
     
         return {

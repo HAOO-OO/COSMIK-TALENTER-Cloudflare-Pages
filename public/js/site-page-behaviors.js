@@ -1,8 +1,10 @@
 (function () {
   async function changeChapterGallery(gallery, direction, trigger) {
     if (gallery.hasAttribute("data-sliding")) return;
-    const slides = Array.from(gallery.querySelectorAll("img"));
-    const current = slides.findIndex((slide) => !slide.hidden);
+    const stores = gallery.classList.contains("creator-store-phones");
+    if (stores && !matchMedia("(max-width: 991px)").matches) return;
+    const slides = Array.from(gallery.querySelectorAll(stores ? ":scope > figure" : ":scope > img"));
+    const current = slides.findIndex(slide => stores ? slide.classList.contains("store-current") : !slide.hidden);
     const next = Math.max(0, Math.min(slides.length - 1, current + direction));
     if (next === current) return;
     const outgoing = slides[current];
@@ -15,9 +17,15 @@
     }
     gallery.setAttribute("data-sliding", "");
     try {
-      incoming.loading = "eager";
-      await incoming.decode();
-      incoming.hidden = false;
+      if (stores) {
+        gallery.querySelector(".store-interactive")?.classList.remove("store-interactive");
+        outgoing.classList.replace("store-current", "store-outgoing");
+        incoming.classList.add("store-current");
+      } else {
+        incoming.loading = "eager";
+        await incoming.decode();
+        incoming.hidden = false;
+      }
       const hadFocus = trigger && document.activeElement === trigger;
       updateArrows(next);
       if (hadFocus && trigger.classList.contains("chapter-arrow-hidden")) {
@@ -31,9 +39,13 @@
           incoming.animate([{ transform: `translateX(${direction * 36}%)`, opacity: 0 }, center], timing).finished
         ]);
       }
-      outgoing.hidden = true;
+      if (stores) outgoing.classList.remove("store-outgoing");
+      else outgoing.hidden = true;
     } catch {
-      incoming.hidden = true;
+      if (stores) {
+        incoming.classList.remove("store-current");
+        outgoing.classList.replace("store-outgoing", "store-current");
+      } else incoming.hidden = true;
       updateArrows(current);
     } finally {
       gallery.removeAttribute("data-sliding");
@@ -45,20 +57,29 @@
     if (button) changeChapterGallery(button.parentElement, button.classList.contains("chapter-slide-next") ? 1 : -1, button);
   });
 
+  document.addEventListener("focusin", event => {
+    if (event.target.matches?.("creator-store-viewport iframe")) event.target.parentElement.classList.add("store-interactive");
+  });
   let galleryDrag = null;
   document.addEventListener("pointerdown", (event) => {
-    const image = event.target.closest?.("[data-chapter-gallery] > img:not([hidden])");
-    if (!image || !event.isPrimary || event.button !== 0 || image.parentElement.hasAttribute("data-sliding")) return;
-    image.setPointerCapture(event.pointerId);
-    galleryDrag = { gallery: image.parentElement, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    document.querySelector("creator-store-viewport.store-interactive")?.classList.remove("store-interactive");
+    const stores = event.target.closest?.(".creator-store-phones[data-chapter-gallery]");
+    if (stores && (!matchMedia("(max-width: 991px)").matches || event.target.closest("a,button"))) return;
+    const gallery = stores || event.target.closest?.("[data-chapter-gallery] > img:not([hidden])")?.parentElement;
+    if (!gallery || !event.isPrimary || event.button !== 0 || gallery.hasAttribute("data-sliding")) return;
+    const screen = event.target.closest("creator-store-viewport");
+    gallery.setPointerCapture(event.pointerId);
+    galleryDrag = { gallery, screen, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
   });
 
   document.addEventListener("pointerup", (event) => {
     if (!galleryDrag || event.pointerId !== galleryDrag.pointerId) return;
-    const { gallery, x, y } = galleryDrag;
+    const { gallery, screen, x, y } = galleryDrag;
     galleryDrag = null;
     const dx = event.clientX - x;
     const dy = event.clientY - y;
+    // A tap hands subsequent gestures to the live cross-origin storefront.
+    if (screen && Math.hypot(dx, dy) < 7) screen.classList.add("store-interactive");
     if (Math.abs(dx) < 52 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
     changeChapterGallery(gallery, dx < 0 ? 1 : -1, null);
   });
@@ -1267,7 +1288,7 @@
         const rootBottom = root === document.documentElement || root === document.body
           ? window.innerHeight
           : root.getBoundingClientRect().bottom;
-        // The footer chrome (corner text / social links / © line) is anchored
+        // The footer chrome (corner text / call to action / © line) is anchored
         // ~100px up from the viewport bottom. Revealing it while the form's last
         // rows are still down in that band glues the footer to the content (the
         // reported bug). Only reveal once the form has cleared the footer zone by

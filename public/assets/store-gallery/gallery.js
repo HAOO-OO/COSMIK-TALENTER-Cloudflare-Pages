@@ -6,11 +6,24 @@ const names = await fetch('images.json').then(r => r.json());
 let period = 1, drag = null, moved = false;
 let lastTime = 0, resumeAt = 0, inView = false;
 
+// Observe within the moving strips, including a small buffer on both axes.
+const tiles = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting || !target.isConnected) continue;
+    tiles.unobserve(target);
+    target.src = `thumbs/${target.dataset.original.replace(/\.\w+$/, '')}.webp`;
+  }
+}, { root: viewport, rootMargin: '8% 6%' });
+
 function card(index) {
   const button = document.createElement('button');
   button.className = 'tile';
   const image = new Image();
-  image.src = names[index].src;
+  image.dataset.original = names[index].src;
+  image.decoding = 'async';
+  image.fetchPriority = 'low';
+  image.onerror = () => { image.onerror = null; image.src = image.dataset.original; };
+  tiles.observe(image);
   image.alt = names[index].alt;
   image.draggable = false;
   button.append(image);
@@ -59,6 +72,7 @@ function pan(dx) {
   }
 }
 function layout() {
+  tiles.disconnect();
   const fractions = tracks.map(track => track.offset / period);
   hoveredStrip = focusedStrip = null;
   stageWidth = viewport.clientWidth;
@@ -101,7 +115,18 @@ function layout() {
   move(0);
 }
 new ResizeObserver(layout).observe(viewport);
-new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(viewport);
+let frame = 0;
+function syncAnimation() {
+  cancelAnimationFrame(frame);
+  if (inView && !document.hidden && !viewer.open && !reduced.matches) {
+    lastTime = performance.now();
+    frame = requestAnimationFrame(animate);
+  }
+}
+new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; syncAnimation(); }).observe(viewport);
+document.addEventListener('visibilitychange', syncAnimation);
+reduced.addEventListener('change', syncAnimation);
+viewer.addEventListener('close', syncAnimation);
 function animate(time) {
   const elapsed = Math.min(50, time - lastTime);
   lastTime = time;
@@ -113,9 +138,8 @@ function animate(time) {
       if (Math.abs(track.velocity) > .04) moveTrack(track, track.velocity * elapsed / 1000);
     }
   }
-  requestAnimationFrame(animate);
+  frame = requestAnimationFrame(animate);
 }
-requestAnimationFrame(animate);
 wall.addEventListener('pointerover', e => {
   if (e.pointerType === 'mouse') hoveredStrip = e.target.closest('.tile')?.parentElement;
 });
@@ -146,27 +170,6 @@ function release(e) {
 }
 window.addEventListener('pointerup', release);
 window.addEventListener('pointercancel', release);
-const galleryFrame = window.frameElement;
-const wheelArea = galleryFrame?.closest('#store-gallery');
-if (wheelArea) {
-  document.addEventListener('click', () => {
-    galleryFrame.dispatchEvent(new CustomEvent('gallery-wheel-select', {bubbles:true}));
-  }, true);
-}
-viewport.addEventListener('wheel', e => {
-  if (wheelArea && !wheelArea.hasAttribute('data-wheel-active')) return;
-  if (e.ctrlKey || !e.deltaY) return;
-  e.preventDefault();
-  move(e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewport.clientHeight : 1));
-  resumeAt = performance.now() + 1000;
-}, {passive:false});
-viewport.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    e.preventDefault(); pan(e.key === 'ArrowLeft' ? pitch : -pitch); return;
-  }
-  const delta = {ArrowUp:-42,ArrowDown:42,PageUp:-viewport.clientHeight*.8,PageDown:viewport.clientHeight*.8}[e.key];
-  if (delta) { e.preventDefault(); move(delta); resumeAt = performance.now() + 1500; }
-});
 const large = viewer.querySelector('img');
 let previewSource = null;
 let zoom = null;
@@ -183,9 +186,10 @@ wall.addEventListener('click', e => {
   previewSource = image;
   const from = image.getBoundingClientRect();
   const filter = getComputedStyle(image).filter;
-  large.src = image.src;
+  large.src = image.dataset.original;
   large.alt = image.alt;
   viewer.showModal();
+  syncAnimation();
   image.classList.add('preview-source');
   if (!reduced.matches) {
     zoom = large.animate([

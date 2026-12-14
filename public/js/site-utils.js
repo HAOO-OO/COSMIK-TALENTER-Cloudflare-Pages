@@ -322,6 +322,10 @@
       }
 
       function stopStarfield() {
+        if (resizeBound) {
+          window.removeEventListener("resize", resizeStars);
+          resizeBound = false;
+        }
         starfieldActive = false;
 
         if (animationFrameId) {

@@ -8,7 +8,13 @@ class DollyCase extends HTMLElement {
       if (!pane) return;
       const current = pane.querySelector('.ig-post:not([hidden])') || pane;
       const frame = current.querySelector('iframe');
-      if (frame && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+      if (frame && !frame.hasAttribute('src')) {
+        const source = new URL(frame.dataset.src, document.baseURI);
+        if (source.origin === location.origin && location.protocol === 'https:') {
+          source.pathname = source.pathname.replace(/\.html$/, '');
+        }
+        frame.src = source.href;
+      }
     };
     const select = selected => {
       panes.forEach(pane => {

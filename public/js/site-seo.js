@@ -1,5 +1,5 @@
 (function () {
-  const origin = 'https://claudiuangheloni.com';
+  const origin = 'https://cosmictalenter.com';
   const image = origin + '/assets/og-image.jpg';
   const person = {
     '@type': 'Person', '@id': origin + '/#person', name: 'Claudiu Angheloni',
@@ -11,14 +11,16 @@
   function getMetadata(template, lang = 'en') {
     const locales = window.SiteLocales;
     const url = origin + (locales ? locales.pathFor(template.path) : template.path);
-    const isProject = template.bodyClass?.split(/\s+/).includes('project-page') || template.route === 'personalSkullDrawing';
+    const isProject = template.bodyClass?.split(/\s+/).includes('project-page');
     const localized = window.SiteLocales && window.SiteLocales.metadata[template.route]?.[lang];
     const title = localized ? localized[0] : template.title;
     const description = localized ? localized[1] : template.description;
+    const author = { ...person };
+    if (template.route === 'contact') delete author.sameAs;
     const schema = {
       '@context': 'https://schema.org',
-      '@graph': [person, {
-        '@type': template.route === 'about' ? 'AboutPage' : template.route === 'contact' ? 'ContactPage' : 'WebPage',
+      '@graph': [author, {
+        '@type': template.route === 'contact' ? 'ContactPage' : 'WebPage',
         '@id': url + '#webpage', url, name: title, description, inLanguage: lang,
         about: { '@id': person['@id'] },
         ...(isProject ? { mainEntity: { '@id': url + '#work' } } : {})

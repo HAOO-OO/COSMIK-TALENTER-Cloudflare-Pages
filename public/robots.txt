@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://claudiuangheloni.com/sitemap.xml
+Sitemap: https://cosmictalenter.com/sitemap.xml

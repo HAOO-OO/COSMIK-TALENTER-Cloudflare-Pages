@@ -970,10 +970,6 @@ body.using-keyboard .contact-submit:focus-visible {
   opacity: 1;
 }
 
-.contact-mobile-actions {
-  display: none;
-}
-
 .contact-submit:disabled,
 .contact-submit.is-sending {
   cursor: progress;
@@ -1463,63 +1459,6 @@ body.using-keyboard .contact-submit:focus-visible {
     font-size: var(--text-body);
     line-height: 1.34;
     overflow-wrap: anywhere;
-  }
-
-  .contact-mobile-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-top: 8px;
-  }
-
-  .contact-mobile-actions a {
-    position: relative;
-    width: 48px;
-    height: 48px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 50%;
-    color: rgba(255, 255, 255, 0.84);
-    text-decoration: none;
-    transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
-  }
-
-  .contact-mobile-actions a:hover,
-  .contact-mobile-actions a:focus-visible {
-    border-color: rgba(255, 255, 255, 0.72);
-    background: rgba(255, 255, 255, 0.08);
-    transform: translateY(-1px);
-  }
-
-  .contact-mobile-actions img {
-    display: block;
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-    opacity: 0.92;
-  }
-
-  .contact-mobile-actions a[aria-label="Upwork"] img {
-    width: 24px;
-    height: 24px;
-  }
-
-  .contact-mobile-actions a[aria-label="LinkedIn"] img {
-    width: 18px;
-    height: 18px;
-  }
-
-  .contact-mobile-actions a[aria-label="Behance"] img {
-    width: 22px;
-    height: 22px;
-  }
-
-  .contact-mobile-actions a[aria-label="WhatsApp"] img {
-    width: 20px;
-    height: 20px;
   }
 
   .contact-content {

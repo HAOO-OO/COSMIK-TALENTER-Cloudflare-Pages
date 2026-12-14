@@ -1,13 +1,53 @@
+// Cut the directory out of the fixed page grid without hiding lines elsewhere.
+customElements.define("creator-directory", class extends HTMLElement {
+  connectedCallback() {
+    const grid = document.querySelector(".grid-lines");
+    const frame = this.querySelector("iframe");
+    if (!grid || !frame) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const update = () => {
+      const table = frame.contentDocument?.querySelector(".table-frame");
+      if (!table) return;
+      const box = table.getBoundingClientRect();
+      const host = frame.getBoundingClientRect();
+      const lines = grid.getBoundingClientRect();
+      for (const edge of ["top", "bottom", "left", "right"]) {
+        const axis = edge === "top" || edge === "bottom" ? "y" : "x";
+        grid.style.setProperty(`--table-${edge}`, `${host[axis] + box[edge] - lines[axis]}px`);
+      }
+    };
+    const size = new ResizeObserver(update);
+    const visible = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        update();
+        window.addEventListener("scroll", update, { capture: true, passive: true, signal });
+      } else {
+        window.removeEventListener("scroll", update, true);
+        clearMask();
+      }
+    });
+    function clearMask() {
+      for (const edge of ["top", "bottom", "left", "right"]) grid.style.removeProperty(`--table-${edge}`);
+    }
+    frame.addEventListener("load", update, { signal });
+    size.observe(frame);
+    visible.observe(frame);
+    this.cleanup = () => { controller.abort(); visible.disconnect(); size.disconnect(); clearMask(); };
+  }
+  disconnectedCallback() { this.cleanup?.(); }
+});
+
 customElements.define("creator-store-viewport", class extends HTMLElement {
   connectedCallback() {
     this.onStoreReady = event => {
       const frame = this.querySelector('iframe');
-      if (event.data !== 'hoood:phone-gestures-ready' || !frame || event.source !== frame.contentWindow || event.origin !== new URL(frame.src).origin) return;
+      if (event.data !== 'hoood:phone-gestures-ready' || !frame?.src || event.source !== frame.contentWindow || event.origin !== new URL(frame.src).origin) return;
       event.source.postMessage('hoood:enable-phone-gestures', event.origin);
     };
     window.addEventListener('message', this.onStoreReady);
     const loadedFrame = this.querySelector('iframe');
-    loadedFrame?.contentWindow?.postMessage('hoood:enable-phone-gestures', new URL(loadedFrame.src).origin);
+    if (loadedFrame?.src) loadedFrame.contentWindow?.postMessage('hoood:enable-phone-gestures', new URL(loadedFrame.src).origin);
     this.observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
       if (!width || !height) return;
@@ -26,29 +66,32 @@ customElements.define("creator-store-viewport", class extends HTMLElement {
   }
 });
 
-customElements.define("creator-photo-gallery", class extends HTMLElement {
-  async connectedCallback() {
-    const { mountCreatorGallery } = await import("./assets/accordion-gallery/gallery.js");
-    if (this.isConnected && !this.root) this.root = mountCreatorGallery(this);
+// Mount interactive galleries once, just before they scroll into view.
+const galleryMounts = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting || !target.isConnected) continue;
+    galleryMounts.unobserve(target);
+    target.mount();
   }
+}, { rootMargin: "480px 0px" });
 
-  disconnectedCallback() {
-    this.root?.unmount();
-    this.root = null;
-  }
-});
+function defineGallery(name, load) {
+  customElements.define(name, class extends HTMLElement {
+    connectedCallback() { galleryMounts.observe(this); }
+    async mount() {
+      const render = await load();
+      if (this.isConnected && !this.root) this.root = render(this);
+    }
+    disconnectedCallback() {
+      galleryMounts.unobserve(this);
+      this.root?.unmount();
+      this.root = null;
+    }
+  });
+}
 
-customElements.define("ai-card-stack", class extends HTMLElement {
-  async connectedCallback() {
-    const { mountCardStack } = await import("./assets/card-swap/stack.js");
-    if (this.isConnected && !this.root) this.root = mountCardStack(this);
-  }
-
-  disconnectedCallback() {
-    this.root?.unmount();
-    this.root = null;
-  }
-});
+defineGallery("creator-photo-gallery", async () => (await import("./assets/accordion-gallery/gallery.js")).mountCreatorGallery);
+defineGallery("ai-card-stack", async () => (await import("./assets/card-swap/stack.js")).mountCardStack);
 
 const routeShell = document.getElementById("route-shell");
 const pageRoot = document.getElementById("page-root");
@@ -68,8 +111,8 @@ const reducedMotionQuery = typeof window.matchMedia === "function"
 const MENU_CLOSE_DURATION = 520;
 const MENU_HOME_REVEAL_DELAY = 180;
 const HOME_PIXEL_RATIO_LIMIT = 1.5;
-const RUNTIME_SCRIPT_VERSION = "20260917-seo-v2";
-const CONTACT_EMAIL = "ysy@psylos1.com";
+const RUNTIME_SCRIPT_VERSION = "20261214-b1";
+const CONTACT_EMAIL = "claudiuangheloni@gmail.com";
 const PLACEHOLDER_LINKS = new Set([
   "https://facebook.com/",
   "https://www.facebook.com/",
@@ -272,7 +315,7 @@ const siteRouter = window.SiteRouter.create({
   starsCanvas,
   uiState,
   routeTemplates: siteContent.routeTemplates || {},
-  routeClassNames: ["home-page", "portfolio-page", "about-page", "about-theme-light", "contact-page", "project-page", "project-page-dark", "project-page-shg", "project-page-swag", "project-page-mmhc", "project-page-the-natural-nipple", "personal-project-page", "personal-skull-page", "privacy-page", "legal-page"],
+  routeClassNames: ["home-page", "portfolio-page", "about-page", "about-theme-light", "contact-page", "project-page", "project-page-dark", "project-page-swag", "project-page-mmhc", "psy-project", "privacy-page", "legal-page"],
   waitForWindowLoad,
   withTimeout,
   configureExternalLinks,
@@ -357,6 +400,7 @@ function getRuntimeScriptPath(src) {
 }
 
 function ensureHomeVisualsReady({ globe = true } = {}) {
+  if (!globe) return Promise.resolve(homeVisuals);
   if (homeVisualsHydrated) {
     return globe && homeVisuals.ensureGlobeReady
       ? homeVisuals.ensureGlobeReady().then(() => homeVisuals)
@@ -373,6 +417,7 @@ function ensureHomeVisualsReady({ globe = true } = {}) {
     loadScriptOnce(getRuntimeScriptPath("js/three.min.js"))
   ])
     .then(() => {
+      homeVisuals.show(false);
       homeVisuals = createHomeVisualsInstance();
       homeVisualsHydrated = true;
       wireProjectPanelCloseHandler();

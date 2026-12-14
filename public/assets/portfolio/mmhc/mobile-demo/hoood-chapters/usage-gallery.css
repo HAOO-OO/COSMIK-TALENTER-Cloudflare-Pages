@@ -61,16 +61,29 @@
   margin: 0; font-size: calc(clamp(1.05rem, 1.45vw, 1.32rem) * var(--guide-type-scale)); font-weight: 400; line-height: 1.5;
   letter-spacing: -.01em; color: #d3d5d4; text-wrap: pretty;
 }
+.mobile-usage .creator-guide-copy { --guide-type-scale: 1.22; }
+@media (min-width: 681px) {
+  .mobile-usage .phone-stage:has(.creator-guide-copy) {
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    padding-inline: 44px;
+    gap: 4.5vw;
+  }
+}
 @media (max-width: 680px) {
-  .usage-process .phone-stage:has(.creator-guide-copy) {
-    grid-template-columns: minmax(0, 20rem); padding-inline: 25px; gap: 20px; text-align: center;
+  /* Stack slides in one grid cell so the longest caption fits above the counter. */
+  .mobile-usage .usage-pages { display: grid; height: auto; }
+  .mobile-usage .usage-pages > .phone-stage:has(.creator-guide-copy) {
+    position: relative; grid-area: 1 / 1; height: auto;
+    min-height: var(--embed-stage-height, 535px);
+    grid-template-columns: minmax(0, 23rem); align-content: start;
+    padding: 22px 16px 40px; gap: 20px; text-align: center;
   }
-  .usage-process .phone-stage:has(.creator-guide-copy) .guide-phone {
-    width: min(51vw, 220px, calc((var(--embed-stage-height, clamp(535px, 78svh, 720px)) - 176px) * .484)); max-width: none;
+  .mobile-usage .phone-stage:has(.creator-guide-copy) .guide-phone {
+    width: min(63vw, 260px, calc(var(--embed-stage-height, 720px) * .36)); max-width: none;
   }
-  .usage-process .creator-guide-copy { gap: .55rem; }
+  .mobile-usage .creator-guide-copy { gap: .55rem; }
   .creator-guide-copy h2 { text-align: center; font-size: calc(clamp(1.7rem, 6.7vw, 2.45rem) * var(--guide-type-scale)); }
-  .creator-guide-copy p { font-size: calc(1.05rem * var(--guide-type-scale)); line-height: 1.35; }
+  .creator-guide-copy p { font-size: calc(1rem * var(--guide-type-scale)); line-height: 1.35; }
 }
 
 .creator-guide-video { display: none; }

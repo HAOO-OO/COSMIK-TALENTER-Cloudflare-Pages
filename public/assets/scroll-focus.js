@@ -1,4 +1,4 @@
-const wheelAreas = '#store-gallery, psy-store-preview .retail-zone, dolly-case .case-pane';
+const wheelAreas = 'psy-store-preview .retail-zone, dolly-case .case-pane';
 
 function selectWheelArea(area) {
   const previous = document.querySelector('[data-wheel-active]');
@@ -12,10 +12,5 @@ document.addEventListener('click', event => {
   const area = edge
     ? edge.parentElement.querySelector(edge.classList.contains('edge-left') ? '.retail-desktop' : '.retail-mobile')
     : event.target.closest(wheelAreas);
-  selectWheelArea(area);
+  selectWheelArea(area?.inert ? null : area);
 }, true);
-
-// Clicks inside the same-origin gallery do not bubble through its iframe.
-document.addEventListener('gallery-wheel-select', event => {
-  selectWheelArea(event.target.closest('#store-gallery'));
-});
