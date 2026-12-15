@@ -769,8 +769,7 @@ perfection</p>
           <span class="about-scroll-indicator-thumb"></span>
           <span class="about-scroll-indicator-progress">00</span>
         </div>
-        <p class="corner-text corner-text-right corner-text-deferred" data-i18n="footerPage">More
-cases</p>
+        <p class="corner-text corner-text-right corner-text-deferred" data-i18n="footerPage">MORE CASES</p>
         <div class="about-hero-copy" aria-hidden="true">
           <div class="about-hero-heading">
             <p class="home-mobile-kicker" data-i18n="mobileAboutKicker">Cases</p>
@@ -864,7 +863,10 @@ cases</p>
                     <div class="about-audit-preview" style="aspect-ratio: 2514 / 1316; --preview-image: url('assets/portfolio/light-mirror/workspace.webp'); --preview-mobile: url('assets/portfolio/light-mirror/workspace-mobile.webp')">
                       <img src="assets/portfolio/light-mirror/workspace.webp" srcset="assets/portfolio/light-mirror/workspace-mobile.webp 960w, assets/portfolio/light-mirror/workspace.webp 2514w" sizes="(max-width: 480px) 95vw, (max-width: 991px) 92vw, 75vw" alt="Light Mirror workspace showing the shoot schedule, contact sheet and project progress" width="2514" height="1316" loading="lazy" decoding="async">
                     </div>
-                    <figcaption class="expansion-page-nav"><a href="assets/portfolio/light-mirror/demo/" target="_blank" rel="noopener noreferrer" aria-label="Open Light Mirror">Open Light Mirror &gt;</a></figcaption>
+                    <figcaption class="expansion-page-nav studio-actions">
+                      <a href="assets/portfolio/light-mirror/demo/" target="_blank" rel="noopener noreferrer" aria-label="Open Light Mirror">Open Light Mirror &gt;</a>
+                      <a href="assets/portfolio/light-mirror/promo.mp4" target="_blank" rel="noopener noreferrer">Watch video &gt;</a>
+                    </figcaption>
                   </figure>
                 </article>
 
@@ -889,7 +891,7 @@ cases</p>
 };
 
 window.SiteContent.translations.en.progressAndCases = {
-  footerPage: "More\ncases",
+  footerPage: "MORE CASES",
   waitForIt: "(AI-DRIVEN)",
   mobileAboutTitle: "MORE CASES",
   introKicker: "Viral Content Studio",

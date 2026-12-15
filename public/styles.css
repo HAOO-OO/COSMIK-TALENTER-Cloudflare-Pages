@@ -6452,7 +6452,7 @@ body.is-ready .bottom-logo:not(.footer-mark-deferred) .bottom-logo-layer-c {
     height: var(--viewport-height);
   }
 
-  .menu-trigger, .music-toggle {
+  .menu-trigger, .music-toggle, .language-switch {
     transition: opacity 220ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
   }
 
@@ -7764,17 +7764,17 @@ body.is-ready .bottom-logo:not(.footer-mark-deferred) .bottom-logo-layer-c {
 }
 
 @media (max-width: 991px) {
-  body.home-page.home-mobile-scrolled:not(.home-mobile-chrome-bar):not(.menu-open) :is(.menu-trigger, .music-toggle),
+  body.home-page.home-mobile-scrolled:not(.home-mobile-chrome-bar):not(.menu-open) :is(.menu-trigger, .music-toggle, .language-switch),
   body.home-page.home-mobile-scrolled:not(.home-mobile-chrome-bar):not(.menu-open) .bottom-logo,
-  body:not(.home-page).home-mobile-chrome-hidden:not(.home-mobile-chrome-bar):not(.menu-open) :is(.menu-trigger, .music-toggle),
+  body:not(.home-page).home-mobile-chrome-hidden:not(.home-mobile-chrome-bar):not(.menu-open) :is(.menu-trigger, .music-toggle, .language-switch),
   body:not(.home-page).home-mobile-chrome-hidden:not(.home-mobile-chrome-bar):not(.menu-open) .bottom-logo {
     opacity: 0 !important;
     pointer-events: none !important;
     transform: translate3d(0, -22px, 0) !important;
   }
 
-  body.home-page.home-mobile-chrome-bar:not(.menu-open) :is(.menu-trigger, .music-toggle),
-  body:not(.home-page).home-mobile-chrome-bar:not(.menu-open) :is(.menu-trigger, .music-toggle) {
+  body.home-page.home-mobile-chrome-bar:not(.menu-open) :is(.menu-trigger, .music-toggle, .language-switch),
+  body:not(.home-page).home-mobile-chrome-bar:not(.menu-open) :is(.menu-trigger, .music-toggle, .language-switch) {
     opacity: 1 !important;
     pointer-events: auto !important;
     transform: translate3d(0, 0, 0) !important;
@@ -8492,8 +8492,6 @@ body.home-page.home-projects-focus .session-callout { display: block !important;
 .music-toggle[aria-pressed="false"] .music-off,
 .music-toggle[aria-pressed="true"] .music-on { display: none; }
 .music-toggle:focus-visible { outline: 1px solid currentColor; }
-body.menu-open .music-toggle,
-body.menu-closing .music-toggle { opacity: 0; pointer-events: none; visibility: hidden; }
 .music-toggle::after {
   content: "";
   position: absolute;
@@ -8503,9 +8501,9 @@ body.menu-closing .music-toggle { opacity: 0; pointer-events: none; visibility: 
   background: currentColor;
   transition: width 180ms ease;
 }
-.menu-hover-enabled:not(.pointer-idle) .music-toggle:hover::after,
-.music-toggle:focus-visible::after { width: 24px; }
 @media (min-width: 992px) {
+  .menu-hover-enabled:not(.pointer-idle) .music-toggle:hover::after,
+  .music-toggle:focus-visible::after { width: 24px; }
   .home-page .bottom-logo-wordmark { width: 32px; height: 32px; }
   .home-page .bottom-logo-wordmark .bottom-logo-base { content: url("assets/t-mark-white.svg"); }
   .home-page .bottom-logo-wordmark .bottom-logo-layer { background-image: url("assets/t-mark-white.svg"); }
@@ -8631,7 +8629,7 @@ body.using-keyboard .project-explore-link:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .music-toggle, .music-toggle::after, .menu-trigger, .menu-icon::after { transition: none; }
+  .music-toggle, .music-toggle::after, .menu-trigger, .menu-icon::after, .language-switch { transition: none; }
 }
 
 /* Simplified Chinese display type */
@@ -8684,6 +8682,11 @@ html[lang="zh"] .swag-mobile-chapter-copy { container-type: inline-size; }
 html[lang="zh"] body.project-page-swag .swag-mobile-chapter-copy h3[data-i18n] {
   font-size: min(var(--text-display), 19cqi);
 }
+html[lang="zh"] .project-page-swag .project-contact-heading {
+  flex-direction: row;
+  gap: 0;
+  white-space: nowrap;
+}
 /* Keep the logo on its own row and the AI suffix beside the last word. */
 html[lang="zh"] :is(.project-page-mmhc,.psy-project) .project-contact-heading {
   display: grid;
@@ -8704,6 +8707,15 @@ html[lang="zh"] .project-page-mmhc .project-section-title:has([data-i18n="swagPr
 }
 html[lang="zh"] [data-i18n="projectModule1TitleLine1"] { margin-inline-end: .2em; }
 @media (max-width: 991px) {
+  html[lang="zh"] body.project-page-swag .swag-mobile-chapter-copy h3:is(
+    [data-i18n="swagMobileChapter1Title"],
+    [data-i18n="swagMobileChapter2Title"],
+    [data-i18n="swagMobileChapter4Title"],
+    [data-i18n="swagMobileChapter6Title"]
+  ) {
+    white-space: nowrap;
+    font-size: min(var(--text-display), 16cqi);
+  }
   html[lang="zh"] :is(.project-page-mmhc,.psy-project) .project-contact-heading {
     max-width: 100%;
     font-size: min(var(--text-display), 11.6vw);
@@ -8716,13 +8728,55 @@ html[lang="zh"] [data-i18n="projectModule1TitleLine1"] { margin-inline-end: .2em
 @media (max-width: 991px) {
   body.app-shell .ui-inner .language-switch {
     display: flex;
+    z-index: 41;
     flex-direction: row;
     align-items: center;
     right: 116px;
     top: max(16px, calc(env(safe-area-inset-top) + 10px));
     gap: 4px;
   }
-  .language-switch .language-option { min-width: 40px; min-height: 40px; }
-  .language-switch .language-option.is-active { display: none; }
-  .language-switch .language-option:not(.is-active) { color: #ddd; }
+  .language-switch .language-option { min-width: 40px; min-height: 40px; pointer-events: inherit; }
+  .language-switch .language-option:not(.is-active) { display: none; }
+
+  /* Keep the line centered on the label while the active language changes. */
+  .language-option::before, .menu-icon::after { display: none; }
+  .language-switch, .music-toggle { --line-inset: 10px; }
+  :is(.language-switch, .music-toggle, .menu-trigger)::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - .5px);
+    right: var(--line-inset, 0px);
+    left: auto;
+    width: calc(100% - 2 * var(--line-inset, 0px));
+    height: 1px;
+    background: currentColor;
+    pointer-events: none;
+    z-index: 2;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 180ms ease;
+  }
+  /* Start at the icon center so the line stays inside both the bars and the X. */
+  .menu-trigger::after {
+    left: 0;
+    right: 12px;
+    width: auto;
+  }
+  .language-switch:has(:focus-visible)::after,
+  :is(.music-toggle, .menu-trigger):focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+@keyframes mobile-control-line {
+  0%, 100% { transform: scaleX(0); }
+  50% { transform: scaleX(1); }
+}
+@media (max-width: 991px) and (prefers-reduced-motion: no-preference) {
+  .ui-inner .show-control-line::after { animation: mobile-control-line 360ms ease; }
+}
+@media (max-width: 991px) and (hover: hover) {
+  :is(.language-switch, .music-toggle, .menu-trigger):hover::after { transform: scaleX(1); }
+}
+@media (max-width: 991px) and (prefers-reduced-motion: reduce) {
+  :is(.language-switch, .music-toggle, .menu-trigger)::after { transition: none; }
 }

@@ -12,6 +12,7 @@
     menuHomeRevealDelay,
     isPortfolioActive
   }) {
+    const mobileHeader = window.matchMedia("(max-width: 991px)");
     let menuCloseTimer = 0;
     let menuHomeRevealTimer = 0;
     let menuLastFocusedElement = null;
@@ -89,13 +90,21 @@
       return getRouteDictionary(uiState.lang, uiState.route ? uiState.route.id : "home");
     }
 
-    function updateMenuTriggerLabel(dictionary = getCurrentDictionary()) {
+    function updateMenuLabels(dictionary = getCurrentDictionary()) {
       const isMenuOpen = document.body.classList.contains("menu-open")
         && !document.body.classList.contains("menu-closing");
       const fallbackLabel = isMenuOpen ? "Close menu" : "Open menu";
       const translatedLabel = isMenuOpen ? dictionary.menuClose : dictionary.menuOpen;
 
       menuTrigger.setAttribute("aria-label", translatedLabel || fallbackLabel);
+
+      const label = routeShell.querySelector(
+        ".corner-text-right[data-i18n], .corner-text-right [data-i18n], .contact-social-link-label[data-i18n]"
+      );
+      if (label) {
+        label.textContent = isMenuOpen ? dictionary.menu : dictionary[label.dataset.i18n];
+      }
+      syncCornerTexts();
     }
 
     function applyTranslations(dictionary) {
@@ -149,18 +158,13 @@
       const dictionary = getCurrentDictionary();
       applyTranslations(dictionary);
       window.SiteLocales.translateLabels(lang);
-      updateMenuTriggerLabel(dictionary);
+      updateMenuLabels(dictionary);
 
-      languageOptions.forEach((button) => {
-        const isActive = button.dataset.lang === lang;
-        button.classList.toggle("is-active", isActive);
-        button.setAttribute("aria-pressed", isActive ? "true" : "false");
-      });
+      syncLanguageOptions();
 
       if (window.SiteLocales) window.SiteLocales.localizeLinks();
       if (window.SiteSeo && uiState.route) window.SiteSeo.apply(window.SiteContent.routeTemplates[uiState.route.id], lang);
       syncGlitchHeadings();
-      syncCornerTexts();
       window.dispatchEvent(new CustomEvent("site:language-change", {
         detail: { lang }
       }));
@@ -198,7 +202,7 @@
         setBackgroundInert(true);
         menuTrigger.setAttribute("aria-expanded", "true");
         menuPanel.setAttribute("aria-hidden", "false");
-        updateMenuTriggerLabel();
+        updateMenuLabels();
         requestAnimationFrame(() => {
           if (document.body.classList.contains("menu-open") && !document.body.classList.contains("menu-closing")) {
             focusFirstMenuElement();
@@ -216,7 +220,7 @@
         setBackgroundInert(false);
         menuTrigger.setAttribute("aria-expanded", "false");
         menuPanel.setAttribute("aria-hidden", "true");
-        updateMenuTriggerLabel();
+        updateMenuLabels();
         restoreMenuFocus();
         return;
       }
@@ -225,7 +229,7 @@
         setBackgroundInert(false);
         menuTrigger.setAttribute("aria-expanded", "false");
         menuPanel.setAttribute("aria-hidden", "true");
-        updateMenuTriggerLabel();
+        updateMenuLabels();
         restoreMenuFocus();
         return;
       }
@@ -234,7 +238,7 @@
       document.body.classList.add("menu-closing");
       menuTrigger.setAttribute("aria-expanded", "false");
       menuPanel.setAttribute("aria-hidden", "false");
-      updateMenuTriggerLabel();
+      updateMenuLabels();
 
       if (shouldRunHomeMenuReveal()) {
         menuHomeRevealTimer = window.setTimeout(() => {
@@ -254,16 +258,48 @@
       }, menuCloseDuration);
     }
 
+    function syncLanguageOptions() {
+      languageOptions.forEach((button) => {
+        const isActive = button.dataset.lang === uiState.lang;
+        button.classList.toggle("is-active", isActive);
+        if (mobileHeader.matches) {
+          button.removeAttribute("aria-pressed");
+          button.setAttribute("aria-label", button.dataset.lang === "en" ? "EN, switch to Chinese" : "CN，切换到英文");
+        } else {
+          button.setAttribute("aria-pressed", String(isActive));
+          button.setAttribute("aria-label", button.dataset.lang === "en" ? "EN" : "简体中文");
+        }
+      });
+    }
+
     function bindLanguageOptions() {
+      mobileHeader.addEventListener("change", syncLanguageOptions);
       languageOptions.forEach((button) => {
         button.addEventListener("click", () => {
-          window.SiteLocales.remember(button.dataset.lang);
-          setLanguage(button.dataset.lang);
+          const toggle = mobileHeader.matches && button.dataset.lang === uiState.lang;
+          const target = toggle ? languageOptions.find(option => option !== button) : button;
+          const restoreFocus = toggle && document.activeElement === button;
+          window.SiteLocales.remember(target.dataset.lang);
+          setLanguage(target.dataset.lang);
+          if (restoreFocus) target.focus({ preventScroll: true });
         });
       });
     }
 
     function bindMenuInteractions() {
+      const header = menuTrigger.closest(".ui-inner");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      header.addEventListener("pointerdown", (event) => {
+        if (!mobileHeader.matches || reducedMotion.matches || event.pointerType === "mouse") return;
+        const control = event.target.closest(".language-switch, .music-toggle, .menu-trigger");
+        control?.classList.add("show-control-line");
+      }, { passive: true });
+      const clearLine = (event) => {
+        if (event.animationName === "mobile-control-line") event.target.classList.remove("show-control-line");
+      };
+      header.addEventListener("animationend", clearLine);
+      header.addEventListener("animationcancel", clearLine);
+
       menuTrigger.addEventListener("click", () => {
         const isOpen = document.body.classList.contains("menu-open") && !document.body.classList.contains("menu-closing");
         setMenuState(!isOpen);

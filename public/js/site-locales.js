@@ -53,7 +53,7 @@
     "cornerLeft": "精益\n求精",
     "privacyLink": "隐私政策"
   },
-  "hoood": { "projectFooter": "项目\n案例" },
+  "hoood": { "projectFooter": "PSYLOS1" },
   "home": {
     "userDistribution": "用户分布",
     "recognitionLabel": "精选品牌",
@@ -160,7 +160,7 @@
     "privacyS9EmailLabel": "邮箱："
   },
   "progressAndCases": {
-    "footerPage": "更多\n案例",
+    "footerPage": "更多案例",
     "waitForIt": "(AI 驱动)",
     "mobileAboutTitle": "更多案例",
     "introKicker": "爆款内容工作室",
@@ -171,7 +171,7 @@
     "introBody": "团队可以把收藏的帖子转化为商品推广方案。创作者能分析热门内容、排期、分派任务并快速查找商品素材，还能借助 AI 模板，把商品图制作成宣传海报和短视频。（持续更新中）"
   },
   "aiSystem": {
-    "projectFooter": "项目\n案例",
+    "projectFooter": "全球 AI 运营",
     "projectHeroKicker": "AI 建站 / 商品上架 / 广告投放 / 店铺运营 / AI 智能体 / 创意素材 / 定价 / 活动执行 / 送检与质检报告 / 邮件营销 / 主题定制 / 策划 / 物流",
     "projectExploreLink": "浏览作品",
     "projectHeroTitleLine1": "AI 增长",
@@ -197,7 +197,7 @@
     "swagMobileChapter6Body": "一键生成和编辑风格统一的白底商品图，从多个角度展示商品细节。"
   },
   "projectMmhc": {
-    "projectFooter": "项目\n案例",
+    "projectFooter": "HOOOD",
     "projectHeroKicker": "AI 运营平台 / 用户体验策略 / 达人店铺推广",
     "projectHeroTitleAccent": "(AI)",
     "projectOverviewKicker": "项目概览",
@@ -296,7 +296,8 @@
   "The PSYLOS1 store brings emerging streetwear labels together in one place. Shoppers discover a collection and buy directly from its product page.": "PSYLOS1 汇集新锐潮牌。顾客可以从一件单品出发，浏览更多品牌，直接在店内购买。",
   "Product catalog": "商品目录",
   "Categories & tags": "分类与标签",
-  "PSYLOS1 / Mobile": "PSYLOS1 / 移动端",
+  "Catalog & Tags Demo": "目录标签演示",
+  "Mobile": "移动端",
   "Most Loved": "人气单品",
   "Snap & Scan": "拍照识别",
   "Brand directory": "品牌目录",
@@ -352,7 +353,7 @@
   "Open MA WORLD >": "进入 MA WORLD >",
   "Open INS · MAw0r1d >": "查看 Instagram · MAw0r1d >",
   "Open INS · MA Wardrobe >": "查看 Instagram · MA Wardrobe >",
-  "Open Viral Content Studio >": "进入爆款内容工作室 >",
+  "Open Viral Content Studio >": "进入爆款内容工作室（需本地） >",
   "View Feature Examples >": "查看功能示例 >",
   "(IN FOCUS)": "(聚焦)",
   "A WORKSPACE FOR": "贯穿拍摄全程的",
@@ -383,7 +384,7 @@
     const metadata = window.SiteLocales.metadata[route] ??= {};
     metadata.zh = values;
   }
-  window.SiteContent.translations.en.hoood = { projectFooter: 'Case\nstudy' };
+  window.SiteContent.translations.en.hoood = { projectFooter: 'PSYLOS1' };
   window.SiteContent.translations.en.home.userDistribution = 'USER DISTRIBUTION!';
   const preference = 'cosmik.language';
   window.SiteLocales.initialLanguage = () => {

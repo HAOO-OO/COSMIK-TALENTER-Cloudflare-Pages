@@ -16,7 +16,13 @@ class DollyCase extends HTMLElement {
         frame.src = source.href;
       }
     };
+    const desktopMotion = matchMedia('(min-width: 701px) and (prefers-reduced-motion: no-preference)');
+    let resize;
     const select = selected => {
+      const changingHeight = this.hasAttribute('data-collapsed') === Boolean(selected);
+      const animate = changingHeight && desktopMotion.matches;
+      const from = animate && this.getBoundingClientRect().height;
+      if (changingHeight) resize?.cancel();
       panes.forEach(pane => {
         const open = pane === selected;
         pane.dataset.open = String(open);
@@ -24,9 +30,22 @@ class DollyCase extends HTMLElement {
         const clip = pane.querySelector('.case-clip');
         clip.inert = !open;
         clip.setAttribute('aria-hidden', String(!open));
-        if (!open) pane.querySelectorAll('iframe[src]').forEach(frame => frame.removeAttribute('src'));
+        if (!open && pane.querySelector('iframe[src]')) {
+          const unload = () => {
+            if (clip.inert) pane.querySelectorAll('iframe[src]').forEach(frame => frame.removeAttribute('src'));
+          };
+          const fade = clip.getAnimations().find(animation => animation.transitionProperty === 'opacity');
+          if (fade) fade.finished.then(unload, unload);
+          else unload();
+        }
       });
       this.toggleAttribute('data-collapsed', selected === null);
+      if (animate) {
+        const to = this.getBoundingClientRect().height;
+        resize = this.animate([{ height: from + 'px' }, { height: to + 'px' }], {
+          duration: 480, easing: 'cubic-bezier(.25,.65,.25,1)'
+        });
+      }
       if (selected) loadVisible();
     };
     this.events = new AbortController();
@@ -54,7 +73,7 @@ class DollyCase extends HTMLElement {
         return;
       }
       if (!button.matches('.case-select')) return;
-      select(button.closest('.case-pane'));
+      select(button.getAttribute('aria-expanded') === 'true' ? null : button.closest('.case-pane'));
     };
   }
   disconnectedCallback() { this.observer?.disconnect(); this.events?.abort(); }

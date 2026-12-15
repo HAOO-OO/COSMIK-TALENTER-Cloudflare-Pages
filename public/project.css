@@ -6161,6 +6161,10 @@ body.project-page-mmhc .project-screen-narrative .project-gallery-media-stack {
     margin-inline: 0;
   }
 
+  body.project-page-mmhc .swag-mobile-proof-grid:has(> creator-photo-gallery) {
+    margin-bottom: clamp(44px, 11vw, 64px);
+  }
+
   body.project-page-the-natural-nipple .project-overview:not(.project-credits) .project-detail-table {
     grid-template-columns: 1fr 1fr;
     column-gap: 18px;

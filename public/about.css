@@ -2273,10 +2273,20 @@ body.privacy-page .corner-text-right {
 }
 .studio-preview .ma-world-actions { column-gap: clamp(24px, 3.5vw, 52px); }
 .ma-world-actions a { white-space: nowrap; }
-.ma-world-actions a:active { opacity: .65; }
+.progress-and-cases-page .studio-actions a::after { inset-inline: auto 0; }
+.progress-and-cases-page .studio-actions a:active::after { width: 100%; }
+.progress-and-cases-page .studio-actions a:active { opacity: .65; }
 @media (prefers-reduced-motion: no-preference) {
-  .ma-world-actions a { transition: transform 230ms ease-out, opacity 180ms ease-out; }
-  .ma-world-actions a:active { transform: translateX(6px); transition-duration: 60ms; }
+  .progress-and-cases-page .studio-actions a {
+    transition: transform 230ms ease-out, opacity 180ms ease-out;
+  }
+  .progress-and-cases-page .studio-actions a:active {
+    transform: translateX(-6px);
+    transition-duration: 60ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-and-cases-page .studio-actions a::after { transition: none; }
 }
 @media (max-width: 600px) {
   .studio-preview .ma-world-actions { flex-direction: column; align-items: flex-start; gap: 0; }
