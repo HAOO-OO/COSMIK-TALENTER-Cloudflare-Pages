@@ -52,7 +52,9 @@ function createUsageGallery(firstPage) {
     const guide = [null, '#store-guide-content', '#product-guide-content', '#studio-guide-content'][i];
     const content = document.querySelector(guide).content.cloneNode(true);
     frame.replaceWith(content.querySelector('video'));
-    slide.append(content.querySelector('aside'));
+    const guideCopy = content.querySelector('aside');
+    localizeGuide(guideCopy);
+    slide.append(guideCopy);
     position(slide, i - progress);
     slide.inert = i !== index;
     pages.append(slide);

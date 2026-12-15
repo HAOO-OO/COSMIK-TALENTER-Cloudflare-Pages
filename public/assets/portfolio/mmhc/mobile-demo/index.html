@@ -7,11 +7,11 @@
 .rim{transform-style:preserve-3d;pointer-events:none}
 .rim-layer{background:var(--metal);transform:translateZ(var(--depth));backface-visibility:hidden}
 .case{transform:translateZ(0);padding:var(--bezel);background:linear-gradient(140deg,#363a3c,#151719 35%,#191b1d 76%,#373a3c);box-shadow:inset 0 0 0 1px #606366,inset 0 0 0 2px #242628;backface-visibility:hidden}.screen{position:relative;width:100%;height:100%;border-radius:calc(var(--radius) - var(--bezel));overflow:hidden;background:#f8f7f2;border:1px solid #0a0c0d;display:flex;flex-direction:column;user-select:none}.status{height:5.7%;flex:none;display:flex;align-items:center;justify-content:space-between;padding:1px 7% 0;color:#141616;font:bold 9px Arial}.screen img{width:100%;min-height:0;flex:1;object-fit:fill;pointer-events:none}footer{min-height:46px;color:#a6adac;font-size:13px}.hint{display:flex;gap:8px;align-items:center}.hint:before{content:'';width:8px;height:8px;background:#a0a0a065;border:1px solid #cfcfcf;border-radius:50%}@media(max-width:680px){main{padding:18px 12px}.scene{height:clamp(580px,78svh,720px)}.device{width:min(60vw,32svh,245px)}.detail{left:10%;width:80%;height:23%;top:auto;bottom:4%;transform:none}.close{top:0;right:0}header span{font-size:9px}}@media(prefers-reduced-motion:reduce){.hot:after{animation:none}.detail,.guide path,.guide circle{transition:none!important}}.halo{position:absolute;left:50%;top:50%;width:min(82%,650px);height:94%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(168,195,205,.27) 0%,rgba(137,168,181,.15) 31%,rgba(104,143,158,.056) 53%,transparent 71%);will-change:transform}.screen{touch-action:manipulation;-webkit-touch-callout:none}
-.chapter-layout{display:grid;grid-template-columns:clamp(170px,19vw,250px) minmax(0,1fr);align-items:stretch;position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}.device{position:absolute;}
+.chapter-layout{display:grid;grid-template-columns:clamp(208px,19vw,250px) minmax(0,1fr);align-items:stretch;position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}.device{position:absolute;}
 .chapter-layout::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 4px;z-index:4}
 .chapter-layout .scene{grid-area:1 / 1 / 2 / -1;background:transparent;border:0}
 .chapter-layout .chapter-nav{grid-area:1 / 1;align-self:center}
-@media(max-width:680px){.chapter-layout .chapter-nav{width:max(76px,23vw)}.chapter-layout .device{max-width:52vw}}.chapter-nav{min-width:0;align-content:center;position:relative;z-index:4}.chapter-nav .option-wheel{height:330px}.option-wheel:focus-visible{outline:1px dotted #a7afad;outline-offset:-3px}
+@media(max-width:680px){.chapter-layout .chapter-nav{width:max(76px,23vw)}.chapter-layout .device{max-width:52vw}}.chapter-nav{min-width:0;align-content:center;position:relative;z-index:4}.chapter-nav .option-wheel{height:410px}.option-wheel:focus-visible{outline:1px dotted #a7afad;outline-offset:-3px}
 .chapter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:680px){.chapter-layout{grid-template-columns:clamp(89px,26vw,130px) minmax(0,1fr)}.chapter-layout .device{width:min(56.2vw,34.6svh,265px)}.chapter-nav .option-wheel{--ow-inset:12px!important;--ow-font-size:clamp(13px,3.55vw,18px)!important}}
 
@@ -77,23 +77,52 @@ main.usage-process :is(#demo-back,.demo-model-label,.chapter-nav,.annotation-lis
 @media (prefers-reduced-motion:no-preference) {
   .mobile-demo .option-wheel__item { transition:font-size 220ms ease; }
 }
+@font-face { font-family: 'Cosmik Song'; src: url('../../../zh-display.woff2') format('woff2'); font-weight: 900; font-display: swap; unicode-range: U+3000-303F, U+3400-9FFF, U+FF00-FFEF; }
+html[lang=zh] :is(header h1,.creator-guide-copy h2) { font-family: 'Cosmik Song','Barlow Condensed','Songti SC',SimSun,serif; line-height: 1.17; }
+html[lang=zh] .creator-guide-copy p { line-height: 1.6; letter-spacing: .02em; }
+html[lang=zh] .creator-guide-copy h2 { white-space: pre-line; }
+@media (max-width: 480px) {
+  html[lang=zh] header h1 { font-size: min(1.9rem,7.3vw); }
+}
 </style><link rel="stylesheet" href="hoood-chapters/chapters.css">
 <template id="studio-guide-content">
   <video class="creator-guide-video" src="hoood-chapters/ai-studio.mp4" poster="hoood-chapters/ai-studio-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="AI Content Studio walkthrough"></video>
-  <aside class="creator-guide-copy" lang="en"><h2>AI Content<br>Studio</h2><p>Create your avatar and style your outfits, then use trending photo and video templates to make your own content in minutes. You can also upload your own material and create with the AI assistant.</p></aside>
+  <aside class="creator-guide-copy" data-guide="studio" lang="en"><h2>AI Content<br>Studio</h2><p>Create your avatar and style your outfits, then use trending photo and video templates to make your own content in minutes. You can also upload your own material and create with the AI assistant.</p></aside>
 </template>
 <template id="product-guide-content">
   <video class="creator-guide-video" src="hoood-chapters/ai-product-selection.mp4" poster="hoood-chapters/ai-product-selection-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="AI Product Selection walkthrough"></video>
-  <aside class="creator-guide-copy" lang="en"><h2>AI Product<br>Selection</h2><p>Tell the AI assistant what you’re looking for to quickly find products that match your criteria. You can also browse the catalog and add products manually.</p></aside>
+  <aside class="creator-guide-copy" data-guide="product" lang="en"><h2>AI Product<br>Selection</h2><p>Tell the AI assistant what you’re looking for to quickly find products that match your criteria. You can also browse the catalog and add products manually.</p></aside>
 </template>
 <template id="store-guide-content">
   <video class="creator-guide-video" src="hoood-chapters/ai-store.mp4" poster="hoood-chapters/ai-store-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="AI Store Builder walkthrough"></video>
-  <aside class="creator-guide-copy" lang="en"><h2>AI Store<br>Builder</h2><p>Tap the annotation tool, select the area you want to change, and describe the look you want. Send your notes to build and style your store in one click.</p></aside>
+  <aside class="creator-guide-copy" data-guide="store" lang="en"><h2>AI Store<br>Builder</h2><p>Tap the annotation tool, select the area you want to change, and describe the look you want. Send your notes to build and style your store in one click.</p></aside>
 </template>
-<main class="usage-process"><header><h1>HOOOD USAGE PROCESS</h1><div id="demo-mode-switch"></div></header><div class="chapter-layout"><div class="chapter-nav" id="chapter-nav"></div><section class="scene"><div id="demo-back"></div><small class="demo-model-label" lang="en">Demo Model</small><div class="usage-pages"><div class="phone-stage"><div class="guide-phone"><div class="halo" aria-hidden="true"></div><div class="device"><div class="rim" aria-hidden="true"></div><div class="case"><div class="screen"><div class="status"><b>9:41</b><span>▴ ▰</span></div><div class="app-window"><iframe sandbox="allow-scripts allow-forms allow-modals allow-downloads" title="HOOOD interactive demo"></iframe><video class="creator-guide-video" src="hoood-chapters/creator-guide.mp4" poster="hoood-chapters/creator-guide-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="Creator guide walkthrough"></video></div></div></div></div></div><aside class="creator-guide-copy" lang="en"><h2>All-in-One<br>Creator Guide</h2><p>Follow the prompts to choose your tags and products, create your avatar, and launch your shop.</p></aside></div></div><div class="usage-controls" hidden><button type="button" class="usage-prev" aria-label="Previous usage page"></button><button type="button" class="usage-next" aria-label="Next usage page"></button><output aria-live="polite" aria-atomic="true"></output></div><svg class="annotation-lines" aria-hidden="true"></svg><div class="annotation-list" id="detail"></div></section></div><span class="chapter-status" aria-live="polite"></span></main>
+<main class="usage-process"><header><h1>HOOOD USAGE PROCESS</h1><div id="demo-mode-switch"></div></header><div class="chapter-layout"><div class="chapter-nav" id="chapter-nav"></div><section class="scene"><div id="demo-back"></div><small class="demo-model-label" lang="en">Demo Model</small><div class="usage-pages"><div class="phone-stage"><div class="guide-phone"><div class="halo" aria-hidden="true"></div><div class="device"><div class="rim" aria-hidden="true"></div><div class="case"><div class="screen"><div class="status"><b>9:41</b><span>▴ ▰</span></div><div class="app-window"><iframe sandbox="allow-scripts allow-forms allow-modals allow-downloads" title="HOOOD interactive demo"></iframe><video class="creator-guide-video" src="hoood-chapters/creator-guide.mp4" poster="hoood-chapters/creator-guide-home.jpg" preload="none" muted playsinline loop disablepictureinpicture aria-label="Creator guide walkthrough"></video></div></div></div></div></div><aside class="creator-guide-copy" data-guide="creator" lang="en"><h2>All-in-One<br>Creator Guide</h2><p>Follow the prompts to choose your tags and products, create your avatar, and launch your shop.</p></aside></div></div><div class="usage-controls" hidden><button type="button" class="usage-prev" aria-label="Previous usage page"></button><button type="button" class="usage-next" aria-label="Next usage page"></button><output aria-live="polite" aria-atomic="true"></output></div><svg class="annotation-lines" aria-hidden="true"></svg><div class="annotation-list" id="detail"></div></section></div><span class="chapter-status" aria-live="polite"></span></main>
 <script src="hoood-chapters/usage-gallery.js"></script>
 <script>
 const $=s=>document.querySelector(s);
+const hostWindow = window.frameElement ? parent : window;
+const isChinese = () => hostWindow.document.documentElement.lang === 'zh';
+const chapterLabelsZh = ['AI 入门指南','AI 创作室','AI 店铺','AI 智能选品','AI 商品设计'];
+const guideCopyZh = {
+  creator: ['一站式\n达人指南', '按照提示选择标签和商品，创建你的数字分身，开设自己的店铺。'],
+  store: ['AI 建站', '点击批注工具，选中要修改的区域，描述你想要的效果。提交批注，即可一键搭建并装修店铺。'],
+  product: ['AI 智能选品', '告诉 AI 助手你的选品需求，快速找到符合条件的商品。你也可以浏览商品目录，手动添加商品。'],
+  studio: ['AI 内容\n创作室', '创建数字分身、搭配服装，再用热门图片和视频模板快速制作内容。你也可以上传自己的素材，让 AI 助手协助创作。']
+};
+const originalGuides = new Map();
+function localizeGuide(aside) {
+  const id = aside.dataset.guide;
+  if (!originalGuides.has(id)) originalGuides.set(id, aside.cloneNode(true));
+  aside.lang = isChinese() ? 'zh' : 'en';
+  if (isChinese()) {
+    const [title, body] = guideCopyZh[id];
+    aside.querySelector('h2').textContent = title;
+    aside.querySelector('p').textContent = body;
+  } else {
+    aside.replaceChildren(...originalGuides.get(id).cloneNode(true).children);
+  }
+}
 const scene=$('.scene'), stage=$('.phone-stage'), phone=$('.device'), halo=$('.halo');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'), compact=matchMedia('(max-width:850px)');
 const list=$('#detail'), lines=$('.annotation-lines');
@@ -162,7 +191,23 @@ const annotationCopy = {
   choose: ['Select products', '1. Select the products you want to add.', 'left'],
   confirm: ['Confirm', '2. Tap Confirm to add them to your store.', 'right']
 };
-const mobileLayout=(window.frameElement ? parent : window).matchMedia('(max-width:991px)');
+const noteCopyZh = {
+  avatar: '创建数字分身，用于拍摄图片和视频。',
+  looks: '挑选喜欢的单品，搭配成一套造型。',
+  library: '打开素材库，查看上传或生成的所有内容。',
+  tasks: '查看任务队列，了解哪些作品还在制作中。',
+  preview: '在这里预览刚刚生成的作品。',
+  shopEdit: '1. 点击此处，标注想要修改的店铺区域。',
+  shopCanvas: '2. 选中框内区域，描述你想要的效果。',
+  shopConfirm: '3. 点击对勾，确认批注。',
+  shopMore: '4. 选择其他区域继续添加批注，稍后可一起发送。',
+  shopNotes: '5. 点击此处，编辑批注或直接生成店铺。',
+  shopReview: '6. 点击“全部发送”，确认并生成店铺页面。',
+  filters: '按标签筛选商品。',
+  choose: '1. 选择要添加的商品。',
+  confirm: '2. 点击“确认”，将商品添加到店铺。'
+};
+const mobileLayout=hostWindow.matchMedia('(max-width:991px)');
 const notes=new Map();
 function syncDemoLayout() {
   $('main').classList.toggle('mobile-demo', mobileLayout.matches && !usageProcess);
@@ -181,8 +226,8 @@ function setUsageProcess(enabled){
   appFrame.inert = enabled;
   if (enabled) appFrame.tabIndex = -1;
   else appFrame.removeAttribute('tabindex');
-  $('h1').textContent=enabled ? 'HOOOD USAGE PROCESS' : 'HOOOD / Mobile Demo';
-  appFrame.src=enabled ? 'about:blank' : liveDemoUrl(chapterId || 'ai');
+  updateDemoTitle();
+  appFrame.src=enabled ? 'about:blank' : liveDemoUrl(chapterId || 'assistant');
   appFrame.title=guidedFrameTitle;
   points=[];
   updateModuleView(false);
@@ -200,10 +245,11 @@ function renderNotes(){
     let item=notes.get(p.id);
     if(!item){
       const text=document.createElement('p'),pin=document.createElement('span'),path=document.createElementNS('http://www.w3.org/2000/svg','path');
-      pin.className='annotation-pin';pin.ariaHidden='true';text.textContent=annotationCopy[p.id][1];path.setAttribute('pathLength','1');
+      pin.className='annotation-pin';pin.ariaHidden='true';path.setAttribute('pathLength','1');
       text.style.setProperty('--delay',`${index*130}ms`);path.style.setProperty('--delay',`${index*130}ms`);
       viewport.append(pin);list.append(text);lines.append(path);item={text,pin,path};notes.set(p.id,item);
     }
+    item.text.textContent = isChinese() ? noteCopyZh[p.id] : annotationCopy[p.id][1];
     item.pin.style.left=`${p.x*100}%`;item.pin.style.top=`${p.y*100}%`;
     item.index=index;
   }
@@ -253,6 +299,27 @@ if (embedFrame) {
     embedFrame.style.height = `${Math.ceil(document.querySelector('main').getBoundingClientRect().height)}px`;
   }).observe(document.querySelector('main'));
 }
+function updateDemoTitle() {
+  $('h1').textContent = usageProcess
+    ? (isChinese() ? 'HOOOD 使用流程' : 'HOOOD USAGE PROCESS')
+    : (isChinese() ? 'HOOOD / 手机演示' : 'HOOOD / Mobile Demo');
+}
+function syncDemoLanguage() {
+  const zh = isChinese();
+  document.documentElement.lang = zh ? 'zh' : 'en';
+  document.title = zh ? 'HOOOD 手机演示' : 'HOOOD · Mobile Demo 05';
+  updateDemoTitle();
+  $('.demo-model-label').lang = document.documentElement.lang;
+  $('.demo-model-label').textContent = zh ? '演示模式' : 'Demo Model';
+  $('.usage-prev').ariaLabel = zh ? '上一页' : 'Previous usage page';
+  $('.usage-next').ariaLabel = zh ? '下一页' : 'Next usage page';
+  document.querySelectorAll('.creator-guide-copy').forEach(localizeGuide);
+  renderNotes();
+  window.dispatchEvent(new Event('demo-language-change'));
+}
+syncDemoLanguage();
+hostWindow.addEventListener('site:language-change', syncDemoLanguage);
+window.addEventListener('pagehide', () => hostWindow.removeEventListener('site:language-change', syncDemoLanguage), {once:true});
 document.fonts.ready.then(placeNotes);
 new ResizeObserver(layout).observe(stage);setUsageProcess(true);
 </script><script src="hoood-chapters/chapters.js"></script><script defer src="hoood-chapters/mode-switch.js"></script></html>

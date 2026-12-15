@@ -17,4 +17,4 @@ Set `RESEND_API_KEY` as an encrypted secret in Pages. Set `CONTACT_FROM_EMAIL` t
 
 ## Media
 
-The two HOOOD videos and the 18-page project plan are optimized for the Pages asset size limit. All three are included in `public/assets`.
+The two HOOOD videos and the 14-page project plan are optimized for the Pages asset size limit. All three are included in `public/assets`.

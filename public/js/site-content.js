@@ -253,7 +253,7 @@ perfection</p>
 
                         <label class="contact-field" for="contact-field-email">
                           <span class="contact-field-label" data-i18n="fieldEmail">Email</span>
-                          <input id="contact-field-email" type="email" name="email" autocomplete="email" placeholder="yangbowen@gamil.com" data-i18n-placeholder="fieldEmailPlaceholder" required>
+                          <input id="contact-field-email" type="email" name="email" autocomplete="email" placeholder="cosmictalenter@gmail.com" data-i18n-placeholder="fieldEmailPlaceholder" required>
                         </label>
 
                         <label class="contact-field" for="contact-field-phone">
@@ -655,7 +655,7 @@ Policy</p>
         fieldCompany: "Company",
         fieldCompanyPlaceholder: "HOOOD",
         fieldEmail: "Email",
-        fieldEmailPlaceholder: "yangbowen@gamil.com",
+        fieldEmailPlaceholder: "cosmictalenter@gmail.com",
         fieldPhone: "Phone",
         fieldPhonePlaceholder: "000 000 000 000",
         fieldMessage: "Message",
@@ -842,7 +842,7 @@ cases</p>
                     </div>
                     <figcaption class="expansion-page-nav studio-actions">
                       <a href="http://192.168.1.2:8089/" target="_blank" rel="noopener noreferrer" aria-label="Open Viral Content Studio">Open Viral Content Studio &gt;</a>
-                      <a href="/platform/?lang=en" target="_blank" rel="noopener noreferrer">View Feature Examples &gt;</a>
+                      <a href="platform/index.html?lang=en" target="_blank" rel="noopener noreferrer">View Feature Examples &gt;</a>
                     </figcaption>
                   </figure>
                 </article>

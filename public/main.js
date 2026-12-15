@@ -153,7 +153,7 @@ const PROTECTED_MEDIA_SELECTOR = [
 ].join(", ");
 
 const uiState = {
-  lang: "en",
+  lang: window.SiteLocales.initialLanguage(),
   route: null,
   initialRoute: null
 };

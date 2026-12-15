@@ -78,6 +78,8 @@
     function getRouteDictionary(lang, routeId) {
       const languageSet = translations[lang] || translations.en;
       return {
+        ...translations.en.common,
+        ...translations.en[routeId],
         ...(languageSet.common || {}),
         ...(languageSet[routeId] || {})
       };
@@ -146,6 +148,7 @@
 
       const dictionary = getCurrentDictionary();
       applyTranslations(dictionary);
+      window.SiteLocales.translateLabels(lang);
       updateMenuTriggerLabel(dictionary);
 
       languageOptions.forEach((button) => {
@@ -254,7 +257,8 @@
     function bindLanguageOptions() {
       languageOptions.forEach((button) => {
         button.addEventListener("click", () => {
-          setLanguage("en");
+          window.SiteLocales.remember(button.dataset.lang);
+          setLanguage(button.dataset.lang);
         });
       });
     }

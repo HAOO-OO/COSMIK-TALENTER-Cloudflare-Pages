@@ -39,11 +39,29 @@ psy-scenes{display:flex;gap:8px;touch-action:pan-y;user-select:none;min-height:c
 /* The text grid uses the scroll shell. Center the media on the full viewport. */
 .psy-project .project-scroll-shell { container-type: inline-size; }
 .psy-reference { --media-shift: calc(50vw - 50cqw); }
+.psy-reference .psy-demo-links {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0 clamp(24px, 2.4vw, 42px);
+  margin-top: clamp(16px, 1.6vw, 26px);
+}
+.psy-demo-links a {
+  min-height: 44px;
+  box-sizing: border-box;
+  font-size: calc(var(--text-label) * 1.3);
+  letter-spacing: .08em;
+}
+.psy-demo-links a::before { content: none; }
+.psy-demo-links a:last-child { flex-direction: row; }
+.psy-reference > .project-intro { margin-bottom: calc(24px - var(--space-section)); }
+@media (max-width: 600px) {
+  .psy-reference .psy-demo-links { flex-direction: column; align-items: flex-start; }
+}
 .psy-reference .psy-interactive-space {
   width: 100cqw;
   margin-left: calc(50% - 50cqw);
 }
-.psy-reference :where(.project-hero-media-band,psy-store-preview,.store-feature,dolly-case,supply-demo,#psylos-outlook) {
+.psy-reference :where(.project-hero-media-band,.psy-retail-heading,psy-store-preview,.retail-external,.store-feature,dolly-case,supply-demo,#psylos-outlook) {
   position: relative;
   left: var(--media-shift);
 }
@@ -107,17 +125,13 @@ psy-store-preview:not([data-featured=mobile]) .edge-left,psy-store-preview[data-
   --copy-inset: calc(var(--copy-end) + 220px + var(--space-rail-gap));
   padding-top: 30px;
 }
-.psy-store-heading > :is(.psy-retail-heading,.retail-external,.project-overview-lead) {
+.psy-store-heading > .project-overview-lead {
   margin-inline: var(--copy-inset) var(--copy-end);
 }
-.psy-store-heading :is(psy-store-preview,.store-feature) {
+/* Keep the storefront title and link on the same left edge as the preview. */
+.psy-store-heading > :is(.psy-retail-heading,psy-store-preview,.retail-external,.store-feature) {
   width: calc(100% - 2 * var(--media-inset));
   margin-inline: auto;
-}
-/* This heading sits inside the inset phone preview but follows the text grid. */
-.psy-store-heading .sf-mobile-heading {
-  margin-inline: calc(var(--copy-inset) - var(--media-inset) - var(--media-shift))
-                 calc(var(--copy-end) - var(--media-inset) + var(--media-shift));
 }
 .psy-retail-heading{margin:0 0 20px}
 .psy-reference .psy-retail-heading .project-section-title{margin:0;font:500 clamp(2.6rem,1.6rem + 5vw,3.75rem)/.92 var(--font);letter-spacing:.005em}

@@ -190,14 +190,13 @@
       const exploreAction = document.createElement("button");
       exploreAction.type = "button";
       exploreAction.className = "globe-action";
-      exploreAction.lang = "en";
       exploreAction.innerHTML = `
         <span class="globe-action-bracket gb1" aria-hidden="true"></span>
         <span class="globe-action-bracket gb2" aria-hidden="true"></span>
         <span class="globe-action-bracket gb3" aria-hidden="true"></span>
         <span class="globe-action-bracket gb4" aria-hidden="true"></span>
         <span class="globe-action-line" aria-hidden="true"></span>
-        <span class="globe-action-label">USER DISTRIBUTION!</span>
+        <span class="globe-action-label" data-i18n="userDistribution">USER DISTRIBUTION!</span>
       `;
       document.body.appendChild(exploreAction);
 
@@ -211,6 +210,13 @@
         <span data-i18n="portfolioEscHintLine3">Press ESC to return home.</span>
       `;
       document.body.appendChild(portfolioEscHint);
+      // The globe can finish loading after the initial language pass.
+      const homeCopy = window.SiteContent.translations[document.documentElement.lang]?.home;
+      for (const root of [exploreAction, portfolioEscHint]) {
+        root.querySelectorAll('[data-i18n]').forEach(node => {
+          if (homeCopy?.[node.dataset.i18n]) node.textContent = homeCopy[node.dataset.i18n];
+        });
+      }
     
       const pinLabel = document.createElement("div");
       pinLabel.className = "globe-pin-label";

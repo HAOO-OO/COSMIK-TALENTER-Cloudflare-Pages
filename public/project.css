@@ -6522,6 +6522,18 @@ body.project-page-mmhc .grid-lines {
   grid-column: 1 / -1;
   min-width: 0;
 }
+@media (max-width: 991px) {
+  .swag-mobile-experience > .project-content-shell-rail:has(+ ai-card-stack) {
+    margin-top: var(--space-section);
+  }
+  .project-content-shell-rail:has(+ ai-card-stack) .swag-mobile-head {
+    margin-bottom: 0;
+  }
+  /* The stack already reserves space for the cards to spread on hover. */
+  .swag-mobile-experience > ai-card-stack {
+    margin-block: -12px -32px;
+  }
+}
 @media (min-width: 992px) {
   .project-content-shell-rail:has(+ ai-card-stack) .swag-mobile-head {
     grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);

@@ -8633,3 +8633,96 @@ body.using-keyboard .project-explore-link:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .music-toggle, .music-toggle::after, .menu-trigger, .menu-icon::after { transition: none; }
 }
+
+/* Simplified Chinese display type */
+@font-face {
+  font-family: 'Cosmik Song';
+  src: url('assets/zh-display.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+FF00-FFEF;
+}
+html[lang="zh"] :is(h1,h2,h3,.menu-link,.glitch-heading-line,.home-mobile-heading,.contact-hero-title,.project-hero-title-line) {
+  font-family: 'Cosmik Song', 'Barlow Condensed', 'Songti SC', SimSun, serif;
+  letter-spacing: .025em;
+  line-height: 1.18;
+}
+html[lang="zh"] :is(p,li,label,input,textarea,.home-recognition-meta) {
+  letter-spacing: .025em;
+  line-break: strict;
+}
+/* Match the direction of the English rails without inverting upright Han glyphs. */
+html[lang="zh"] :is(.project-contact-rail-word,.about-rail-word,.contact-rail-word),
+html[lang="zh"] .psy-reference .psy-retail-heading .project-section-title {
+  font-family: 'Cosmik Song', 'Barlow Condensed', 'Songti SC', SimSun, serif;
+  line-height: 1.12;
+}
+@media (min-width: 992px) {
+  html[lang="zh"] :is(.project-contact-rail-word,.about-rail-word,.contact-rail-word) {
+    writing-mode: sideways-lr;
+    transform: none;
+    line-height: .96;
+  }
+  @supports not (writing-mode: sideways-lr) {
+    html[lang="zh"] :is(.project-contact-rail-word,.about-rail-word,.contact-rail-word) {
+      writing-mode: vertical-rl;
+      text-orientation: sideways;
+      transform: rotate(180deg);
+    }
+  }
+}
+html[lang="zh"] .about-story .glitch-heading > .glitch-heading-muted {
+  align-self: flex-start;
+  text-align: left;
+  font-family: inherit;
+}
+html[lang="zh"] .swag-mobile-chapter-copy h3 {
+  white-space: pre-line;
+  text-wrap: balance;
+}
+html[lang="zh"] .swag-mobile-chapter-copy { container-type: inline-size; }
+html[lang="zh"] body.project-page-swag .swag-mobile-chapter-copy h3[data-i18n] {
+  font-size: min(var(--text-display), 19cqi);
+}
+/* Keep the logo on its own row and the AI suffix beside the last word. */
+html[lang="zh"] :is(.project-page-mmhc,.psy-project) .project-contact-heading {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: start;
+  align-items: baseline;
+  column-gap: 0;
+}
+html[lang="zh"] :is(.project-page-mmhc,.psy-project) .project-title-logo-line,
+html[lang="zh"] .psy-project .project-title-logo-line + .glitch-heading-line {
+  grid-column: 1 / -1;
+}
+html[lang="zh"] .project-page-mmhc .project-section-title:has([data-i18n="swagProblemHeading1"], [data-i18n="projectModule1TitleLine1"]) {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: baseline;
+  column-gap: 0;
+}
+html[lang="zh"] [data-i18n="projectModule1TitleLine1"] { margin-inline-end: .2em; }
+@media (max-width: 991px) {
+  html[lang="zh"] :is(.project-page-mmhc,.psy-project) .project-contact-heading {
+    max-width: 100%;
+    font-size: min(var(--text-display), 11.6vw);
+  }
+  html[lang="zh"] .project-page-mmhc .project-section-title:has([data-i18n="swagProblemHeading1"], [data-i18n="projectModule1TitleLine1"]) {
+    max-width: 100%;
+    font-size: min(var(--text-display), calc((100vw - 64px) / 7.3));
+  }
+}
+@media (max-width: 991px) {
+  body.app-shell .ui-inner .language-switch {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    right: 116px;
+    top: max(16px, calc(env(safe-area-inset-top) + 10px));
+    gap: 4px;
+  }
+  .language-switch .language-option { min-width: 40px; min-height: 40px; }
+  .language-switch .language-option.is-active { display: none; }
+  .language-switch .language-option:not(.is-active) { color: #ddd; }
+}

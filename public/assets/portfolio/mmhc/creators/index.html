@@ -14,8 +14,22 @@
 .table-scroll img { -webkit-user-drag: none; }
 .table-scroll:focus-visible { outline: 2px solid #adb0b3; outline-offset: -2px; }
 @media (max-width: 480px) { .table-scroll { max-height: 370px; } }
+@font-face{font-family:'Cosmik Song';src:url('../../../zh-display.woff2') format('woff2');font-weight:900;font-display:swap}
+html[lang=zh] h2 { font-family:'Cosmik Song','Songti SC',SimSun,serif;line-height:1.18 }
+html[lang=zh] th { letter-spacing:.03em }
 </style></head><body><h2 id="heading">Creator directory</h2><div class="table-frame"><div class="table-scroll" role="region" aria-labelledby="heading" tabindex="0"><table aria-labelledby="heading"><thead><tr><th scope="col">Avatar</th><th scope="col">Nickname</th><th scope="col">Level</th></tr></thead><tbody></tbody></table></div></div>
 <script type="module">
+const hostWindow = window.frameElement ? parent : window;
+function syncLanguage() {
+  const zh = hostWindow.document.documentElement.lang === 'zh';
+  document.documentElement.lang = zh ? 'zh' : 'en';
+  document.title = document.querySelector('#heading').textContent = zh ? '达人名录' : 'Creator directory';
+  const labels = zh ? ['头像','昵称','等级'] : ['Avatar','Nickname','Level'];
+  document.querySelectorAll('thead th').forEach((cell, index) => cell.textContent = labels[index]);
+}
+syncLanguage();
+hostWindow.addEventListener('site:language-change', syncLanguage);
+window.addEventListener('pagehide', () => hostWindow.removeEventListener('site:language-change', syncLanguage), {once:true});
 const body = document.querySelector('tbody');
 function render(records) {
   for (const creator of records) {

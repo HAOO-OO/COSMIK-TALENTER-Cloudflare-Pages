@@ -141,6 +141,12 @@ Object.defineProperty(window,'localStorage',{value:phoneStorage,configurable:tru
 
 const source = new URL(document.baseURI);
 const fallback = document.querySelector('#fallback');
+const params = new URLSearchParams(location.search);
+const freeNavigation = params.get('mode') === 'usage';
+const chapter = params.get('screen') || location.hash.slice(1) || 'ai';
+const designChapter = !freeNavigation && chapter === 'design';
+const screenId = freeNavigation || chapter === 'assistant' ? 'home'
+  : designChapter ? 'add' : ['ai', 'shop', 'add'].includes(chapter) ? chapter : 'ai';
 async function readRelease() {
   const response = await fetch(source, {
     cache: 'no-store', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(6000)
@@ -173,6 +179,14 @@ try {
 document.documentElement.dataset.release = release ? 'live' : 'fallback';
 const scripts = [...content.querySelectorAll('script')];
 const files = scripts.map(script => new URL(script.getAttribute('src'), source).href);
+// The older fallback HTML predates the Creative Products conversation.
+if (!release && designChapter) {
+  const shared = files.findIndex(url => new URL(url).pathname === '/scripts/demo-shared.js');
+  const guided = new URL('scripts/demo-guided.js?v=1797250354', source).href;
+  files.splice(shared + 1, 0, guided);
+  files.splice(files.findIndex(url => new URL(url).pathname === '/scripts/app-2.js'), 0,
+    new URL('scripts/demo-06.js?v=1797250354', source).href);
+}
 scripts.forEach(script => script.remove());
 content.querySelectorAll('img').forEach(image => image.crossOrigin = 'anonymous');
 const styles = [...content.querySelectorAll('link[rel="stylesheet"],style')];
@@ -207,12 +221,37 @@ new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; checkRel
 document.addEventListener('visibilitychange', checkRelease);
 setInterval(checkRelease, 30000);
 
+// The cat normally opens Product Picker on the add screen. Only this chapter
+// should launch Creative Products, both automatically and on a manual tap.
+function prepareProductDesign() {
+  const cat = document.getElementById('nav-assistant');
+  const flow = typeof demoFlowCatalog !== 'undefined' && demoFlowCatalog.find(item => item.key === 'creativeProducts');
+  if (!cat || typeof startGuidedCreativeCap !== 'function') return;
+  let timer;
+  function openDesign() {
+    clearTimeout(timer);
+    const start = () => flow && typeof launchDemoFlow === 'function'
+      ? launchDemoFlow(flow.id) : startGuidedCreativeCap();
+    if (typeof resumeOrStartAgent === 'function') resumeOrStartAgent(['creativeProducts'], start);
+    else start();
+    setChatExpanded(true);
+  }
+  cat.onclick = openDesign;
+  cat.setAttribute('aria-label', 'Open Creative Products');
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (lastInput) return;
+    timer = setTimeout(() => {
+      if (!lastInput && !document.hidden && onScreen(cat)) openDesign();
+    }, 2000);
+  });
+  observer.observe(document.documentElement);
+  window.addEventListener('pagehide', () => { observer.disconnect(); clearTimeout(timer); }, {once:true});
+}
+
 // Open the selected screen after the demo has registered its navigation.
-const freeNavigation = new URLSearchParams(location.search).get('mode') === 'usage';
 function openPhoneChapter() {
-  const requested = new URLSearchParams(location.search).get('screen') || location.hash.slice(1);
-  const assistantChapter = requested === 'assistant';
-  const screenId = freeNavigation || assistantChapter ? 'home' : ['ai', 'shop', 'add'].includes(requested) ? requested : 'ai';
   if (typeof show !== 'function') {
     document.body.replaceChildren(Object.assign(document.createElement('p'), {textContent:'The demo could not load. Check your connection and reload.'}));
   } else {
@@ -223,7 +262,8 @@ function openPhoneChapter() {
     }
     window.__aiAvatarPrompted = true;
     show(screenId);
-    if (assistantChapter) {
+    if (designChapter) prepareProductDesign();
+    if (chapter === 'assistant') {
       openChat();
       setChatExpanded(true);
       // Closing the assistant in its own chapter returns to the opening conversation.
@@ -238,7 +278,6 @@ function openPhoneChapter() {
 }
 
 openPhoneChapter();
-const chapter = new URLSearchParams(location.search).get('screen') || 'ai';
 // Touch uses native scrolling. A primary mouse drag mirrors a finger swipe.
 let swipe = null, suppressClick = false;
 const editable = 'input,textarea,select,[contenteditable="true"]';
@@ -301,7 +340,7 @@ document.addEventListener('click', event => {
   suppressClick = false;
   event.preventDefault(); event.stopImmediatePropagation();
 }, true);
-const phoneTrail=[chapter === 'assistant' ? 'home' : chapter];
+const phoneTrail=[screenId];
 function recordPhoneScreen(){
   const id=document.querySelector('main.screen:not(.hidden)')?.id;
   if(!id || id===phoneTrail.at(-1))return;
@@ -391,7 +430,7 @@ function reportAnchors() {
       break;
     }
   }
-  const detail = chapter === 'assistant' ? document.getElementById('chat').classList.contains('hidden') : !!activeStoreEditor() || !document.getElementById(chapter)?.getClientRects().length ||
+  const detail = chapter === 'assistant' ? !!document.getElementById('chat')?.classList.contains('hidden') : !!activeStoreEditor() || !document.getElementById(screenId)?.getClientRects().length ||
     Array.from(document.querySelectorAll('#aiLegacyWrap, [role="dialog"], dialog[open], #chat, #overlay, #generatedPreview')).some(el => {
       if (!el.getClientRects().length) return false;
       const box=el.getBoundingClientRect(), x=Math.min(innerWidth-1,Math.max(0,box.left+box.width/2)), y=Math.min(innerHeight-1,Math.max(0,box.top+box.height/2));
