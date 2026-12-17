@@ -100,6 +100,7 @@ const metaDescriptionTag = document.getElementById("meta-description");
 const metaThemeColorTag = document.getElementById("meta-theme-color");
 const menuTrigger = document.querySelector(".menu-trigger");
 const menuPanel = document.querySelector(".menu-panel");
+const menuRouteIds = Array.from(document.querySelectorAll(".menu-nav [data-route-link]"), link => link.dataset.routeLink);
 const uiInner = document.querySelector(".ui-inner");
 const languageOptions = Array.from(document.querySelectorAll(".language-option"));
 const starsCanvas = document.getElementById("stars");
@@ -157,6 +158,7 @@ const uiState = {
   route: null,
   initialRoute: null
 };
+window.SiteLocales.syncLoaderLabel(uiState.lang);
 const siteContent = window.SiteContent || {};
 const translations = siteContent.translations || {};
 const portfolioPins = Array.isArray(siteContent.portfolioPins) ? siteContent.portfolioPins : [];
@@ -276,8 +278,7 @@ const sitePageBehaviors = window.SitePageBehaviors.create({
   getProjectPageShell,
   getAboutPageShell,
   getContactPageShell,
-  waitForWindowLoad,
-  pageStyleLink
+  waitForWindowLoad
 });
 
 const {
@@ -306,6 +307,7 @@ let homeVisualsHydrated = false;
 let homeVisualsReadyPromise = null;
 
 const siteRouter = window.SiteRouter.create({
+  menuRouteIds,
   routeShell,
   pageRoot,
   pageStyleLink,
@@ -315,7 +317,7 @@ const siteRouter = window.SiteRouter.create({
   starsCanvas,
   uiState,
   routeTemplates: siteContent.routeTemplates || {},
-  routeClassNames: ["home-page", "portfolio-page", "about-page", "about-theme-light", "contact-page", "project-page", "project-page-dark", "project-page-swag", "project-page-mmhc", "psy-project", "privacy-page", "legal-page"],
+  routeClassNames: ["home-page", "portfolio-page", "about-page", "about-theme-light", "progress-and-cases-page", "contact-page", "project-page", "project-page-dark", "project-page-swag", "project-page-mmhc", "psy-project", "privacy-page", "legal-page"],
   waitForWindowLoad,
   withTimeout,
   configureExternalLinks,
@@ -356,6 +358,7 @@ function createHomeVisualsInstance() {
   }
 
   return window.SiteHomeVisuals.create({
+    menuRouteIds,
     createHomeVisualFallback,
     focusFirstProjectPanelElement,
     captureProjectPanelFocus,
@@ -414,7 +417,7 @@ function ensureHomeVisualsReady({ globe = true } = {}) {
 
   homeVisualsReadyPromise = Promise.all([
     loadScriptOnce(getRuntimeScriptPath("js/site-home-visuals.js")),
-    loadScriptOnce(getRuntimeScriptPath("js/three.min.js"))
+    loadScriptOnce(getRuntimeScriptPath("assets/cache-v1/6b1ab6a622c2884fd7e4/js/three.min.js"))
   ])
     .then(() => {
       homeVisuals.show(false);

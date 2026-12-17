@@ -125,6 +125,7 @@
   }
 
   function createSiteRouter({
+    menuRouteIds,
     routeShell,
     pageRoot,
     pageStyleLink,
@@ -162,22 +163,9 @@
     const supportedRoutes = createSupportedRoutes(routeTemplates);
     const templateCache = new Map();
     const ROUTE_OUTRO_MS = 560;
-    // Spatial layout for camera-pan A→B transitions (desktop only).
-    // Negative = left, positive = right. Absent = depth route (no pan).
-    // Projects sit on the SAME lateral axis, to the right of Home, in flow order —
-    // so "See the full project" pans right (planet slides left), next/previous
-    // project pan right/left, and returning to Portfolio pans left. Exactly the
-    // same camera-pan as About ↔ Home ↔ Contact.
-    const ROUTE_SPATIAL_POSITIONS = {
-      privacy: -2,
-      aiSystem: -1,
-
-      hoood: -1,
-      home: 0,
-      contact: 1,
-      progressAndCases: document.documentElement.lang === "en" ? -1 : 2,
-      projectMmhc: 3,
-    };
+    // Follow the visible menu order. Privacy stays to the left of Home.
+    const panOrder = ["privacy", ...menuRouteIds];
+    let panCleanupTimer;
     // Exit: 1 s ease-in (builds momentum, departs cleanly).
     // Enter: 1.6 s strong ease-out-expo — translate settles while fade
     // completes in the first 500 ms of the enter phase.
@@ -188,6 +176,76 @@
     let renderRequestId = 0;
     let homePortfolioHashBootstrapPending = false;
 
+    // Load each route sheet (including its @imports) without changing the
+    // outgoing page. Only the current navigation may activate a ready sheet.
+    const styles = new Map();
+    const homeStyle = pageStyleLink.getAttribute("href") ? document.createElement("link") : pageStyleLink;
+    homeStyle.rel = "stylesheet";
+    homeStyle.removeAttribute("href");
+    if (pageStyleLink !== homeStyle && pageStyleLink.sheet) {
+      styles.set(pageStyleLink.href, Promise.resolve(pageStyleLink));
+    }
+
+    function loadStyle(href) {
+      if (styles.has(href)) return styles.get(href);
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.media = "not all";
+      link.fetchPriority = "high";
+      link.href = href;
+      const ready = new Promise(resolve => {
+        const finish = ok => {
+          window.clearTimeout(timer);
+          link.onload = link.onerror = null;
+          if (!ok) {
+            styles.delete(href);
+            link.remove();
+          }
+          resolve(ok ? link : null);
+        };
+        const timer = window.setTimeout(() => finish(false), 12000);
+        link.onload = () => finish(true);
+        link.onerror = () => finish(false);
+        document.head.append(link);
+      });
+      styles.set(href, ready);
+      return ready;
+    }
+
+    async function prepareStyle(path, requestId) {
+      if (!path) return homeStyle;
+      const href = new URL(path, document.baseURI).href;
+      const link = await loadStyle(href);
+      if (link || requestId !== renderRequestId) return link;
+      // Retry transient failures once. A timeout never authorizes an unstyled render.
+      return loadStyle(href);
+    }
+
+    function activateStyle(link) {
+      if (link === pageStyleLink) return;
+      pageStyleLink.media = "not all";
+      pageStyleLink.removeAttribute("id");
+      if (pageStyleLink === homeStyle) pageStyleLink.remove();
+      if (!link.isConnected) document.head.append(link);
+      link.id = "page-style";
+      link.media = "all";
+      pageStyleLink = link;
+    }
+
+    const loader = document.querySelector(".site-loader");
+    function setRouteLoading(loading) {
+      if (loading === document.body.classList.contains("route-loading")) return;
+      document.body.classList.toggle("route-loading", loading);
+      pageRoot.setAttribute("aria-busy", String(loading));
+      if (loading) {
+        loader.hidden = false;
+        loader.setAttribute("role", "status");
+        loader.removeAttribute("aria-hidden");
+      } else {
+        finalizeSiteLoader({ revealing: true });
+      }
+    }
+
     function getHomeVisualController() {
       return typeof getHomeVisuals === "function" ? getHomeVisuals() : null;
     }
@@ -195,24 +253,12 @@
     // Returns "right" (camera moves right → from exits left, to enters from right),
     // "left" (camera moves left), or null (depth/no-pan route pair).
     function getPanDirection(fromId, toId) {
-      const from = ROUTE_SPATIAL_POSITIONS[fromId];
-      const to = ROUTE_SPATIAL_POSITIONS[toId];
-      if (from == null || to == null) return null;
+      const from = panOrder.indexOf(fromId);
+      const to = panOrder.indexOf(toId);
+      if (from < 0 || to < 0) return null;
       if (to > from) return "right";
       if (to < from) return "left";
       return null;
-    }
-
-    // Keep the project transition anchored to the entry page.
-    const PROJECT_ANCHOR_BASE = { x: -0.075, y: 0.01 };
-    const PROJECT_ANCHOR_STEP = { x: -0.035, y: -0.006 };
-    let journeyEntryRouteId = null;
-
-    function getProjectJourneyAnchor(index) {
-      return {
-        x: PROJECT_ANCHOR_BASE.x + PROJECT_ANCHOR_STEP.x * index,
-        y: PROJECT_ANCHOR_BASE.y + PROJECT_ANCHOR_STEP.y * index
-      };
     }
 
     function normalizePath(pathname) {
@@ -380,7 +426,8 @@
       }
 
       setMenuState(false, { instant: true });
-      renderRoute(supportedRoutes.home, { pushState: true, intoPortfolioFocus: true, instant }).then(() => {
+      renderRoute(supportedRoutes.home, { pushState: true, intoPortfolioFocus: true, instant }).then((didRender) => {
+        if (!didRender) return;
         if (isMobileHomeExperience() && scrollToMobilePortfolio()) {
           return;
         }
@@ -487,22 +534,15 @@
 
       const homeVisuals = getHomeVisualController();
       const previousRouteId = uiState.route ? uiState.route.id : null;
-
-      let projectJourneyIndex = -1;
-      if (isProjectRoute(route)) {
-        if (!isProjectRoute(uiState.route) || !journeyEntryRouteId) journeyEntryRouteId = route.id;
-        projectJourneyIndex = route.id === journeyEntryRouteId ? 0 : 1;
-      }
+      const styleReady = prepareStyle(template.pageStyle, requestId);
 
       const shouldAnimateHomeFromFocus = !initial
         && previousRouteId === "home"
         && document.body.classList.contains("home-projects-focus");
 
-      document.body.classList.remove("about-footer-visible");
-      document.body.classList.remove("project-footer-visible");
-      resetRouteBehaviors();
-      // Clean up lingering pan animation classes from any interrupted navigation.
-      ["route-pan-exit-left", "route-pan-exit-right", "route-pan-entering-from-right", "route-pan-entering-from-left"].forEach((cls) => {
+      // A previous timer must not end a new pan in the same direction.
+      window.clearTimeout(panCleanupTimer);
+      ["route-leaving", "route-pan-exit-left", "route-pan-exit-right", "route-pan-entering-from-right", "route-pan-entering-from-left"].forEach((cls) => {
         document.body.classList.remove(cls);
       });
 
@@ -555,13 +595,7 @@
           // anchor straight at the portfolio target so it does not first head to
           // the Home anchor and then get redirected when focus engages (a jump).
           if (homeVisuals && typeof homeVisuals.setRouteStarfieldAnchor === "function") {
-            if (intoPortfolioFocus) {
-              homeVisuals.setRouteStarfieldAnchor("portfolio", { animate: true });
-            } else if (isProjectRoute(route) && projectJourneyIndex >= 0) {
-              homeVisuals.setRouteStarfieldAnchor(route.id, { animate: true, anchor: getProjectJourneyAnchor(projectJourneyIndex) });
-            } else {
-              homeVisuals.setRouteStarfieldAnchor(route.id, { animate: true });
-            }
+            homeVisuals.setRouteStarfieldAnchor(intoPortfolioFocus ? "portfolio" : route.id, { animate: true });
           }
           // Camera-pan exit: current content + globe slide in direction of travel.
           const exitClass = panDirection === "right" ? "route-pan-exit-left" : "route-pan-exit-right";
@@ -591,43 +625,30 @@
           }
         }
       }
-      document.body.classList.remove("route-leaving");
-
-      // Load the route stylesheet BEFORE injecting the new markup so the page
-      // never paints a frame with base styles (the FOUC flash -> blue links /
-      // white background on the first navigation to a route whose CSS is not yet
-      // cached). Route CSS is body-class scoped and the body class is still the
-      // PREVIOUS route's here, so loading it now does not restyle the old page.
-      // On a warm cache onload fires on the next tick (no perceptible delay); a
-      // timeout guards against a stalled fetch so navigation can never hang.
-      if (template.pageStyle) {
-        if (pageStyleLink.href !== new URL(template.pageStyle, document.baseURI).href) {
-          pageStyleLink.disabled = false;
-          await new Promise((resolve) => {
-            let settled = false;
-            const done = () => {
-              if (settled) return;
-              settled = true;
-              pageStyleLink.onload = null;
-              pageStyleLink.onerror = null;
-              resolve();
-            };
-            pageStyleLink.onload = done;
-            pageStyleLink.onerror = done;
-            pageStyleLink.href = template.pageStyle;
-            window.setTimeout(done, 1500);
-          });
-          if (requestId !== renderRequestId) {
-            return false;
-          }
-        } else {
-          pageStyleLink.disabled = false;
+      // Fast navigations never show the loader. On touch screens there is no
+      // outro, so allow a short grace period for a cached response.
+      const loadingTimer = !initial && window.setTimeout(() => {
+        if (requestId === renderRequestId) setRouteLoading(true);
+      }, shouldPlayRouteOutro ? 0 : 150);
+      const nextStyle = await styleReady;
+      window.clearTimeout(loadingTimer);
+      if (requestId !== renderRequestId) return false;
+      if (!nextStyle) {
+        // Preserve the live page, including scroll position and unsent form data.
+        document.body.classList.remove("route-leaving", "route-pan-exit-left", "route-pan-exit-right");
+        if (previousRouteId) {
+          window.history.replaceState({ route: previousRouteId }, "", getRouteUrl(uiState.route));
+          if (globeRoot && previousRouteId === "home") globeRoot.style.opacity = "1";
+          homeVisuals?.setRouteStarfieldAnchor?.(previousRouteId, { animate: false });
         }
-      } else {
-        pageStyleLink.removeAttribute("href");
-        pageStyleLink.disabled = true;
+        setRouteLoading(false);
+        return false;
       }
 
+      document.body.classList.remove("route-leaving", "about-footer-visible", "project-footer-visible");
+      resetRouteBehaviors();
+      activateStyle(nextStyle);
+      setRouteLoading(false);
       routeShell.innerHTML = template.shell;
       if (!initial || pageRoot.dataset.prerendered !== route.id || template.localizedPages?.[uiState.lang]) {
         pageRoot.innerHTML = lazifyGalleryImages(template.localizedPages?.[uiState.lang] ?? template.page);
@@ -662,7 +683,7 @@
         document.body.classList.remove(exitClass);
         const enterClass = panDirection === "right" ? "route-pan-entering-from-right" : "route-pan-entering-from-left";
         document.body.classList.add(enterClass);
-        window.setTimeout(() => document.body.classList.remove(enterClass), PAN_ENTER_MS + 100);
+        panCleanupTimer = window.setTimeout(() => document.body.classList.remove(enterClass), PAN_ENTER_MS + 100);
       }
 
       if (isMobileGlobeRoute) {
@@ -726,11 +747,7 @@
           }
           // Starfield anchor already pre-triggered for pan; don't reset here.
           if (!panDirection && typeof homeVisuals.setRouteStarfieldAnchor === "function") {
-            if (isProjectRoute(route) && projectJourneyIndex >= 0) {
-              homeVisuals.setRouteStarfieldAnchor(route.id, { animate: !initial, anchor: getProjectJourneyAnchor(projectJourneyIndex) });
-            } else {
-              homeVisuals.setRouteStarfieldAnchor(route.id, { animate: !initial });
-            }
+            homeVisuals.setRouteStarfieldAnchor(route.id, { animate: !initial });
           }
         }
         if (isMobileGlobeRoute && !initial) {
@@ -844,7 +861,7 @@
       if (!supportedRoutes[route.id]) return;
 
       event.preventDefault();
-      if (uiState.route && route.id === uiState.route.id) {
+      if (uiState.route && route.id === uiState.route.id && normalizePath(location.pathname).id === route.id) {
         if (route.id === "home" && document.body.classList.contains("home-projects-focus")) {
           const homeVisuals = getHomeVisualController();
           if (homeVisuals) {

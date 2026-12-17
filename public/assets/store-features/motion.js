@@ -55,6 +55,15 @@ class DeviceFilm extends HTMLElement {
       this.sync();
     };
     window.addEventListener("site:language-change", this.syncLanguage);
+    if (this.laptop) {
+      // Buffer the approach before the frame scrolls into view, without starting playback.
+      this.preloadObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        this.video.preload = "auto";
+        this.preloadObserver.disconnect();
+      }, { root: this.closest(".project-scroll-shell"), rootMargin: "360px 0px" });
+      this.preloadObserver.observe(this.frame);
+    }
     this.observer = new IntersectionObserver(([entry]) => {
       this.visible = entry.isIntersecting;
       this.update();
@@ -143,15 +152,8 @@ class DeviceFilm extends HTMLElement {
     if (time) video.currentTime = time;
   }
   sync() {
-    const time = this.video.currentTime;
     const locked = this.pending ? this.pending.index : this.locked;
     const current = locked ?? this.chapter();
-    if (this.laptop) {
-      // Only change the crop of the displayed clip, never the one loading next.
-      const wide = (this.paused && !this.video.readyState) || this.locked !== null ||
-        (time >= 1.6 && time < 5.4) || (time >= 8.8 && time < 15.3);
-      this.video.classList.toggle("is-wide-shot", wide);
-    }
     this.keys.forEach((button, i) => button.setAttribute("aria-pressed", String(current === i)));
     const zh = document.documentElement.lang === "zh";
     const labels = this.laptop
@@ -167,6 +169,7 @@ class DeviceFilm extends HTMLElement {
     this.video.pause();
     this.video.ontimeupdate = this.video.onseeked = this.video.onloadedmetadata = null;
     this.observer.disconnect();
+    this.preloadObserver?.disconnect();
     window.removeEventListener("site:language-change", this.syncLanguage);
     document.removeEventListener("visibilitychange", this.update);
   }

@@ -434,7 +434,6 @@
       }
 
       loader.setAttribute("aria-hidden", "true");
-      loader.style.pointerEvents = "none";
 
       if (loaderCleanupTimeoutId) {
         window.clearTimeout(loaderCleanupTimeoutId);
@@ -442,9 +441,7 @@
       }
 
       const hideLoader = () => {
-        loader.hidden = true;
-        loader.style.opacity = "0";
-        loader.style.visibility = "hidden";
+        if (!body.classList.contains("route-loading")) loader.hidden = true;
       };
 
       if (hideImmediately) {

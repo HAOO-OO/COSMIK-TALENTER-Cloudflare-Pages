@@ -63,7 +63,26 @@ class SupplyDemo extends HTMLElement {
     };
     stage.onpointerup = stage.onpointercancel = release;
     const resize = new ResizeObserver(render); resize.observe(stage);
-    this.cleanup = () => { resize.disconnect(); cancelAnimationFrame(frame); };
+    // A centered multi-line label spans the width of its longest line.
+    const measureLabels = () => {
+      const range = document.createRange();
+      const widths = buttons.map(button => {
+        range.selectNodeContents(button);
+        return range.getBoundingClientRect().width;
+      });
+      buttons.forEach((button, i) => button.style.setProperty('--label-width', `${widths[i]}px`));
+    };
+    const labels = new ResizeObserver(measureLabels);
+    buttons.forEach(button => labels.observe(button));
+    window.addEventListener('site:language-change', measureLabels);
+    document.fonts.addEventListener('loadingdone', measureLabels);
+    this.cleanup = () => {
+      resize.disconnect();
+      labels.disconnect();
+      window.removeEventListener('site:language-change', measureLabels);
+      document.fonts.removeEventListener('loadingdone', measureLabels);
+      cancelAnimationFrame(frame);
+    };
     render();
   }
   disconnectedCallback() { this.cleanup?.(); }

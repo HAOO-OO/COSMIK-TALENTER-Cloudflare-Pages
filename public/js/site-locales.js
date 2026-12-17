@@ -10,7 +10,7 @@
       en: ['Privacy Policy | Claudiu Angheloni', 'How this website handles contact information, privacy-friendly website analytics and performance measurements.']
     }
   };
-  metadata.progressAndCases = { en: ['MORE CASES', 'Explore MA WORLD, Viral Content Studio and Light Mirror.'] };
+  metadata.progressAndCases = { en: ['MORE CASES', 'Explore Viral Content Studio, MA WORLD and Light Mirror.'] };
   metadata.projectMmhc = { en: ['HOOOD', 'HOOOD helps creators launch their own stores, produce content with AI and source products through the Chinese supply chain.'] };
   metadata.hoood = { en: ['PSYLOS1', 'Emerging streetwear brands, from local supply to overseas customers.'] };
   // The local preview also supports the original .html bookmarks. Pages serves clean URLs.
@@ -66,7 +66,7 @@
     "portfolioEscHintLine2": "看看我们的用户分布在哪里。",
     "portfolioEscHintLine3": "按 ESC 返回首页。",
     "mobileProjectsKicker": "项目",
-    "mobileProjectsTitle": "作品展示",
+    "mobileProjectsTitle": "项目展示",
     "mobileFooterKicker": "联系",
     "mobileFooterTitle": "聊聊合作",
     "mobileFooterSocialTitle": "社交媒体",
@@ -271,7 +271,7 @@
   ],
   "progressAndCases": [
     "更多案例",
-    "探索 MA WORLD、爆款内容工作室与光镜。"
+    "探索爆款内容工作室、MA WORLD 与光镜。"
   ]
 };
   const labels = new Map(Object.entries({
@@ -293,7 +293,6 @@
   "Distinctive designs at accessible prices, discovered through styling stories and the communities that share them.": "通过穿搭故事和社群分享，发现价格亲民、设计独特的单品。",
   "PSYLOS1 / Storefront": "PSYLOS1 / 在线商店",
   "Open PSYLOS1 store ↗": "进入 PSYLOS1 商店 ↗",
-  "The PSYLOS1 store brings emerging streetwear labels together in one place. Shoppers discover a collection and buy directly from its product page.": "PSYLOS1 汇集新锐潮牌。顾客可以从一件单品出发，浏览更多品牌，直接在店内购买。",
   "Product catalog": "商品目录",
   "Categories & tags": "分类与标签",
   "Catalog & Tags Demo": "目录标签演示",
@@ -363,11 +362,12 @@
   "Watch video >": "查看视频 >",
   "CONTACT": "联系我们",
   "Brand export": "品牌出海",
+  "Affiliate System": "达人分销系统",
   "Influencer Affiliate System": "达人分销系统",
   "Golf apparel brand": "高尔夫服饰品牌",
   "AI Growth Engine": "AI 增长引擎",
   "GLOBAL AI OPS": "全球 AI 运营",
-  "Viral Content Studio / Light Mirror": "爆款内容工作室 / 光镜",
+  "Viral Content Studio / MA WORLD / Light Mirror": "爆款内容工作室 / MA WORLD / 光镜",
   "AI OPS": "AI 运营",
   "ITERATION": "迭代",
   "Open PARDX.AI website >": "访问 PARDX.AI 官网 >",
@@ -377,8 +377,7 @@
   "PRIVACY": "隐私",
   "POLICY": "政策",
   "Scroll": "滚动",
-  "MAKE IDEALS COME TRUE": "让理想成真",
-  "Loading": "加载中"
+  "MAKE IDEALS COME TRUE": "让理想成真"
 }));
   for (const [route, values] of Object.entries(titles)) {
     const metadata = window.SiteLocales.metadata[route] ??= {};
@@ -397,9 +396,24 @@
     try { return localStorage.getItem(preference) === 'zh' ? 'zh' : 'en'; }
     catch { return 'en'; }
   };
+  // The visible label and both glitch layers must always show the same language.
+  const loader = document.querySelector('.site-loader');
+  function syncLoaderLabel(lang) {
+    if (!loader) return;
+    const text = lang === 'zh' ? '加载中' : 'Loading';
+    loader.lang = lang;
+    loader.setAttribute('aria-label', text);
+    loader.querySelectorAll('.site-loader-label-base, .site-loader-label-layer').forEach(layer => {
+      if (layer.textContent !== text) layer.textContent = text;
+    });
+  }
+  // The initial loader appears before the first route finishes rendering.
+  window.SiteLocales.syncLoaderLabel = syncLoaderLabel;
+
   // Preserve inline markup, interactive elements and their listeners on both switches.
   const originals = new WeakMap();
   window.SiteLocales.translateLabels = lang => {
+    syncLoaderLabel(lang);
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (originals.has(node)) {

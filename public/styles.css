@@ -4,7 +4,7 @@
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-300-latin-ext.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-300-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -12,7 +12,7 @@
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-300-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-300-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -20,7 +20,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-400-latin-ext.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-400-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -28,7 +28,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-400-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-400-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -36,7 +36,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-500-latin-ext.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-500-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -44,7 +44,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-500-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-500-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -52,7 +52,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-600-latin-ext.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-600-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -60,7 +60,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-600-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-600-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -68,7 +68,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-700-latin-ext.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-700-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -76,7 +76,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("assets/fonts/barlow-condensed-700-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/barlow-condensed-700-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -765,6 +765,24 @@ body.is-ready .site-loader {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+body.is-ready .site-loader[hidden] { display: none; }
+body.is-ready.route-loading .site-loader {
+  z-index: 100;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 140ms ease;
+}
+body.is-ready.route-loading .site-loader-inner {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.is-ready .site-loader,
+  body.is-ready.route-loading .site-loader { transition: none; }
 }
 
 .site-loader-inner {
@@ -6908,6 +6926,20 @@ body.is-ready .bottom-logo:not(.footer-mark-deferred) .bottom-logo-layer-c {
     filter: none;
   }
 
+  .home-mobile-brand-cover > img:first-child {
+    object-position: center top;
+  }
+
+  .home-mobile-project[data-route-link="aiSystem"] .home-mobile-brand-cover > img:first-child {
+    filter: brightness(0.52) saturate(1.1);
+  }
+
+  .home-mobile-brand-cover > img.home-mobile-project-logo {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+
   .home-mobile-project:focus-visible .home-mobile-project-media img,
   .home-mobile-project:focus-visible .home-mobile-project-media video {
     transform: scale(1.035);
@@ -8349,7 +8381,7 @@ body.home-page .home-recognition-item {
   text-decoration: none;
   transition: color 220ms ease;
 }
-body.home-page .home-recognition-item + .home-recognition-item {
+body.home-page .home-recognition-item:nth-child(even) {
   padding-left: clamp(16px, 1.5vw, 24px);
   border-left: 1px solid rgba(255,255,255,.16);
 }
@@ -8396,17 +8428,24 @@ body.home-page:is(.menu-open, .menu-closing, .home-projects-focus, .route-leavin
     background: var(--bg);
     pointer-events: auto;
   }
+  body.home-page .home-recognition-mobile .home-recognition-copy {
+    margin-inline-start: auto;
+    text-align: right;
+  }
+  /* Center the 30px HOOOD mark above the 48px Richard Hsiao mark. */
+  body.home-page .home-recognition-mobile [data-route-link="projectMmhc"] .home-recognition-logo {
+    translate: 9px 0;
+  }
+  /* Keep the column width with the shorter English caption. */
+  body.home-page .home-recognition-mobile [data-route-link="projectMmhc"] .home-recognition-meta:lang(en) {
+    min-inline-size: 8.95em;
+  }
   body.home-page .home-recognition-name { font-size: var(--text-label); }
 }
 body.home-page .home-recognition:has(.home-recognition-richard) {
   grid-template-columns: max-content max-content;
   row-gap: 4px;
   justify-content: center;
-}
-body.home-page .home-recognition-item.home-recognition-richard {
-  justify-self: start;
-  padding-left: 0;
-  border-left: 0;
 }
 @media (min-width: 992px) {
   body.home-page .home-recognition-desktop:has(.home-recognition-richard) { display: grid; }
@@ -8495,15 +8534,17 @@ body.home-page.home-projects-focus .session-callout { display: block !important;
 .music-toggle::after {
   content: "";
   position: absolute;
-  left: 10px;
+  right: 10px;
   height: 1px;
-  width: 0;
+  width: 24px;
   background: currentColor;
-  transition: width 180ms ease;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 180ms ease;
 }
 @media (min-width: 992px) {
   .menu-hover-enabled:not(.pointer-idle) .music-toggle:hover::after,
-  .music-toggle:focus-visible::after { width: 24px; }
+  .music-toggle:focus-visible::after { transform: scaleX(1); }
   .home-page .bottom-logo-wordmark { width: 32px; height: 32px; }
   .home-page .bottom-logo-wordmark .bottom-logo-base { content: url("assets/t-mark-white.svg"); }
   .home-page .bottom-logo-wordmark .bottom-logo-layer { background-image: url("assets/t-mark-white.svg"); }
@@ -8635,7 +8676,7 @@ body.using-keyboard .project-explore-link:focus-visible {
 /* Simplified Chinese display type */
 @font-face {
   font-family: 'Cosmik Song';
-  src: url('assets/zh-display.woff2') format('woff2');
+  src: url('assets/cache-v1/80b0cf45678d9548d951/assets/zh-display.woff2') format('woff2');
   font-weight: 900;
   font-display: swap;
   unicode-range: U+3000-303F, U+3400-9FFF, U+FF00-FFEF;

@@ -1,6 +1,6 @@
 (function () {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  const AMBIENT_SRC = "assets/space-01.mp3";
+  const AMBIENT_SRC = "assets/cache-v1/46f9d2a5a681cd9f6318/assets/space-01.mp3";
   const AMBIENT_VOLUME = 0.12;
   const AMBIENT_SESSION_ENABLED_KEY = "ca-ambient-enabled";
 

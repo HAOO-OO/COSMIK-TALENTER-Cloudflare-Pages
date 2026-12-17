@@ -1,0 +1,5 @@
+
+/assets/cache-v1/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/portfolio/mmhc/mobile-demo/hoood-chapters/live-demo
+  Cache-Control: no-store

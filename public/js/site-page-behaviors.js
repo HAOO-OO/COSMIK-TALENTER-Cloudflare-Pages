@@ -95,8 +95,7 @@
     getProjectPageShell,
     getAboutPageShell,
     getContactPageShell,
-    waitForWindowLoad,
-    pageStyleLink
+    waitForWindowLoad
   }) {
     let footerRevealScrollHandler = null;
     let projectScrollIndicatorHandler = null;
@@ -130,45 +129,17 @@
     let mobilePlanetHeroScrollRoot = null;
     const markerMeasureCanvas = document.createElement("canvas");
     const markerMeasureContext = markerMeasureCanvas.getContext("2d");
-    const contactFormFallbackMessages = {
-      en: {
-        sending: "Sending...",
-        success: "Thank you for contacting me. Your message was sent successfully.",
-        error: "Message could not be sent. Please try again or email me directly.",
-        notConfigured: "Direct sending is not configured yet. Please email me directly for now.",
-        sent: "Sent",
-        send: "Send"
-      }
-    };
-    const contactFormMessageKeys = {
-      sending: "formSending",
-      success: "formSuccess",
-      error: "formError",
-      notConfigured: "formConfigError",
-      sent: "formSent",
-      send: "send"
-    };
-
-    function getContactFormMessage(key) {
-      const translations = window.SiteContent && window.SiteContent.translations
-        ? window.SiteContent.translations
-        : {};
-      const dictionary = translations.en && translations.en.contact
-        ? translations.en.contact
-        : {};
-      const translationKey = contactFormMessageKeys[key];
-
-      return dictionary[translationKey] || contactFormFallbackMessages.en[key] || "";
+    function setContactFormText(element, key) {
+      if (!element) return;
+      const { translations } = window.SiteContent;
+      element.dataset.i18n = key;
+      element.textContent = translations[document.documentElement.lang]?.contact?.[key] || translations.en.contact[key];
     }
 
     function setContactFormStatus(statusElement, key, state) {
       if (!statusElement) return;
-      statusElement.textContent = key ? getContactFormMessage(key) : "";
-      if (state) {
-        statusElement.dataset.state = state;
-      } else {
-        delete statusElement.dataset.state;
-      }
+      setContactFormText(statusElement, key);
+      statusElement.dataset.state = state;
     }
 
     async function parseContactFormResponse(response) {
@@ -1219,6 +1190,14 @@
       footerRevealScrollHandler = null;
     }
 
+    function scheduleFooterCheck(handler) {
+      waitForWindowLoad().then(() => {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (handler === footerRevealScrollHandler) handler();
+        }));
+      });
+    }
+
     function setupAboutFooterReveal() {
       document.body.classList.remove("about-footer-visible");
       clearFooterRevealHandlers();
@@ -1258,13 +1237,7 @@
       // deferred corner texts + logo in at the top until a later event corrected it.
       // (On client nav window load is already resolved, so the rAFs still give the
       // freshly-rendered content a frame to lay out before measuring.)
-      waitForWindowLoad().then(() => {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            footerRevealScrollHandler();
-          });
-        });
-      });
+      scheduleFooterCheck(footerRevealScrollHandler);
     }
 
     function setupContactFooterReveal() {
@@ -1307,13 +1280,7 @@
       // Initial check only after layout has SETTLED (window load + double rAF) — see
       // setupAboutFooterReveal: a premature check false-positived the footer reveal
       // on first load, flashing the deferred corner text + logo in at the top.
-      waitForWindowLoad().then(() => {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            footerRevealScrollHandler();
-          });
-        });
-      });
+      scheduleFooterCheck(footerRevealScrollHandler);
     }
 
     function setupProjectFooterReveal() {
@@ -1354,13 +1321,7 @@
       // Initial check only after layout has SETTLED (window load + double rAF) — see
       // setupAboutFooterReveal: a premature check false-positived the footer reveal
       // on first load, flashing the deferred corner texts + logo in at the top.
-      waitForWindowLoad().then(() => {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            footerRevealScrollHandler();
-          });
-        });
-      });
+      scheduleFooterCheck(footerRevealScrollHandler);
     }
 
     // Scroll events for the document scroller (Contact keeps native document
@@ -1639,10 +1600,6 @@
       window.setTimeout(runSetup, 120);
       window.setTimeout(runSetup, 420);
 
-      if (pageStyleLink && !pageStyleLink.disabled) {
-        pageStyleLink.addEventListener("load", runSetup, { once: true });
-      }
-
       waitForWindowLoad().then(runSetup);
     }
 
@@ -1780,10 +1737,8 @@
           submitButton.disabled = true;
           submitButton.classList.add("is-sending");
         }
-        if (submitLabel) {
-          submitLabel.textContent = getContactFormMessage("sending");
-        }
-        setContactFormStatus(statusElement, "sending", "sending");
+        setContactFormText(submitLabel, "formSending");
+        setContactFormStatus(statusElement, "formSending", "sending");
 
         try {
           const response = await fetch("/api/contact", {
@@ -1797,30 +1752,28 @@
           const responseData = await parseContactFormResponse(response);
 
           if (!response.ok || responseData.ok === false) {
-            const messageKey = responseData.error === "not_configured" ? "notConfigured" : "error";
+            const messageKey = responseData.error === "not_configured" ? "formConfigError" : "formError";
             setContactFormStatus(statusElement, messageKey, "error");
             return;
           }
 
           mailForm.reset();
           sentSuccessfully = true;
-          setContactFormStatus(statusElement, "success", "success");
+          setContactFormStatus(statusElement, "formSuccess", "success");
           if (submitLabel) {
-            submitLabel.textContent = getContactFormMessage("sent");
+            setContactFormText(submitLabel, "formSent");
             submitLabelResetTimer = window.setTimeout(() => {
-              submitLabel.textContent = getContactFormMessage("send");
+              setContactFormText(submitLabel, "send");
             }, 4200);
           }
         } catch {
-          setContactFormStatus(statusElement, "error", "error");
+          setContactFormStatus(statusElement, "formError", "error");
         } finally {
           if (submitButton) {
             submitButton.disabled = false;
             submitButton.classList.remove("is-sending");
           }
-          if (submitLabel && !sentSuccessfully) {
-            submitLabel.textContent = getContactFormMessage("send");
-          }
+          if (!sentSuccessfully) setContactFormText(submitLabel, "send");
         }
       });
     }

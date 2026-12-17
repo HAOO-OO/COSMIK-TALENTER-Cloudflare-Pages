@@ -11,7 +11,7 @@ const tiles = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {
     if (!isIntersecting || !target.isConnected) continue;
     tiles.unobserve(target);
-    target.src = `thumbs/${target.dataset.original.replace(/\.\w+$/, '')}.webp`;
+    target.src = `/assets/cache-v1/8b132167eb1f59c1c4ea/assets/store-gallery/thumbs/${target.dataset.original.replace(/\.\w+$/, '')}.webp`;
   }
 }, { root: viewport, rootMargin: '8% 6%' });
 

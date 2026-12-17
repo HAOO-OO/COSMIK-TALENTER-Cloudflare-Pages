@@ -1,5 +1,6 @@
 (function () {
   function createSiteHomeVisuals({
+    menuRouteIds,
     createHomeVisualFallback,
     focusFirstProjectPanelElement,
     captureProjectPanelFocus,
@@ -387,34 +388,16 @@
       const HOME_STARFIELD_PARALLAX_X = 0.032;
       const HOME_STARFIELD_PARALLAX_Y = 0.01;
 
-      // Desktop starfield anchors per route. Values are expressed as
-      // multiples of the current viewport width / height so the visual
-      // shift scales with screen size. Each anchor defines where the
-      // shared starfield "sits" on that page; when navigating, the
-      // starfield animates from the previous anchor to the new one,
-      // giving the impression of travelling through the same sky.
-      // Home anchor matches HOME_STARFIELD_PARALLAX so the existing
-      // home <-> portfolio focus motion is unchanged. Portfolio matches
-      // the focus end state (0,0). Contact extends the same direction
-      // a touch further (more left + slightly up) to read as "deeper
-      // into the universe". Project anchors are sketched here and can
-      // be adjusted once the first three pages feel right.
+      // Keep Home and its portfolio focus fixed. Each subsequent menu item
+      // shifts the sky left by 3.5vw, independent of the page we came from.
       const ROUTE_STARFIELD_ANCHORS = {
-        home: { x: HOME_STARFIELD_PARALLAX_X, y: HOME_STARFIELD_PARALLAX_Y },
-        progressAndCases: document.documentElement.lang === "en" ? { x: 0.065, y: 0.01 } : null,
-        hoood: { x: 0.065, y: 0.01 },
-        // Privacy sits one step further LEFT of About (a utility page reached from
-        // the footer); the sky keeps drifting right so the route pan to/from it is
-        // as continuous as About↔Home↔Contact.
         privacy: { x: 0.1, y: 0.02 },
+        home: { x: HOME_STARFIELD_PARALLAX_X, y: HOME_STARFIELD_PARALLAX_Y },
         portfolio: { x: 0, y: 0 },
-        contact: { x: -0.04, y: -0.015 },
-        // Projects continue the lateral axis to the right of Contact, so their
-        // anchors step LEFT by a consistent amount (≈ -0.035 x per step) — this
-        // makes the shared sky travel a steady, continuous distance between
-        // adjacent projects, matching the About↔Home↔Contact feel.
-        projectMmhc: { x: -0.11, y: 0.004 },
       };
+      menuRouteIds.slice(1).forEach((id, index) => {
+        ROUTE_STARFIELD_ANCHORS[id] = { x: -0.035 * (index + 1), y: 0.01 - 0.006 * index };
+      });
       // Duration tuned to the pan transition total (1000ms exit + 1600ms enter
       // = 2600ms) so the starfield settles in sync with the content rather
       // than lagging or jumping ahead.
@@ -431,7 +414,7 @@
       const SHOOTING_STAR_MAX_DURATION = 1350;
     
       function setRouteStarfieldAnchor(routeId, options = {}) {
-        const anchor = options.anchor || ROUTE_STARFIELD_ANCHORS[routeId];
+        const anchor = ROUTE_STARFIELD_ANCHORS[routeId];
         if (!anchor) {
           return;
         }
@@ -2737,9 +2720,9 @@
             textures.set(name, texture);
             previous?.dispose();
           };
-          return loadTexture(`./assets/optimized/${file}`, install).then(success => {
+          return loadTexture(`./assets/cache-v1/261ec10c5c37f12d39be/assets/optimized/${file}`, install).then(success => {
             if (!success && level !== "preview" && original !== file) {
-              return loadTexture(`./assets/optimized/${original}`, install);
+              return loadTexture(`./assets/cache-v1/261ec10c5c37f12d39be/assets/optimized/${original}`, install);
             }
           });
         }

@@ -1609,21 +1609,7 @@ body.about-page.menu-closing .about-scroll-indicator {
     transform: translate3d(0, 0, 0) !important;
   }
 
-  body.about-page:not(.progress-and-cases-page).home-mobile-chrome-bar:not(.menu-open) .menu-trigger {
-    color: rgba(9, 11, 16, 0.94) !important;
-  }
-
-  body.about-page:not(.progress-and-cases-page).home-mobile-chrome-bar:not(.menu-open) .menu-icon span,
-  body.about-page:not(.progress-and-cases-page).home-mobile-chrome-bar:not(.menu-open) .menu-icon::after {
-    background: rgba(9, 11, 16, 0.94) !important;
-  }
-
-  body.about-page:not(.progress-and-cases-page).home-mobile-chrome-bar:not(.menu-open) .bottom-logo,
   body.about-page:not(.progress-and-cases-page).menu-open .bottom-logo {
-    filter: invert(1) !important;
-  }
-
-  body.about-page:not(.progress-and-cases-page).home-mobile-chrome-bar:not(.menu-open) .bottom-logo-base {
     filter: invert(1) !important;
   }
 
@@ -2294,6 +2280,12 @@ body.privacy-page .corner-text-right {
 }
 
 @media (max-width: 991px) {
+  body.privacy-page.home-mobile-chrome-bar:not(.menu-open) .language-option {
+    color: inherit;
+  }
+  body.privacy-page.home-mobile-chrome-bar:not(.menu-open) :is(.bottom-logo, .bottom-logo-base) {
+    filter: none !important;
+  }
   body.about-page.progress-and-cases-page {
     --bg: #050608;
     --bg-strong: #050608;

@@ -7,16 +7,16 @@ function renderHomeRecognition(variant) {
     </a>
     <a class="home-recognition-item" href="/project-mmhc.html" data-route-link="projectMmhc">
       <img class="home-recognition-logo" src="assets/recognition/hoood-white.svg" alt="" width="30" height="30" decoding="async">
-      <span class="home-recognition-copy"><span class="home-recognition-name">HOOOD</span><span class="home-recognition-meta" lang="en">Influencer Affiliate System</span></span>
+      <span class="home-recognition-copy"><span class="home-recognition-name">HOOOD</span><span class="home-recognition-meta" lang="en">Affiliate System</span></span>
     </a>
     
+    <a class="home-recognition-item" href="/ai-system.html" data-route-link="aiSystem">
+      <img class="home-recognition-logo" src="assets/cache-v1/4922cd64e8ed98e5097e/assets/portfolio/ai-system/yuanbao-white.svg" alt="" width="32" height="28" decoding="async">
+      <span class="home-recognition-copy"><span class="home-recognition-name">PARDX.AI</span><span class="home-recognition-meta" lang="en">AI Growth Engine</span></span>
+    </a>
     <a class="home-recognition-item home-recognition-richard" href="https://www.richardhsiao.com/" target="_blank" rel="noopener noreferrer">
       <img class="home-recognition-logo" src="assets/recognition/rh-mark-white.svg" alt="" width="48" height="24" decoding="async">
       <span class="home-recognition-copy"><span class="home-recognition-name">RICHARD HSIAO</span><span class="home-recognition-meta" lang="en">Golf apparel brand</span></span>
-    </a>
-    <a class="home-recognition-item" href="/ai-system.html" data-route-link="aiSystem">
-      <img class="home-recognition-logo" src="assets/portfolio/ai-system/yuanbao-white.svg" alt="" width="32" height="28" decoding="async">
-      <span class="home-recognition-copy"><span class="home-recognition-name">PARDX.AI</span><span class="home-recognition-meta" lang="en">AI Growth Engine</span></span>
     </a>
   </nav>`;
 }
@@ -46,23 +46,32 @@ function renderOrbitStars() {
 const mobileProjectList = `
             <div class="home-mobile-project-list">
               <a class="home-mobile-project reveal-block" href="/ai-system.html" data-route-link="aiSystem">
-                <span class="home-mobile-project-media"><img src="assets/portfolio/ai-system/operations-workspace.webp" srcset="assets/portfolio/ai-system/operations-workspace-mobile.webp 960w, assets/portfolio/ai-system/operations-workspace.webp 2514w" sizes="(max-width: 480px) 95vw, (max-width: 991px) 92vw, 75vw" alt="" loading="lazy" decoding="async"></span>
+                <span class="home-mobile-project-media home-mobile-brand-cover">
+                  <img data-lazy-src="assets/cache-v1/4922cd64e8ed98e5097e/assets/portfolio/ai-system/pardx-mobile-cover.webp" alt="" width="1120" height="1120" loading="lazy" decoding="async">
+                  <img class="home-mobile-project-logo" src="assets/cache-v1/4922cd64e8ed98e5097e/assets/portfolio/ai-system/yuanbao-white.svg" alt="" loading="lazy" decoding="async">
+                </span>
                 <span class="home-mobile-project-meta">AI Growth Engine</span>
                 <strong>GLOBAL AI OPS</strong>
               </a>
               <a class="home-mobile-project reveal-block" href="/project-mmhc.html" data-route-link="projectMmhc">
-                <span class="home-mobile-project-media"><img class="home-mobile-project-logo" src="assets/recognition/hoood-white.svg" alt="" loading="lazy" decoding="async"></span>
+                <span class="home-mobile-project-media home-mobile-brand-cover">
+                  <img data-lazy-src="assets/cache-v1/9589b5387a77aaca0dab/assets/portfolio/mmhc/creator-photos/style-pick-1.jpg" alt="" width="768" height="1024" loading="lazy" decoding="async">
+                  <img class="home-mobile-project-logo" src="assets/recognition/hoood-white.svg" alt="" loading="lazy" decoding="async">
+                </span>
                 <span class="home-mobile-project-meta">Influencer Affiliate System</span>
                 <strong>HOOOD</strong>
               </a>
               <a class="home-mobile-project reveal-block" href="/hoood.html" data-route-link="hoood">
-                <span class="home-mobile-project-media"><img class="home-mobile-project-logo" src="assets/recognition/psylos1-white.svg" alt="" loading="lazy" decoding="async"></span>
+                <span class="home-mobile-project-media home-mobile-brand-cover">
+                  <img data-lazy-src="assets/cache-v1/d900e53157753413f948/assets/psylos1/mobile-store-cover.webp" alt="" width="1170" height="1170" loading="lazy" decoding="async">
+                  <img class="home-mobile-project-logo" src="assets/recognition/psylos1-white.svg" alt="" loading="lazy" decoding="async">
+                </span>
                 <span class="home-mobile-project-meta">Brand export</span>
                 <strong>PSYLOS1</strong>
               </a>
               <a class="home-mobile-project reveal-block" href="/progress-and-cases.html" data-route-link="progressAndCases">
-                <span class="home-mobile-project-media"><img src="assets/portfolio/mmhc/viral-content-studio.webp" srcset="assets/portfolio/mmhc/viral-content-studio-mobile.webp 960w, assets/portfolio/mmhc/viral-content-studio.webp 2504w" sizes="(max-width: 480px) 95vw, (max-width: 991px) 92vw, 75vw" alt="" loading="lazy" decoding="async"></span>
-                <span class="home-mobile-project-meta">Viral Content Studio / Light Mirror</span>
+                <span class="home-mobile-project-media"><img data-lazy-src="assets/cache-v1/62a2f2547dc8a7ea4dd2/assets/portfolio/mmhc/viral-content-studio-cover.webp" width="1398" height="1398" alt="" loading="lazy" decoding="async"></span>
+                <span class="home-mobile-project-meta">Viral Content Studio / MA WORLD / Light Mirror</span>
                 <strong>MORE CASES</strong>
               </a>
             </div>`;
@@ -507,7 +516,7 @@ Policy</p>
             </main>
 
             <footer class="site-mobile-footer">
-              <img src="assets/logo.svg" alt="Claudiu Angheloni logo" width="44" height="44" decoding="async">
+              <img src="assets/t-mark-black.svg" alt="COSMIC TALENTER" width="44" height="44" decoding="async">
               <div class="home-mobile-footer-bottom">
                 <p><span class="home-mobile-copyright-symbol">&copy;</span><span data-i18n="mobileFooterLine">2026 COSMIC TALENTER</span> <span class="home-mobile-footer-sep" aria-hidden="true">&bull;</span> <a class="home-mobile-footer-legal" href="/privacy.html" data-i18n="privacyLink">Privacy Policy</a></p>
                 <button class="home-mobile-top" type="button" data-home-back-top aria-label="Back to top">
@@ -800,48 +809,48 @@ perfection</p>
               <section class="about-content">
                 <article class="about-story reveal-block">
                   <div class="about-story-intro">
-                    <span class="about-story-kicker">MA WORLD</span>
-                    <span class="about-story-year">2026-</span>
+                    <span class="about-story-kicker" data-i18n="introKicker">Viral Content Studio</span>
+                    <span class="about-story-year" data-i18n="introYear">2026-</span>
                   </div>
-                  <h1 class="glitch-heading" data-text="MA WORLD PROJECT PLAN">
-                    <span class="glitch-heading-muted">(IP)</span>
-                    <span class="glitch-heading-line">MA WORLD</span>
-                    <span class="glitch-heading-line">PROJECT PLAN</span>
+                  <h1 class="glitch-heading" data-text="CONTENT PRODUCTION MANAGEMENT PLATFORM">
+                    <span class="glitch-heading-muted" data-i18n="waitForIt">(AI-DRIVEN)</span>
+                    <span class="glitch-heading-line" data-i18n="introTitleLine1">CONTENT PRODUCTION</span>
+                    <span class="glitch-heading-line" data-i18n="introTitleLine2">MANAGEMENT PLATFORM</span>
                   </h1>
                   <div class="body-copy">
-                    <p>MA WORLD uses generative AI to curate stories and products inspired by East Asian underground subcultures. At its center are two virtual siblings, a brother and sister with distinct personalities, interests and ways of dressing. Their story unfolds on Instagram, where followers can discover products sold through the project's own online store. Once the team confirms that the stories attract an audience and lead to sales, it plans to explore brand partnerships, character merchandise, licensing and interactive entertainment.</p>
+                    <p data-i18n="introBody">Viral Content Studio helps teams turn saved posts into campaigns that promote their products. Creators can analyze top-performing posts, schedule projects, assign tasks, and quickly find the product assets they need. With AI templates, they can turn product images into campaign visuals and short videos. (Ongoing improvements)</p>
                   </div>
                   <figure class="studio-preview">
-                    <div class="about-audit-preview" style="aspect-ratio: 2101 / 1182; --preview-image: url('assets/portfolio/ma-world/cover.webp'); --preview-mobile: url('assets/portfolio/ma-world/cover-mobile.webp')">
-                      <img src="assets/portfolio/ma-world/cover.webp" srcset="assets/portfolio/ma-world/cover-mobile.webp 960w, assets/portfolio/ma-world/cover.webp 2101w" sizes="(max-width: 480px) 95vw, (max-width: 991px) 92vw, 75vw" alt="MA WORLD project plan cover featuring the two virtual siblings against a lime background" width="2101" height="1182" decoding="async">
+                    <div class="about-audit-preview" style="aspect-ratio: 2504 / 1309; --preview-image: url('assets/cache-v1/62a2f2547dc8a7ea4dd2/assets/portfolio/mmhc/viral-content-studio.webp'); --preview-mobile: url('assets/cache-v1/62a2f2547dc8a7ea4dd2/assets/portfolio/mmhc/viral-content-studio-mobile.webp')">
+                      <img src="assets/cache-v1/62a2f2547dc8a7ea4dd2/assets/portfolio/mmhc/viral-content-studio.webp" srcset="assets/cache-v1/62a2f2547dc8a7ea4dd2/assets/portfolio/mmhc/viral-content-studio-mobile.webp 960w, assets/cache-v1/62a2f2547dc8a7ea4dd2/assets/portfolio/mmhc/viral-content-studio.webp 2504w" sizes="(max-width: 480px) 95vw, (max-width: 991px) 92vw, 75vw" alt="PSYLOS1 Content Studio showing saved Instagram posts organized by category" width="2504" height="1309" loading="lazy" decoding="async">
                     </div>
-                    <figcaption class="expansion-page-nav studio-actions ma-world-actions">
-                      <a href="/assets/portfolio/ma-world/" data-native-link aria-label="Open MA WORLD">Open MA WORLD &gt;</a>
-                      <a href="https://www.instagram.com/maw0r1d/" target="_blank" rel="noopener noreferrer" aria-label="Open INS · MAw0r1d on Instagram">Open INS · MAw0r1d &gt;</a>
-                      <a href="https://www.instagram.com/mawardobe/" target="_blank" rel="noopener noreferrer" aria-label="Open INS · MA Wardrobe on Instagram">Open INS · MA Wardrobe &gt;</a>
+                    <figcaption class="expansion-page-nav studio-actions">
+                      <a href="http://192.168.1.2:8089/" target="_blank" rel="noopener noreferrer" aria-label="Open Viral Content Studio">Open Viral Content Studio &gt;</a>
+                      <a href="platform/index.html?lang=en" target="_blank" rel="noopener noreferrer">View Feature Examples &gt;</a>
                     </figcaption>
                   </figure>
                 </article>
 <article class="about-story reveal-block">
                   <div class="about-story-intro">
-                    <span class="about-story-kicker" data-i18n="introKicker">LANGUAGE</span>
-                    <span class="about-story-year" data-i18n="introYear">2026</span>
+                    <span class="about-story-kicker">MA WORLD</span>
+                    <span class="about-story-year">2026-</span>
                   </div>
-                  <h2 class="glitch-heading" data-text="WHAT DO WE DO?">
-                    <span class="glitch-heading-muted" data-i18n="waitForIt">(ORIGIN)</span>
-                    <span class="glitch-heading-line" data-i18n="introTitleLine1">WHAT DO</span>
-                    <span class="glitch-heading-line" data-i18n="introTitleLine2">WE DO?</span>
+                  <h2 class="glitch-heading" data-text="MA WORLD PROJECT PLAN">
+                    <span class="glitch-heading-muted">(IP)</span>
+                    <span class="glitch-heading-line">MA WORLD</span>
+                    <span class="glitch-heading-line">PROJECT PLAN</span>
                   </h2>
                   <div class="body-copy">
-                    <p data-i18n="introBody">HOOOD helps overseas influencers open their own trendy clothing stores. It uses AI to assist in operations and handles orders through the Chinese supply chain.</p>
+                    <p>MA WORLD uses generative AI to curate stories and products inspired by East Asian underground subcultures. At its center are two virtual siblings, a brother and sister with distinct personalities, interests and ways of dressing. Their story unfolds on Instagram, where followers can discover products sold through the project's own online store. Once the team confirms that the stories attract an audience and lead to sales, it plans to explore brand partnerships, character merchandise, licensing and interactive entertainment.</p>
                   </div>
                   <figure class="studio-preview">
-                    <div class="about-audit-preview" style="aspect-ratio: 2504 / 1309; --preview-image: url('assets/portfolio/mmhc/viral-content-studio.webp'); --preview-mobile: url('assets/portfolio/mmhc/viral-content-studio-mobile.webp')">
-                      <img src="assets/portfolio/mmhc/viral-content-studio.webp" srcset="assets/portfolio/mmhc/viral-content-studio-mobile.webp 960w, assets/portfolio/mmhc/viral-content-studio.webp 2504w" sizes="(max-width: 480px) 95vw, (max-width: 991px) 92vw, 75vw" alt="PSYLOS1 Content Studio showing saved Instagram posts organized by category" width="2504" height="1309" loading="lazy" decoding="async">
+                    <div class="about-audit-preview" style="aspect-ratio: 2101 / 1182; --preview-image: url('assets/cache-v1/4a659e4478af3b3f2b5d/assets/portfolio/ma-world/cover.webp'); --preview-mobile: url('assets/cache-v1/4a659e4478af3b3f2b5d/assets/portfolio/ma-world/cover-mobile.webp')">
+                      <img src="assets/cache-v1/4a659e4478af3b3f2b5d/assets/portfolio/ma-world/cover.webp" srcset="assets/cache-v1/4a659e4478af3b3f2b5d/assets/portfolio/ma-world/cover-mobile.webp 960w, assets/cache-v1/4a659e4478af3b3f2b5d/assets/portfolio/ma-world/cover.webp 2101w" sizes="(max-width: 480px) 95vw, (max-width: 991px) 92vw, 75vw" alt="MA WORLD project plan cover featuring the two virtual siblings against a lime background" width="2101" height="1182" decoding="async">
                     </div>
-                    <figcaption class="expansion-page-nav studio-actions">
-                      <a href="http://192.168.1.2:8089/" target="_blank" rel="noopener noreferrer" aria-label="Open Viral Content Studio">Open Viral Content Studio &gt;</a>
-                      <a href="platform/index.html?lang=en" target="_blank" rel="noopener noreferrer">View Feature Examples &gt;</a>
+                    <figcaption class="expansion-page-nav studio-actions ma-world-actions">
+                      <a href="/assets/portfolio/ma-world/" data-native-link aria-label="Open MA WORLD">Open MA WORLD &gt;</a>
+                      <a href="https://www.instagram.com/maw0r1d/" target="_blank" rel="noopener noreferrer" aria-label="Open INS · MAw0r1d on Instagram">Open INS · MAw0r1d &gt;</a>
+                      <a href="https://www.instagram.com/mawardobe/" target="_blank" rel="noopener noreferrer" aria-label="Open INS · MA Wardrobe on Instagram">Open INS · MA Wardrobe &gt;</a>
                     </figcaption>
                   </figure>
                 </article>
@@ -860,8 +869,8 @@ perfection</p>
                     <p>Light Mirror brings photographers, stylists, and clients into one workspace. Before the shoot, the team can link visual references and wardrobe details to each shot. Afterward, photographers can compare edits side by side and send their picks to the client for review. Light Mirror saves the approved version for delivery, so the photographer can keep exploring other edits. (Ongoing improvements)</p>
                   </div>
                   <figure class="studio-preview">
-                    <div class="about-audit-preview" style="aspect-ratio: 2514 / 1316; --preview-image: url('assets/portfolio/light-mirror/workspace.webp'); --preview-mobile: url('assets/portfolio/light-mirror/workspace-mobile.webp')">
-                      <img src="assets/portfolio/light-mirror/workspace.webp" srcset="assets/portfolio/light-mirror/workspace-mobile.webp 960w, assets/portfolio/light-mirror/workspace.webp 2514w" sizes="(max-width: 480px) 95vw, (max-width: 991px) 92vw, 75vw" alt="Light Mirror workspace showing the shoot schedule, contact sheet and project progress" width="2514" height="1316" loading="lazy" decoding="async">
+                    <div class="about-audit-preview" style="aspect-ratio: 2514 / 1316; --preview-image: url('assets/cache-v1/37561c75f76997e61fbb/assets/portfolio/light-mirror/workspace.webp'); --preview-mobile: url('assets/cache-v1/37561c75f76997e61fbb/assets/portfolio/light-mirror/workspace-mobile.webp')">
+                      <img src="assets/cache-v1/37561c75f76997e61fbb/assets/portfolio/light-mirror/workspace.webp" srcset="assets/cache-v1/37561c75f76997e61fbb/assets/portfolio/light-mirror/workspace-mobile.webp 960w, assets/cache-v1/37561c75f76997e61fbb/assets/portfolio/light-mirror/workspace.webp 2514w" sizes="(max-width: 480px) 95vw, (max-width: 991px) 92vw, 75vw" alt="Light Mirror workspace showing the shoot schedule, contact sheet and project progress" width="2514" height="1316" loading="lazy" decoding="async">
                     </div>
                     <figcaption class="expansion-page-nav studio-actions">
                       <a href="assets/portfolio/light-mirror/demo/" target="_blank" rel="noopener noreferrer" aria-label="Open Light Mirror">Open Light Mirror &gt;</a>
