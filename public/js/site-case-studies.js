@@ -6,7 +6,7 @@
   }
 
   const PROJECT_BODY_CLASS = "project-page project-page-dark";
-  const PROJECT_PAGE_STYLE = "project.css?v=20261214-b1";
+  const PROJECT_PAGE_STYLE = "project.css?v=ef80cb041249008d";
   const PROJECT_THEME_COLOR = "#050608";
   const renderProjectShell = (footer) => `
     <p class="corner-text corner-text-left project-corner-left corner-text-deferred" data-i18n="cornerLeft">Reach
@@ -170,11 +170,21 @@ perfection</p>
     `).join("");
   }
 
+  function renderValues(items) {
+    return `<ul class="hoood-values">${items.map((item, index) => `
+          <li>
+            <span class="hoood-value-mark" aria-hidden="true"></span>
+            <strong data-i18n="hooodValueTitle${index + 1}">${escapeHtml(item.title)}</strong>
+            <span data-i18n="hooodValueCopy${index + 1}">${escapeHtml(item.copy)}</span>
+          </li>`).join("")}
+        </ul>`;
+  }
+
   function renderDetailRows(items, labelPrefix, valuePrefix) {
     return (items || []).map((item, index) => `
       <div class="project-detail-row">
         <span class="project-detail-label" data-i18n="${labelPrefix}${index + 1}">${escapeHtml(item.label)}</span>
-        <span class="project-detail-value" data-i18n="${valuePrefix}${index + 1}">${escapeHtml(item.value)}</span>
+        ${item.values ? renderValues(item.values) : `<span class="project-detail-value" data-i18n="${valuePrefix}${index + 1}">${escapeHtml(item.value)}</span>`}
       </div>
     `).join("");
   }
@@ -1137,7 +1147,14 @@ perfection</p>
 
     (content.overview?.details || []).forEach((item, index) => {
       dictionary[`projectDetailLabel${index + 1}`] = item.label;
-      dictionary[`projectDetailValue${index + 1}`] = item.value;
+      if (item.values) {
+        item.values.forEach((value, i) => {
+          dictionary[`hooodValueTitle${i + 1}`] = value.title;
+          dictionary[`hooodValueCopy${i + 1}`] = value.copy;
+        });
+      } else {
+        dictionary[`projectDetailValue${index + 1}`] = item.value;
+      }
     });
 
     if (content.marks && Array.isArray(content.marks.items) && content.marks.items.length) {
@@ -1598,11 +1615,20 @@ perfection</p>
             lead: "HOOOD gives creators worldwide one place to run an independent store, manage it with AI and source products from suppliers in China. Creators can quickly launch a store, select and list products, create content, run marketing campaigns and analyze sales. These tools help them earn from their content and grow their business globally.",
             stats: [
               { label: "Positioning", value: "Global distribution system for creators" },
-              { label: "GOAL OF DEVELOPMENT", value: "The rules are transparent, contributors share the profits, and the experts are envisioned to participate in governance. By leveraging expert content, fan consensus, and dissemination to explain the premium prices of trendy items." }
+              { label: "Slogan", value: "Open Your Store.Own Your Opportunity." },
+              { label: "Vision", value: "Where creators own real commerce." }
             ],
             details: [
-              { label: "Scope", value: "Independent storefronts, AI assistants, AI image and video generation, AI product selection and listing, AI-powered operations analytics, smart dashboards, supply chain management, global marketing and promotion, and commission payouts." },
-              { label: "Core idea", value: "Empower Every Creator to Earn." }
+              { label: "Mission", value: "Build an open AI platform creators own." },
+              {
+                label: "Values · The Big Three Os",
+                values: [
+                  { title: "Open systems", copy: "An open hood, no platform lock-in." },
+                  { title: "Opportunities", copy: "Extra O, extra opportunities." },
+                  { title: "Ownership", copy: "Store, audience and brand belong to creators." }
+                ]
+              },
+              { label: "Scope", value: "Independent storefronts, AI assistants, AI image and video generation, AI product selection and listing, AI-powered operations analytics, smart dashboards, supply chain management, global marketing and promotion, and commission payouts." }
             ]
           },
           swag: {

@@ -26,7 +26,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/averia-serif-libre-300-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/averia-serif-libre-300-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -34,7 +34,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/averia-serif-libre-400-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/averia-serif-libre-400-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -42,7 +42,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/averia-serif-libre-700-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/averia-serif-libre-700-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -50,7 +50,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/cormorant-garamond-700-latin-ext.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/cormorant-garamond-700-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -58,7 +58,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/cormorant-garamond-700-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/cormorant-garamond-700-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -66,7 +66,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/poppins-400-latin-ext.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/poppins-400-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -74,7 +74,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/poppins-400-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/poppins-400-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -82,7 +82,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/poppins-500-latin-ext.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/poppins-500-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -90,7 +90,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/poppins-500-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/poppins-500-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -98,7 +98,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/poppins-600-latin-ext.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/poppins-600-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -106,7 +106,7 @@ ai-card-stack .card-swap-title { font-size: clamp(16px, 1.5vw, 20px); }
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("assets/cache-v1/fec86f3bf28b10af7321/assets/fonts/poppins-600-latin.woff2") format("woff2");
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/poppins-600-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -898,6 +898,101 @@ body.project-page .reveal-block.is-visible {
 
 .project-detail-table {
   margin-top: 0;
+}
+
+/* Source Han Sans CN Regular subset for the two Chinese value labels. */
+@font-face {
+  font-family: "HOOOD O";
+  src: url("assets/cache-v1/ca71527cc77d3cb5df6c/assets/fonts/hoood-o.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+004F;
+}
+
+html[lang="zh"] .project-page-mmhc :is([data-i18n="projectDetailLabel2"], [data-i18n="hooodValueCopy2"]) {
+  font-family: "HOOOD O", var(--font);
+}
+
+.project-detail-row:has(.hoood-values) {
+  padding-bottom: 22px;
+}
+
+.hoood-values {
+  container: hoood-values / inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hoood-values li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.hoood-values strong {
+  color: var(--text);
+  font-size: var(--text-lead);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+@container hoood-values (min-width: 440px) {
+  .hoood-values li {
+    text-wrap: balance;
+  }
+  html[lang="zh"] .hoood-values li > span:last-child {
+    white-space: pre-line;
+  }
+  html[lang="zh"] .hoood-values strong {
+    font-size: clamp(16px, 3.6cqi, 17px);
+  }
+}
+
+/* The three overlapping Os highlight each value in reading order. */
+.hoood-value-mark {
+  display: block;
+  width: 2em;
+  height: 1em;
+  margin: 0 0 9px;
+  font-size: 41px;
+  background: radial-gradient(circle closest-side, transparent 93%, #ffffff52 95% 98%, transparent) 0 0 / 1em 1em no-repeat,
+              radial-gradient(circle closest-side, transparent 93%, #ffffff52 95% 98%, transparent) 50% 0 / 1em 1em no-repeat,
+              radial-gradient(circle closest-side, transparent 93%, #ffffff52 95% 98%, transparent) 100% 0 / 1em 1em no-repeat;
+}
+
+.hoood-value-mark::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: .18em solid #f3f2ef;
+  border-radius: 50%;
+}
+
+.hoood-values li:nth-child(2) .hoood-value-mark::before { margin-left: .5em; }
+.hoood-values li:nth-child(3) .hoood-value-mark::before { margin-left: 1em; }
+
+/* Narrow desktop columns and phones share the stacked layout. */
+@container hoood-values (width < 440px) {
+  .hoood-values li {
+    grid-column: 1 / -1;
+    grid-template-columns: auto 1fr;
+    gap: 4px 18px;
+  }
+  .hoood-value-mark {
+    grid-row: span 2;
+    margin: 2px 0 0;
+    font-size: clamp(26px, 9.5cqi, 36px);
+  }
 }
 
 .project-detail-row:last-child {
@@ -6199,21 +6294,6 @@ body.project-page-mmhc .project-screen-narrative .project-gallery-media-stack {
     object-fit: contain;
   }
 
-  body.project-page-mmhc .project-overview-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 18px;
-    align-items: start;
-  }
-
-  body.project-page-mmhc .project-overview-stats .project-stat {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  body.project-page-mmhc .project-overview-stats .project-stat:nth-child(n+3) {
-    grid-column: 1 / -1;
-  }
-
   body.project-page-mmhc .swag-pitch-deck {
     overflow-x: clip;
   }
@@ -6300,8 +6380,9 @@ body.project-page-mmhc .project-screen-narrative .project-gallery-media-stack {
 
   body:is(.project-page-swag, .project-page-mmhc) .swag-mobile-head .project-overview-lead { max-width: none; }
 
-  body.project-page-mmhc .project-detail-row:nth-child(2) { order: 2; grid-column: 1 / -1; }
-  body.project-page-mmhc .project-detail-row:nth-child(3) { order: 1; }
+  body.project-page-mmhc .project-overview .project-detail-table {
+    grid-template-columns: 1fr;
+  }
 
   body.project-page-shg .project-fortunas-logo-hero,
   body.project-page-shg .project-orchard-logo-hero {

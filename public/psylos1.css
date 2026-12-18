@@ -1,4 +1,4 @@
-@import url("./project.css?v=20261214-b1");
+@import url("./project.css?v=ef80cb041249008d");
 .psy { color:#eee; gap:clamp(64px,9vw,150px); padding-top:clamp(130px,17vh,220px); font-family:Arial,sans-serif; }
 .psy h1,.psy h2,.psy-card strong,.psy-next {font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;line-height:.96;font-weight:600;letter-spacing:-.025em;margin:0}
 .psy-hero,.psy-heading,.psy-lead {max-width:760px;margin-left:clamp(0px,12vw,220px)}
